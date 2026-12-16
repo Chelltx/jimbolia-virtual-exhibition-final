@@ -25,19 +25,12 @@
   var raycaster = null;
   var panoramaCache = new Map();
   var maxCachedPanoramas = 2;
-  var immersiveVrSupported = false;
 
   navigator.xr.isSessionSupported('immersive-vr').then(function (supported) {
-    immersiveVrSupported = supported;
     if (!supported) {
-      button.textContent = 'Activez l’émulateur WebXR';
-      button.disabled = true;
-      button.title = 'Activez un casque virtuel dans IWER puis rechargez cette page';
+      button.title = 'IWER peut terminer son initialisation après le chargement de la page : essayez Entrer en VR';
     }
-  }).catch(function () {
-    button.textContent = 'WebXR indisponible';
-    button.disabled = true;
-  });
+  }).catch(function () {});
 
   function loadThree() {
     return import('https://cdn.jsdelivr.net/npm/three@0.172.0/build/three.module.js');
@@ -132,13 +125,6 @@
       return;
     }
     if (!activeScene) return;
-    immersiveVrSupported = await navigator.xr.isSessionSupported('immersive-vr');
-    if (!immersiveVrSupported) {
-      button.textContent = 'Activez l’émulateur WebXR';
-      button.disabled = true;
-      button.title = 'IWER ne fournit pas encore de casque VR virtuel à cette page';
-      return;
-    }
     if (!THREE) THREE = await loadThree();
     button.disabled = true;
     button.textContent = 'Chargement de la VR…';
@@ -175,7 +161,8 @@
 
   button.addEventListener('click', function () { enter().catch(function (error) {
     button.disabled = false;
-    button.textContent = 'Entrer en VR';
+    button.textContent = 'Échec VR — réessayer';
+    button.title = error && error.message ? error.message : 'IWER a refusé la session VR';
     console.error('WebXR unavailable:', error);
   }); });
 
