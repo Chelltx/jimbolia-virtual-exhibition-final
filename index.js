@@ -128,6 +128,22 @@
     '25-26-room-3-pano-8-final': '26. Bohn 1931'
   };
 
+  // Les textes de cartel sont conservés dans les données source en anglais.
+  // Ces traductions sont appliquées à l’affichage français sans modifier les
+  // autres langues ni le titre officiel de l’exposition.
+  var FRENCH_EXHIBIT_TEXTS = {
+    'This exhibition revives the history of Jimbolia\'s brick and tile factories through archives, sounds, and workers\' testimonies.\nCreated by GAL Banat-Vest and the Jimbolia Youth Association with 24 volunteers from 9 countries, it turns local memory into living heritage.': 'Cette exposition fait revivre l’histoire des fabriques de briques et de tuiles de Jimbolia à travers des archives, des sons et des témoignages d’ouvriers.\nConçue par le GAL Banat-Vest et l’Association des jeunes de Jimbolia avec 24 bénévoles de 9 pays, elle transforme la mémoire locale en patrimoine vivant.',
+    'Operating from 1897 to 1918 near the Abator district, Josef Quint’s factory used a single ring kiln and manual labor. Crafting bricks and Biberschwanz tiles for Jimbolia, it persevered as a small artisanal unit alongside large industrial factories.': 'Active de 1897 à 1918 près du quartier de l’Abattoir, la fabrique de Josef Quint utilisait un unique four annulaire et une main-d’œuvre manuelle. Produisant des briques et des tuiles plates Biberschwanz pour Jimbolia, elle a perduré comme petite unité artisanale aux côtés des grandes fabriques industrielles.',
+    'Founded around 1905 by Josef Farkas senior, this factory crafted tiled stoves and expanded to Timișoara and Oradea. After studying ceramics in Germany, Josef junior modernized production, earning praise for making some of the finest stoves by 1934.': 'Fondée vers 1905 par Josef Farkas père, cette fabrique produisait des poêles en faïence et s’est développée jusqu’à Timișoara et Oradea. Après des études de céramique en Allemagne, Josef fils modernisa la production ; en 1934, ses poêles étaient reconnus parmi les plus beaux.',
+    'Founded in 1936 by Jimbolia’s Bohn factory to cut high transport costs, the Feldioara branch operated its own power plant producing tiles, bricks, and stoves. Hit by wartime market losses after the Second Vienna Award, it fell into steep post-war decline by 1945.': 'Fondée en 1936 par la fabrique Bohn de Jimbolia afin de réduire les coûts élevés de transport, la succursale de Feldioara possédait sa propre centrale électrique et produisait tuiles, briques et poêles. Touchée par la perte de marchés pendant la guerre après le deuxième arbitrage de Vienne, elle déclina fortement après 1945.',
+    'In the early 20th century, the Bohn name covered two major Jimbolia factories that merged in 1933 into an industrial giant employing up to 2,500 workers. Nationalised in 1948 after the Fritsch heirs were forced out, it became Ceramica Jimbolia.': 'Au début du XXe siècle, le nom Bohn désignait deux grandes fabriques de Jimbolia. Réunies en 1933, elles formèrent un géant industriel employant jusqu’à 2 500 ouvriers. Nationalisée en 1948 après l’éviction des héritiers Fritsch, l’entreprise devint Ceramica Jimbolia.',
+    'From handmade bricks to industrial empires, Jimbolia’s clay industry grew through hard work, wars, redrawn borders, and crises. This exhibition bridges past and present, inviting us to keep “all tiles on the roof” by safeguarding local memory.': 'Des briques façonnées à la main aux empires industriels, l’industrie de l’argile de Jimbolia s’est développée au gré du travail, des guerres, des frontières redessinées et des crises. Cette exposition relie passé et présent et nous invite à préserver la mémoire locale, pour garder « Cu toate țiglele pe casă ».',
+    'Founded in 1894 by Josef Treiss and Dr. Karl Diel, this local brickworks sparked a fierce rivalry. After Jakob Muschong’s 1902 stock takeover and modernization, Michael Bohn senior took full control, turning it into an interwar industrial giant.': 'Fondée en 1894 par Josef Treiss et le Dr Karl Diel, cette briqueterie locale fut à l’origine d’une vive rivalité. Après la prise de contrôle par actions de Jakob Muschong en 1902 et la modernisation du site, Michael Bohn père en devint l’unique propriétaire et en fit un géant industriel de l’entre-deux-guerres.',
+    'Located on today’s Tudor Vladimirescu Street, Josef Leitheim’s workshop kept Jimbolia’s traditional pottery alive through manual and mechanised craft. Under communist management, his small team made flowerpots for Arad greenhouses and decorative vases until he left in 1979.': 'Situé dans l’actuelle rue Tudor Vladimirescu, l’atelier de Josef Leitheim a maintenu vivante la poterie traditionnelle de Jimbolia, entre travail manuel et mécanisation. Sous gestion communiste, sa petite équipe fabriqua des pots de fleurs pour les serres d’Arad et des vases décoratifs jusqu’à son départ en 1979.',
+    'Founded in 1903 by Josef Treiss to rival Bohn, the “Hungária” brickworks expanded to Brașov before WWI debts halted output in 1914. Revived by his son Michael as Treissische Ziegelei, the factory was demolished in 1932.': 'Fondée en 1903 par Josef Treiss pour concurrencer Bohn, la briqueterie « Hungária » se développa jusqu’à Brașov avant que les dettes liées à la Première Guerre mondiale n’interrompent la production en 1914. Relancée par son fils Michael sous le nom de Treissische Ziegelei, elle fut démolie en 1932.',
+    'Opened in 1888 by tanner Johann Koch and local partners, this early Jimbolia brickworks won a Millennium Exhibition quality diploma. Serving local demand with around 25 permanent workers, it passed to Pál Matye in 1903 before closing in 1904.': 'Ouverte en 1888 par le tanneur Johann Koch et des associés locaux, cette première briqueterie de Jimbolia obtint un diplôme de qualité à l’Exposition du Millénaire. Elle répondait à la demande locale avec environ 25 ouvriers permanents, passa à Pál Matye en 1903, puis ferma en 1904.'
+  };
+
 
   // Grab elements from DOM.
   var panoElement = document.querySelector('#pano');
@@ -314,6 +330,10 @@
       return localized;
     }
     if (lang === 'fr') {
+      var englishValue = source[field + '_en'];
+      if (field === 'text' && FRENCH_EXHIBIT_TEXTS[englishValue]) {
+        return FRENCH_EXHIBIT_TEXTS[englishValue];
+      }
       localized = source[field + '_en'];
       if (typeof localized === 'string' && localized.trim() !== '') {
         return localized;
