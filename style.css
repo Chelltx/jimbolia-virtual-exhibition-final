@@ -63,12 +63,12 @@ a, a:hover, a:active, a:visited {
   opacity: 0.65;
 }
 
-body:has(canvas) #pano,
-body:has(canvas) > :not(canvas):not(#webxrToggle) {
+body.webxr-active #pano,
+body.webxr-active > :not(canvas):not(#webxrToggle) {
   visibility: hidden;
 }
 
-body:has(canvas) canvas {
+body.webxr-active canvas {
   position: fixed;
   inset: 0;
   z-index: 25;

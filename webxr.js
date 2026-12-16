@@ -146,8 +146,10 @@
     scene.add(controller);
     session = await navigator.xr.requestSession('immersive-vr', { optionalFeatures: ['local-floor'] });
     renderer.xr.setSession(session);
+    document.body.classList.add('webxr-active');
     session.addEventListener('end', function () {
       session = null;
+      document.body.classList.remove('webxr-active');
       if (renderer && renderer.domElement.parentNode) renderer.domElement.parentNode.removeChild(renderer.domElement);
       if (renderer) renderer.dispose();
       renderer = null;
