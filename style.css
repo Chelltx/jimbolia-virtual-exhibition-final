@@ -75,6 +75,40 @@ body.scene-changing #scene-transition {
 
 .network-status.visible { display: block; }
 
+.open-standalone-visit {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  z-index: 51;
+  padding: 10px 14px;
+  border: 1px solid rgba(245, 194, 138, 0.8);
+  border-radius: 8px;
+  background: rgba(49, 35, 24, 0.94);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.open-standalone-visit:hover,
+.open-standalone-visit:focus-visible {
+  background: #a54a1b;
+  transform: translateY(-2px);
+}
+
+.network-status.visible + .open-standalone-visit {
+  bottom: 62px;
+}
+
+.mobile .open-standalone-visit {
+  right: 10px;
+  bottom: 10px;
+  max-width: calc(100vw - 20px);
+}
+
 /* ==========================================================================
    BARRE SUPERIEURE & BOUTONS DE CONTROLE (DA Sombre Translucide)
    ========================================================================== */

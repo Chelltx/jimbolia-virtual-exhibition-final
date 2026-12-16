@@ -61,7 +61,8 @@
       itemDefaultObject: 'Obiectul',
       itemDefaultView: 'Foto',
       picZoomIn: 'Mărește',
-      picZoomOut: 'Micșorează'
+      picZoomOut: 'Micșorează',
+      openStandalone: 'Deschide vizita într-o filă nouă ↗'
     },
     en: {
       splashBadge: 'JIMBOLIA • 360° VIRTUAL TOUR',
@@ -78,7 +79,8 @@
       itemDefaultObject: 'Object',
       itemDefaultView: 'Photo',
       picZoomIn: 'Zoom in',
-      picZoomOut: 'Zoom out'
+      picZoomOut: 'Zoom out',
+      openStandalone: 'Open the full visit in a new tab ↗'
     },
     fr: {
       splashBadge: 'JIMBOLIA • VISITE VIRTUELLE À 360°',
@@ -96,7 +98,8 @@
       itemDefaultObject: 'Objet',
       itemDefaultView: 'Vue',
       picZoomIn: 'Agrandir',
-      picZoomOut: 'Rétrécir'
+      picZoomOut: 'Rétrécir',
+      openStandalone: 'Ouvrir la visite en plein écran ↗'
     }
   };
 
@@ -798,6 +801,9 @@
     }
 
     var ui = UI_TRANSLATIONS[lang];
+    if (window.updateEmbeddedVisitLinkLabel) {
+      window.updateEmbeddedVisitLinkLabel();
+    }
 
     // Met a jour toutes les bulles des points Texte
     for (var j = 0; j < txtHotspotsRegistry.length; j++) {
@@ -1648,6 +1654,25 @@
     }
   }
 
+  function initEmbeddedVisitLink() {
+    var button = document.getElementById('open-standalone-visit');
+    if (!button || window.top === window.self) return;
+    var compactViewport = window.matchMedia('(max-width: 700px), (max-height: 520px)');
+    function updateLabel() {
+      button.textContent = UI_TRANSLATIONS[currentLang].openStandalone;
+    }
+    function updateVisibility() {
+      button.hidden = !compactViewport.matches;
+    }
+    updateLabel();
+    updateVisibility();
+    button.addEventListener('click', function() {
+      window.open(window.location.href, '_blank', 'noopener,noreferrer');
+    });
+    compactViewport.addEventListener('change', updateVisibility);
+    window.updateEmbeddedVisitLinkLabel = updateLabel;
+  }
+
   // ==========================================================================
   // POINTS PHOTO & FENETRE MODALE IMAGE (Meritxell - Prefixe pic-)
   // ==========================================================================
@@ -2294,6 +2319,7 @@
   // Initialise l'ecran d'accueil, le selecteur de langue et affiche la premiere scene.
   splashInitModal();
   langInitSwitcher();
+  initEmbeddedVisitLink();
   initNetworkAwareness();
   registerOfflineCache();
   switchScene(scenes[0]);
