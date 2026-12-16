@@ -109,7 +109,7 @@ body.multiple-scenes.mobile #titleBar {
 
 #fullscreenToggle {
   display: none;
-  position: absolute;
+  position: fixed;
   top: 0;
   right: 0;
   width: 40px;
@@ -135,7 +135,7 @@ body.fullscreen-enabled #fullscreenToggle {
 }
 
 #fullscreenToggle .icon {
-  position: absolute;
+  position: fixed;
   top: 8px;
   right: 8px;
   width: 24px;
