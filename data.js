@@ -1106,6 +1106,7 @@ var APP_DATA = {
           "pitch": 0.20848180246050418,
           "title": "I 11: Two bones (left)",
           "title_en": "Mammoth bones (left)",
+          "title_fr": "Os de mammouth (gauche)",
           "title_ro": "Oase de mamut (stânga)",
           "text": "Text",
           "objects": [
@@ -1132,6 +1133,7 @@ var APP_DATA = {
           "pitch": 0.12322759573199349,
           "title": "I 11: Two bones (right)",
           "title_en": "Mammoth bones (right)",
+          "title_fr": "Os de mammouth (droite)",
           "title_ro": "Oase de mamut (dreapta)",
           "text": "Text",
           "objects": [
@@ -1157,6 +1159,7 @@ var APP_DATA = {
           "title": "I 11: Mammoth Jaw (?)",
           "title_ro": "Mandibulă de mamut",
           "title_en": "Mammoth mandible",
+          "title_fr": "Mandibule de mammouth",
           "desc_ro": "Mandibulă de mamut din colecția Liceului Tehnologic Jimbolia",
           "desc_en": "Mammoth mandible from the collection of Jimbolia Technological High School",
           "text": "Text",
@@ -1171,6 +1174,7 @@ var APP_DATA = {
           "pitch": -0.06870048533438222,
           "title": "I 11: Mammoth tusk",
           "title_en": "Mammoth tusk",
+          "title_fr": "Défense de mammouth",
           "title_ro": "Fildeș de mamut",
           "text": "Text",
           "objects": [

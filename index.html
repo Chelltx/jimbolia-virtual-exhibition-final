@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ro">
+<html lang="fr">
 <head>
 <title>Cu toate tiglele pe casa </title>
 <meta charset="utf-8">
@@ -12,20 +12,23 @@
 <div id="splash-modal" class="splash-overlay" role="dialog" aria-modal="true" aria-labelledby="splash-title">
   <div class="splash-card">
     <div id="splash-badge" class="splash-badge">JIMBOLIA • TUR VIRTUAL 360°</div>
-    <h1 id="splash-title" class="splash-title">Cu toate țiglele pe casă</h1>
+    <h1 id="splash-title" class="splash-title">Toutes les tuiles sur le toit</h1>
     <p id="splash-desc" class="splash-desc">
-      Bine ați venit în reprezentarea virtuală interactivă a expoziției temporare „Cu toate țiglele pe casă” din Jimbolia.
-      Explorați sălile la 360°, examinați exponatele în detaliu și consultați documentele colecției.
+      Bienvenue dans la représentation virtuelle interactive de l’exposition temporaire « Toutes les tuiles sur le toit » à Jimbolia. Explorez les salles à 360°, examinez les pièces en détail et consultez les documents de la collection.
     </p>
-    <div class="splash-lang-prompt">Alege limba / Choose your language</div>
+    <div class="splash-lang-prompt">Choisissez votre langue</div>
     <div class="splash-actions">
-      <button type="button" class="splash-lang-btn active" data-splash-lang="ro">
+      <button type="button" class="splash-lang-btn" data-splash-lang="ro">
         <span class="splash-lang-code">RO</span>
         <span class="splash-lang-name">Română</span>
       </button>
       <button type="button" class="splash-lang-btn" data-splash-lang="en">
         <span class="splash-lang-code">EN</span>
         <span class="splash-lang-name">English</span>
+      </button>
+      <button type="button" class="splash-lang-btn active" data-splash-lang="fr">
+        <span class="splash-lang-code">FR</span>
+        <span class="splash-lang-name">Français</span>
       </button>
     </div>
   </div>
@@ -161,18 +164,39 @@
   <img class="icon on" src="img/collapse.png">
 </a>
 
-<!-- Selecteur de langue RO | EN en haut a droite (Xavier) -->
-<div id="lang-switcher" class="lang-switcher" role="group" aria-label="Language selector">
-  <div class="lang-switcher-track" data-active="ro">
+<!-- Sélecteur de langue RO | EN | FR -->
+<div id="lang-switcher" class="lang-switcher" role="group" aria-label="Sélecteur de langue">
+  <div class="lang-switcher-track" data-active="fr">
     <span class="lang-switcher-slider" aria-hidden="true"></span>
-    <button type="button" class="lang-switcher-btn active" data-lang="ro" title="Română">
+    <button type="button" class="lang-switcher-btn" data-lang="ro" title="Română">
       <span class="lang-switcher-label">RO</span>
     </button>
     <button type="button" class="lang-switcher-btn" data-lang="en" title="English">
       <span class="lang-switcher-label">EN</span>
     </button>
+    <button type="button" class="lang-switcher-btn active" data-lang="fr" title="Français">
+      <span class="lang-switcher-label">FR</span>
+    </button>
   </div>
 </div>
+
+<button id="video-gallery-toggle" class="video-gallery-toggle" type="button" aria-controls="video-gallery" aria-expanded="false">
+  <span aria-hidden="true">▶</span> Vidéos de l’exposition
+</button>
+
+<section id="video-gallery" class="video-gallery" role="dialog" aria-modal="true" aria-labelledby="video-gallery-title" aria-hidden="true">
+  <div class="video-gallery-panel">
+    <header class="video-gallery-header">
+      <div>
+        <p class="video-gallery-kicker">JIMBOLIA</p>
+        <h2 id="video-gallery-title">Vidéos de l’exposition</h2>
+        <p class="video-gallery-intro">Découvrez les histoires, les objets et les ossements présentés dans l’exposition.</p>
+      </div>
+      <button id="video-gallery-close" class="video-gallery-close" type="button" title="Fermer">×</button>
+    </header>
+    <div id="video-gallery-grid" class="video-gallery-grid"></div>
+  </div>
+</section>
 
 <a href="javascript:void(0)" id="viewUp" class="viewControlButton viewControlButton-1">
   <img class="icon" src="img/up.png">
@@ -221,6 +245,7 @@
     <div id="item-modal-header" class="item-modal-header">
       <h2 id="item-modal-title" class="item-modal-title"></h2>
       <div class="item-modal-actions">
+        <button id="item-modal-3d-btn" class="item-modal-3d-btn" type="button" title="Voir en 3D">3D</button>
         <button id="item-modal-zoom-btn" class="item-modal-zoom-btn" type="button" title="Zoom">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="11" cy="11" r="8"></circle>
@@ -243,6 +268,7 @@
     <div id="item-modal-stage" class="item-modal-stage">
       <div class="item-modal-pedestal" aria-hidden="true"></div>
       <img id="item-modal-img" class="item-modal-img" src="" alt="">
+      <model-viewer id="item-modal-model" class="item-modal-model" camera-controls auto-rotate shadow-intensity="0.7" interaction-prompt="none" aria-label="Modèle 3D"></model-viewer>
       <div id="item-modal-tabs" class="item-modal-tabs"></div>
       <div id="item-modal-hint" class="item-modal-hint"></div>
     </div>
@@ -295,6 +321,7 @@
 <script src="vendor/screenfull.min.js" ></script>
 <script src="vendor/bowser.min.js" ></script>
 <script src="vendor/marzipano.js" ></script>
+<script type="module" src="https://unpkg.com/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
 
 <script src="data.js"></script>
 <script src="index.js"></script>

@@ -21,8 +21,8 @@
   var screenfull = window.screenfull;
   var data = window.APP_DATA;
 
-  // Langue par defaut : Roumain ('ro')
-  var currentLang = 'ro';
+  // Langue par défaut : français ('fr')
+  var currentLang = 'fr';
   var activeScene = null;
   var txtHotspotsRegistry = [];
   var contentHotspotRegistry = [];
@@ -78,8 +78,77 @@
       itemDefaultView: 'Photo',
       picZoomIn: 'Zoom in',
       picZoomOut: 'Zoom out'
+    },
+    fr: {
+      splashBadge: 'JIMBOLIA • VISITE VIRTUELLE À 360°',
+      splashTitle: 'Toutes les tuiles sur le toit',
+      splashDesc: 'Bienvenue dans la représentation virtuelle interactive de l’exposition temporaire « Toutes les tuiles sur le toit » à Jimbolia. Explorez les salles à 360°, examinez les pièces en détail et consultez les documents de la collection.',
+      cta: '📄 Cliquez pour ouvrir le document (PDF)',
+      openNewTab: 'Ouvrir dans un nouvel onglet ↗',
+      close: 'Fermer',
+      itemZoomHover: '🔍 Cliquez pour agrandir',
+      itemViewsSuffix: 'vues',
+      itemObjectsSuffix: 'objets',
+      itemHintZoomIn: 'Cliquez sur l’objet pour agrandir ×2',
+      itemHintRotate: 'Faites glisser pour faire pivoter • Cliquez pour agrandir',
+      itemHintZoomOut: 'Faites glisser pour explorer • Cliquez pour réinitialiser',
+      itemDefaultObject: 'Objet',
+      itemDefaultView: 'Vue',
+      picZoomIn: 'Agrandir',
+      picZoomOut: 'Rétrécir'
     }
   };
+
+  var FRENCH_SCENE_NAMES = {
+    '0-1-outside-pano-1-final': '01. Extérieur',
+    '1-2-outside-pano-2-final': '02. Extérieur',
+    '2-3-downstairs-pano-1-final': '03. Hall d’accueil',
+    '3-4-midstairs-pano-1-final': '04. Les fabriques de Jimbolia',
+    '4-5-upstairs-pano-1-final': '05. Les fabriques de Jimbolia 2',
+    '5-6-room-1-pano-1-final': '06. La dynastie Bohn',
+    '6-7-room-1-pano-2-final': '07. Géologie et argile',
+    '7-8-room-1-pano-3-final': '08. Extraction et transport',
+    '8-9-room-1-pano-4-final': '09. Transport 2',
+    '9-10-room-1-pano-5-final': '10. La famille Treiss',
+    '10-11-room-1-pano-6-final': '11. Paléontologie',
+    '11-12-upstairs-pano-2-final': '12. Objets décoratifs',
+    '12-13-midstairs-pano-2-final': '13. Bâtiments'
+  };
+
+  var EXHIBITION_VIDEOS = [
+    ['vvLMchgDwdo', 'Jimbolia Brick Factories: Bohn Empire, Mammoth Bones & Clay'],
+    ['WKZ1FPACv3s', 'Quels risques le fondateur a-t-il pris ?'],
+    ['1NxqVbxeNik', 'Tous les ossements de mammouth sont-ils exposés ?'],
+    ['L9X_EshCFA8', 'Quelle est l’église située à Jimbolia ?'],
+    ['6E_HcfwxGvo', 'Other objects made in Jimbolia'],
+    ['JT7snBZ7JZY', 'Découverte d’ossements de mammouth à Jimbolia en 1972'],
+    ['Sj83k97B3g4', 'Pourquoi ce futur ingénieur avait-il peur de toucher des os de mammouth ?'],
+    ['LkgkFVwmlX4', 'Quels ossements de mammouth ont été retrouvés ?'],
+    ['6wK2zvsG0fI', 'Qui a fait grandir l’empire ?'],
+    ['ewA77iyKmco', 'Who was Muschong?'],
+    ['JTbJNg0HaUE', 'Le rôle de Ricardo dans le modèle 3D'],
+    ['_Z_cLQwYKwQ', 'Comment des os de mammouth deviennent un support pédagogique'],
+    ['XARg9lk7wNQ', 'Un bâtiment célèbre construit avec des briques de Jimbolia'],
+    ['NviGFYnC6d8', 'Qui a fondé l’empire Bohn ?'],
+    ['Ci34bHCsds8', 'Qu’est-ce qui déplaçait la terre avant les locomotives ?'],
+    ['F1vXSFCIRNU', 'How were tiles loaded into the ovens?'],
+    ['Y7cStKvAV_0', 'Pourquoi y a-t-il une pagode à Jimbolia ?'],
+    ['WeDtGmWvAqQ', 'La maison unique près de l’église'],
+    ['nMp83TJhAl0', 'Did the factory have its own craftsmen?'],
+    ['qi7I598oUb0', 'Quelle mission lui a été confiée, et pourquoi a-t-elle changé ?'],
+    ['M0gWPBUD2bI', 'Quelles locomotives étaient utilisées sous le communisme ?'],
+    ['Xiz9fuawnW4', 'Qui était Peter Klein ?'],
+    ['W2W9WK-Qfug', 'Comment étaient produites les tuiles et les briques ?'],
+    ['K1cDFKjOZ4k', 'Les enfants peuvent-ils creuser ici pour trouver des vestiges ?'],
+    ['sE04tYX1ZhU', 'Comment Bohn a pris le contrôle de l’usine Tschirch'],
+    ['-U4w91rh8r4', 'S’est-il fait des amis avec des bénévoles d’autres pays ?'],
+    ['lDlQRKlG334', 'Qui étaient les rivaux de Bohn ?'],
+    ['SZ9c9l2whYc', 'Pourquoi existe-t-il un quartier ouvrier ?'],
+    ['jTCqAAAYKfI', 'En quoi le quartier des ouvriers est-il différent ?'],
+    ['eIIVbaw5nVM', 'Pourquoi cette église gothique a-t-elle été construite ?'],
+    ['49H7vv8IIsU', 'Que va-t-il faire après le projet ?'],
+    ['ZtvLHQicjRs', 'Ce qu’il ressent face à de vrais ossements fragiles']
+  ];
 
   // Grab elements from DOM.
   var panoElement = document.querySelector('#pano');
@@ -248,10 +317,34 @@
     if (!sceneData) {
       return '';
     }
+    if (lang === 'fr' && FRENCH_SCENE_NAMES[sceneData.id]) {
+      return FRENCH_SCENE_NAMES[sceneData.id];
+    }
     if (lang === 'en' && typeof sceneData.nameEn === 'string' && sceneData.nameEn.trim() !== '') {
       return sceneData.nameEn.trim();
     }
     return sceneData.name || '';
+  }
+
+  function getLocalizedValue(source, field, lang, fallback) {
+    if (!source) {
+      return fallback || '';
+    }
+    var localized = source[field + '_' + lang];
+    if (typeof localized === 'string' && localized.trim() !== '') {
+      return localized;
+    }
+    if (lang === 'fr') {
+      localized = source[field + '_en'];
+      if (typeof localized === 'string' && localized.trim() !== '') {
+        return localized;
+      }
+    }
+    localized = source[field + '_ro'];
+    if (typeof localized === 'string' && localized.trim() !== '') {
+      return localized;
+    }
+    return typeof source[field] === 'string' ? source[field] : (fallback || '');
   }
 
   function updateAllSceneListNames(lang) {
@@ -657,7 +750,7 @@
   }
 
   function langSetLanguage(lang) {
-    if (lang !== 'ro' && lang !== 'en') {
+    if (lang !== 'ro' && lang !== 'en' && lang !== 'fr') {
       return;
     }
     currentLang = lang;
@@ -771,27 +864,15 @@
       }
       // Met a jour la description de l'image courante avec fallback
       if (picDescEl) {
-        var descKey = 'desc_' + lang;
         var descText = '';
         var currentImgObj = activePicHotspot.images && Array.isArray(activePicHotspot.images)
           ? activePicHotspot.images[picCurrentIndex]
           : null;
 
         // 1. Essayer la description de l'image specifique
-        if (currentImgObj && currentImgObj[descKey] && currentImgObj[descKey].trim() !== '') {
-          descText = currentImgObj[descKey];
-        }
-        // 2. Fallback sur la description du hotspot
-        else if (activePicHotspot[descKey] && activePicHotspot[descKey].trim() !== '') {
-          descText = activePicHotspot[descKey];
-        }
-        // 3. Fallback final sur text_
-        else {
-          var textKey = 'text_' + lang;
-          if (activePicHotspot[textKey] && activePicHotspot[textKey].trim() !== '') {
-            descText = activePicHotspot[textKey];
-          }
-        }
+        descText = getLocalizedValue(currentImgObj, 'desc', lang, '');
+        if (!descText) descText = getLocalizedValue(activePicHotspot, 'desc', lang, '');
+        if (!descText) descText = getLocalizedValue(activePicHotspot, 'text', lang, '');
         picDescEl.textContent = descText;
       }
       if (picCloseBtn) {
@@ -824,17 +905,12 @@
   }
 
   function txtGetTitle(hotspot, lang) {
-    var key = 'title_' + lang;
-    var raw = hotspot[key] || hotspot.title || '';
+    var raw = getLocalizedValue(hotspot, 'title', lang, hotspot.title || '');
     return txtFormatTitle(raw);
   }
 
   function txtGetText(hotspot, lang) {
-    var key = 'text_' + lang;
-    if (typeof hotspot[key] === 'string' && hotspot[key].trim() !== '') {
-      return hotspot[key];
-    }
-    return hotspot.text || '';
+    return getLocalizedValue(hotspot, 'text', lang, hotspot.text || '');
   }
 
   function txtCreateHotspot(hotspot) {
@@ -1006,11 +1082,7 @@
   // ==========================================================================
 
   function itemGetTitle(hotspot, lang) {
-    var key = 'title_' + lang;
-    if (typeof hotspot[key] === 'string' && hotspot[key].trim() !== '') {
-      return hotspot[key].trim();
-    }
-    return '';
+    return getLocalizedValue(hotspot, 'title', lang, '').trim();
   }
 
   function itemGetActiveTitle(hotspot, objIndex, imgIndex, lang) {
@@ -1019,21 +1091,12 @@
     if (currentObj) {
       var images = Array.isArray(currentObj.images) ? currentObj.images : [];
       var currentImg = images[imgIndex];
-      var titleKey = 'title_' + lang;
-      var labelKey = 'label_' + lang;
-
-      if (currentImg && typeof currentImg[titleKey] === 'string' && currentImg[titleKey].trim() !== '') {
-        return currentImg[titleKey].trim();
-      }
-      if (typeof currentObj[titleKey] === 'string' && currentObj[titleKey].trim() !== '') {
-        return currentObj[titleKey].trim();
-      }
-      if (typeof currentObj[labelKey] === 'string' && currentObj[labelKey].trim() !== '') {
-        return currentObj[labelKey].trim();
-      }
-      if (typeof currentObj.label === 'string' && currentObj.label.trim() !== '') {
-        return currentObj.label.trim();
-      }
+      var imageTitle = getLocalizedValue(currentImg, 'title', lang, '');
+      if (imageTitle.trim() !== '') return imageTitle.trim();
+      var objectTitle = getLocalizedValue(currentObj, 'title', lang, '');
+      if (objectTitle.trim() !== '') return objectTitle.trim();
+      var objectLabel = getLocalizedValue(currentObj, 'label', lang, '');
+      if (objectLabel.trim() !== '') return objectLabel.trim();
     }
     return itemGetTitle(hotspot, lang);
   }
@@ -1054,13 +1117,13 @@
   }
 
   function itemGetDescription(hotspot, lang) {
-    var descKey = 'desc_' + lang;
-    if (typeof hotspot[descKey] === 'string' && hotspot[descKey].trim() !== '') {
-      return hotspot[descKey].trim();
+    var description = getLocalizedValue(hotspot, 'desc', lang, '');
+    if (description.trim() !== '') {
+      return description.trim();
     }
-    var textKey = 'text_' + lang;
-    if (typeof hotspot[textKey] === 'string' && hotspot[textKey].trim() !== '' && hotspot[textKey].trim() !== 'Text') {
-      return hotspot[textKey].trim();
+    var text = getLocalizedValue(hotspot, 'text', lang, '');
+    if (text.trim() !== '' && text.trim() !== 'Text') {
+      return text.trim();
     }
     return '';
   }
@@ -1078,25 +1141,11 @@
   }
 
   function itemGetObjectLabel(obj, index, lang) {
-    var key = 'label_' + lang;
-    if (obj && typeof obj[key] === 'string' && obj[key].trim() !== '') {
-      return obj[key].trim();
-    }
-    if (obj && typeof obj.label === 'string' && obj.label.trim() !== '') {
-      return obj.label.trim();
-    }
-    return UI_TRANSLATIONS[lang].itemDefaultObject + ' ' + (index + 1);
+    return getLocalizedValue(obj, 'label', lang, UI_TRANSLATIONS[lang].itemDefaultObject + ' ' + (index + 1)).trim();
   }
 
   function itemGetImageLabel(imgObj, index, lang) {
-    var key = 'label_' + lang;
-    if (imgObj && typeof imgObj[key] === 'string' && imgObj[key].trim() !== '') {
-      return imgObj[key].trim();
-    }
-    if (imgObj && typeof imgObj.label === 'string' && imgObj.label.trim() !== '') {
-      return imgObj.label.trim();
-    }
-    return UI_TRANSLATIONS[lang].itemDefaultView + ' ' + (index + 1);
+    return getLocalizedValue(imgObj, 'label', lang, UI_TRANSLATIONS[lang].itemDefaultView + ' ' + (index + 1)).trim();
   }
 
   function itemGetHoverBadge(hotspot, lang) {
@@ -1110,6 +1159,23 @@
       return ui.itemZoomHover + ' • ' + imgCount + ' ' + ui.itemViewsSuffix;
     }
     return ui.itemZoomHover;
+  }
+
+  function getItemModelPath(hotspot, objectIndex) {
+    var title = String(hotspot && (hotspot.title_en || hotspot.title || '')).toLowerCase();
+    if (title.indexOf('two bones (left)') !== -1) {
+      return objectIndex === 1 ? 'assets/models/bone-2.glb' : 'assets/models/bone-1.glb';
+    }
+    if (title.indexOf('two bones (right)') !== -1) {
+      return objectIndex === 1 ? 'assets/models/bone-4.glb' : 'assets/models/bone-3.glb';
+    }
+    if (title.indexOf('mammoth jaw') !== -1 || title.indexOf('mandible') !== -1) {
+      return 'assets/models/bone-5.glb';
+    }
+    if (title.indexOf('mammoth tusk') !== -1) {
+      return 'assets/models/bone-ivory.glb';
+    }
+    return '';
   }
 
   function itemCreateHotspot(hotspot) {
@@ -1186,6 +1252,7 @@
     var modal = document.getElementById('item-modal');
     var closeBtn = document.getElementById('item-modal-close');
     var zoomBtn = document.getElementById('item-modal-zoom-btn');
+    var modelBtn = document.getElementById('item-modal-3d-btn');
     var stage = document.getElementById('item-modal-stage');
     var img = document.getElementById('item-modal-img');
 
@@ -1207,6 +1274,19 @@
       zoomBtn.addEventListener('click', function(event) {
         event.stopPropagation();
         itemSetZoom(!itemIsZoomed);
+      });
+    }
+
+    if (modelBtn) {
+      modelBtn.addEventListener('click', function(event) {
+        event.stopPropagation();
+        var model = document.getElementById('item-modal-model');
+        var image = document.getElementById('item-modal-img');
+        if (!model || !model.getAttribute('src')) return;
+        var showingModel = model.classList.toggle('item-model-visible');
+        if (image) image.style.display = showingModel ? 'none' : '';
+        modelBtn.classList.toggle('active', showingModel);
+        modelBtn.textContent = showingModel ? '2D' : '3D';
       });
     }
 
@@ -1315,7 +1395,10 @@
       return;
     }
     var ui = UI_TRANSLATIONS[currentLang];
-    hintEl.textContent = itemIsZoomed ? ui.itemHintZoomOut : ui.itemHintZoomIn;
+    var objects = activeItemHotspot ? itemGetNormalizedObjects(activeItemHotspot) : [];
+    var currentObj = objects[activeObjectIndex];
+    var hasMultipleViews = currentObj && currentObj.images && currentObj.images.length > 1;
+    hintEl.textContent = itemIsZoomed ? ui.itemHintZoomOut : (hasMultipleViews && ui.itemHintRotate ? ui.itemHintRotate : ui.itemHintZoomIn);
   }
 
   function itemSetZoom(zoomed) {
@@ -1456,9 +1539,22 @@
     itemUpdateModalHeader(activeItemHotspot, activeObjectIndex, index, currentLang);
 
     var img = document.getElementById('item-modal-img');
+    var model = document.getElementById('item-modal-model');
+    var modelBtn = document.getElementById('item-modal-3d-btn');
     if (img) {
       img.src = images[index].src;
+      img.style.display = '';
       img.alt = itemGetActiveTitle(activeItemHotspot, activeObjectIndex, index, currentLang);
+    }
+    if (model) {
+      model.setAttribute('src', getItemModelPath(activeItemHotspot, activeObjectIndex));
+      model.classList.remove('item-model-visible');
+    }
+    if (modelBtn) {
+      modelBtn.style.display = getItemModelPath(activeItemHotspot, activeObjectIndex) ? 'inline-flex' : 'none';
+      modelBtn.setAttribute('title', currentLang === 'fr' ? 'Voir en 3D' : 'View in 3D');
+      modelBtn.classList.remove('active');
+      modelBtn.textContent = '3D';
     }
 
     var tabButtons = document.querySelectorAll('#item-modal-tabs .item-modal-tab-btn');
@@ -1516,25 +1612,14 @@
   // ==========================================================================
 
   function picGetTitle(hotspot, lang) {
-    var key = 'title_' + lang;
-    if (typeof hotspot[key] === 'string' && hotspot[key].trim() !== '') {
-      return hotspot[key].trim();
-    }
+    var localizedTitle = getLocalizedValue(hotspot, 'title', lang, '');
+    if (localizedTitle.trim() !== '') return localizedTitle.trim();
     // Fallback: strip the "P" prefix from the generic title
     return txtFormatTitle(hotspot.title || '');
   }
 
   function picGetDescription(hotspot, lang) {
-    var key = 'desc_' + lang;
-    if (typeof hotspot[key] === 'string' && hotspot[key].trim() !== '') {
-      return hotspot[key].trim();
-    }
-    // Fallback: use the generic text field
-    var textKey = 'text_' + lang;
-    if (typeof hotspot[textKey] === 'string' && hotspot[textKey].trim() !== '') {
-      return hotspot[textKey].trim();
-    }
-    return '';
+    return getLocalizedValue(hotspot, 'desc', lang, getLocalizedValue(hotspot, 'text', lang, '')).trim();
   }
 
   function picCreateHotspot(hotspot) {
@@ -1696,6 +1781,8 @@
     if (hintTooltip) {
       if (currentLang === 'ro') {
         hintTooltip.textContent = 'Ține apăsat click pentru a trage imaginea zoom';
+      } else if (currentLang === 'fr') {
+        hintTooltip.textContent = 'Maintenez le clic pour déplacer l’image agrandie';
       } else {
         hintTooltip.textContent = 'Hold click to drag zoomed image';
       }
@@ -1722,18 +1809,7 @@
 
     // Functie pentru a obtine descrierea cu fallback
     function getImageDescription(imgObj, hotspot, lang) {
-      var descKey = 'desc_' + lang;
-      if (imgObj && imgObj[descKey] && imgObj[descKey].trim() !== '') {
-        return imgObj[descKey];
-      }
-      if (hotspot[descKey] && hotspot[descKey].trim() !== '') {
-        return hotspot[descKey];
-      }
-      var textKey = 'text_' + lang;
-      if (hotspot[textKey] && hotspot[textKey].trim() !== '') {
-        return hotspot[textKey];
-      }
-      return '';
+      return getLocalizedValue(imgObj, 'desc', lang, getLocalizedValue(hotspot, 'desc', lang, getLocalizedValue(hotspot, 'text', lang, '')));
     }
 
     picCurrentIndex = 0;
@@ -2005,17 +2081,12 @@
   // ==========================================================================
 
   function contentHotspotGetTitle(hotspot, lang) {
-    var key = 'title_' + lang;
-    var raw = hotspot[key] || hotspot.title || '';
+    var raw = getLocalizedValue(hotspot, 'title', lang, hotspot.title || '');
     return raw.replace(/^C\s*\d*\s*:\s*/i, '');
   }
 
   function contentHotspotGetText(hotspot, lang) {
-    var key = 'text_' + lang;
-    if (typeof hotspot[key] === 'string' && hotspot[key].trim() !== '') {
-      return hotspot[key];
-    }
-    return hotspot.text || '';
+    return getLocalizedValue(hotspot, 'text', lang, hotspot.text || '');
   }
 
   function contentHotspotCreate(hotspot) {
@@ -2102,19 +2173,11 @@
   // ==========================================================================
 
   function infoGetTitle(hotspot, lang) {
-    var key = 'title_' + lang;
-    if (typeof hotspot[key] === 'string' && hotspot[key].trim() !== '') {
-      return hotspot[key].trim();
-    }
-    return hotspot.title || '';
+    return getLocalizedValue(hotspot, 'title', lang, hotspot.title || '').trim();
   }
 
   function infoGetText(hotspot, lang) {
-    var key = 'text_' + lang;
-    if (typeof hotspot[key] === 'string' && hotspot[key].trim() !== '') {
-      return hotspot[key].trim();
-    }
-    return hotspot.text || '';
+    return getLocalizedValue(hotspot, 'text', lang, hotspot.text || '').trim();
   }
 
   function infoCreateHotspot(hotspot) {
@@ -2187,9 +2250,53 @@
     return wrapper;
   }
 
+  function initVideoGallery() {
+    var gallery = document.getElementById('video-gallery');
+    var grid = document.getElementById('video-gallery-grid');
+    var openButton = document.getElementById('video-gallery-toggle');
+    var closeButton = document.getElementById('video-gallery-close');
+    if (!gallery || !grid || !openButton || !closeButton) return;
+
+    for (var i = 0; i < EXHIBITION_VIDEOS.length; i++) {
+      var video = EXHIBITION_VIDEOS[i];
+      var card = document.createElement('article');
+      card.className = 'video-card';
+
+      var frame = document.createElement('iframe');
+      frame.loading = 'lazy';
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(video[0]) + '?rel=0';
+      frame.title = video[1];
+      frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      frame.allowFullscreen = true;
+
+      var title = document.createElement('h3');
+      title.textContent = video[1];
+      card.appendChild(frame);
+      card.appendChild(title);
+      grid.appendChild(card);
+    }
+
+    function setOpen(isOpen) {
+      gallery.classList.toggle('video-gallery-visible', isOpen);
+      gallery.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+      openButton.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      document.body.classList.toggle('video-gallery-open', isOpen);
+    }
+
+    openButton.addEventListener('click', function() { setOpen(true); });
+    closeButton.addEventListener('click', function() { setOpen(false); });
+    gallery.addEventListener('click', function(event) {
+      if (event.target === gallery) setOpen(false);
+    });
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape' && gallery.classList.contains('video-gallery-visible')) setOpen(false);
+    });
+  }
+
   // Initialise l'ecran d'accueil, le selecteur de langue et affiche la premiere scene.
   splashInitModal();
   langInitSwitcher();
+  initVideoGallery();
   switchScene(scenes[0]);
 
 })();
