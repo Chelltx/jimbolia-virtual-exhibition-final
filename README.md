@@ -2,7 +2,7 @@
 
 An interactive virtual exhibition dedicated to the industrial, cultural and natural heritage of Jimbolia, Romania.
 
-The website combines a 360° tour of the exhibition spaces with historical documents, photographs, interactive 3D mammoth bones and videos from the exhibition.
+The website combines a 360° tour of the exhibition spaces with historical documents, photographs and interactive 3D mammoth bones.
 
 ## Features
 
@@ -11,7 +11,6 @@ The website combines a 360° tour of the exhibition spaces with historical docum
 - Romanian, English and French interface options.
 - Interactive document, photograph and object hotspots.
 - Interactive mammoth-bone models in GLB format, displayed with [`<model-viewer>`](https://modelviewer.dev/).
-- Exhibition video gallery with YouTube embeds.
 - Fullscreen mode, autorotation and touch-friendly controls.
 - Responsive layout for desktop, tablet and mobile devices.
 
@@ -68,10 +67,6 @@ Hotspot prefixes determine the interaction type:
 ### 3D models
 
 Place optimized `.glb` files in `assets/models/`. The mammoth-bone mappings are defined in `index.js` in `getItemModelPath()` and are connected to the corresponding object hotspots in `data.js`.
-
-### Exhibition videos
-
-The video gallery is defined by the `EXHIBITION_VIDEOS` array in `index.js`. Each entry contains a YouTube video ID and display title. Videos are embedded with YouTube's privacy-enhanced domain and loaded lazily.
 
 ## Deployment
 

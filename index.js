@@ -81,8 +81,8 @@
     },
     fr: {
       splashBadge: 'JIMBOLIA • VISITE VIRTUELLE À 360°',
-      splashTitle: 'Toutes les tuiles sur le toit',
-      splashDesc: 'Bienvenue dans la représentation virtuelle interactive de l’exposition temporaire « Toutes les tuiles sur le toit » à Jimbolia. Explorez les salles à 360°, examinez les pièces en détail et consultez les documents de la collection.',
+      splashTitle: 'Cu toate țiglele pe casă',
+      splashDesc: 'Bienvenue dans la représentation virtuelle interactive de l’exposition temporaire « Cu toate țiglele pe casă » à Jimbolia. Explorez les salles à 360°, examinez les pièces en détail et consultez les documents de la collection.',
       cta: '📄 Cliquez pour ouvrir le document (PDF)',
       openNewTab: 'Ouvrir dans un nouvel onglet ↗',
       close: 'Fermer',
@@ -112,43 +112,22 @@
     '9-10-room-1-pano-5-final': '10. La famille Treiss',
     '10-11-room-1-pano-6-final': '11. Paléontologie',
     '11-12-upstairs-pano-2-final': '12. Objets décoratifs',
-    '12-13-midstairs-pano-2-final': '13. Bâtiments'
+    '12-13-midstairs-pano-2-final': '13. Édifices',
+    '13-14-downstairs-pano-2-final': '14. Processus de production',
+    '14-15-tunnel-pano-1-final': '15. Four Hoffmann',
+    '15-16-room-2-pano-1-final': '16. Projection de 2018',
+    '16-17-room-2-pano-2-clean-final': '17. Monographie de la céramique',
+    '17-18-room-2-pano-3-final': '18. Tuiles des voisins',
+    '18-19-room-3-pano-1-final': '19. Salle 3',
+    '19-20-room-3-pano-2-clean-final': '20. Bohn 1934',
+    '20-21-room-3-pano-3-final': '21. Terre cuite et langage',
+    '21-22-room-3-pano-4-final': '22. Affiches et publicités',
+    '22-23-room-3-pano-5-final': '23. Pyramide de la vie',
+    '23-24-room-3-pano-6-final': '24. Conditions de travail',
+    '24-25-room-3-pano-7-final': '25. Les ouvriers kubikos',
+    '25-26-room-3-pano-8-final': '26. Bohn 1931'
   };
 
-  var EXHIBITION_VIDEOS = [
-    ['vvLMchgDwdo', 'Jimbolia Brick Factories: Bohn Empire, Mammoth Bones & Clay'],
-    ['WKZ1FPACv3s', 'Quels risques le fondateur a-t-il pris ?'],
-    ['1NxqVbxeNik', 'Tous les ossements de mammouth sont-ils exposés ?'],
-    ['L9X_EshCFA8', 'Quelle est l’église située à Jimbolia ?'],
-    ['6E_HcfwxGvo', 'Other objects made in Jimbolia'],
-    ['JT7snBZ7JZY', 'Découverte d’ossements de mammouth à Jimbolia en 1972'],
-    ['Sj83k97B3g4', 'Pourquoi ce futur ingénieur avait-il peur de toucher des os de mammouth ?'],
-    ['LkgkFVwmlX4', 'Quels ossements de mammouth ont été retrouvés ?'],
-    ['6wK2zvsG0fI', 'Qui a fait grandir l’empire ?'],
-    ['ewA77iyKmco', 'Who was Muschong?'],
-    ['JTbJNg0HaUE', 'Le rôle de Ricardo dans le modèle 3D'],
-    ['_Z_cLQwYKwQ', 'Comment des os de mammouth deviennent un support pédagogique'],
-    ['XARg9lk7wNQ', 'Un bâtiment célèbre construit avec des briques de Jimbolia'],
-    ['NviGFYnC6d8', 'Qui a fondé l’empire Bohn ?'],
-    ['Ci34bHCsds8', 'Qu’est-ce qui déplaçait la terre avant les locomotives ?'],
-    ['F1vXSFCIRNU', 'How were tiles loaded into the ovens?'],
-    ['Y7cStKvAV_0', 'Pourquoi y a-t-il une pagode à Jimbolia ?'],
-    ['WeDtGmWvAqQ', 'La maison unique près de l’église'],
-    ['nMp83TJhAl0', 'Did the factory have its own craftsmen?'],
-    ['qi7I598oUb0', 'Quelle mission lui a été confiée, et pourquoi a-t-elle changé ?'],
-    ['M0gWPBUD2bI', 'Quelles locomotives étaient utilisées sous le communisme ?'],
-    ['Xiz9fuawnW4', 'Qui était Peter Klein ?'],
-    ['W2W9WK-Qfug', 'Comment étaient produites les tuiles et les briques ?'],
-    ['K1cDFKjOZ4k', 'Les enfants peuvent-ils creuser ici pour trouver des vestiges ?'],
-    ['sE04tYX1ZhU', 'Comment Bohn a pris le contrôle de l’usine Tschirch'],
-    ['-U4w91rh8r4', 'S’est-il fait des amis avec des bénévoles d’autres pays ?'],
-    ['lDlQRKlG334', 'Qui étaient les rivaux de Bohn ?'],
-    ['SZ9c9l2whYc', 'Pourquoi existe-t-il un quartier ouvrier ?'],
-    ['jTCqAAAYKfI', 'En quoi le quartier des ouvriers est-il différent ?'],
-    ['eIIVbaw5nVM', 'Pourquoi cette église gothique a-t-elle été construite ?'],
-    ['49H7vv8IIsU', 'Que va-t-il faire après le projet ?'],
-    ['ZtvLHQicjRs', 'Ce qu’il ressent face à de vrais ossements fragiles']
-  ];
 
   // Grab elements from DOM.
   var panoElement = document.querySelector('#pano');
@@ -2245,53 +2224,9 @@
     return wrapper;
   }
 
-  function initVideoGallery() {
-    var gallery = document.getElementById('video-gallery');
-    var grid = document.getElementById('video-gallery-grid');
-    var openButton = document.getElementById('video-gallery-toggle');
-    var closeButton = document.getElementById('video-gallery-close');
-    if (!gallery || !grid || !openButton || !closeButton) return;
-
-    for (var i = 0; i < EXHIBITION_VIDEOS.length; i++) {
-      var video = EXHIBITION_VIDEOS[i];
-      var card = document.createElement('article');
-      card.className = 'video-card';
-
-      var frame = document.createElement('iframe');
-      frame.loading = 'lazy';
-      frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(video[0]) + '?rel=0';
-      frame.title = video[1];
-      frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-      frame.allowFullscreen = true;
-
-      var title = document.createElement('h3');
-      title.textContent = video[1];
-      card.appendChild(frame);
-      card.appendChild(title);
-      grid.appendChild(card);
-    }
-
-    function setOpen(isOpen) {
-      gallery.classList.toggle('video-gallery-visible', isOpen);
-      gallery.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
-      openButton.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-      document.body.classList.toggle('video-gallery-open', isOpen);
-    }
-
-    openButton.addEventListener('click', function() { setOpen(true); });
-    closeButton.addEventListener('click', function() { setOpen(false); });
-    gallery.addEventListener('click', function(event) {
-      if (event.target === gallery) setOpen(false);
-    });
-    document.addEventListener('keydown', function(event) {
-      if (event.key === 'Escape' && gallery.classList.contains('video-gallery-visible')) setOpen(false);
-    });
-  }
-
   // Initialise l'ecran d'accueil, le selecteur de langue et affiche la premiere scene.
   splashInitModal();
   langInitSwitcher();
-  initVideoGallery();
   switchScene(scenes[0]);
 
 })();
