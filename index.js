@@ -29,6 +29,8 @@
   var linkHotspotsRegistry = [];
   var activeModalHotspot = null;
   var sceneTransitionTimer = null;
+  var panoramaPreloadTimer = null;
+  var panoramaPreloadGeneration = 0;
 
   // Registre des points Objets detoures (Xavier - Prefixe item-)
   var itemHotspotsRegistry = [];
@@ -42,6 +44,74 @@
   function hasConstrainedConnection() {
     var connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
     return Boolean(connection && (connection.saveData || connection.effectiveType === 'slow-2g' || connection.effectiveType === '2g' || connection.effectiveType === '3g'));
+  }
+
+  function hasFastLocalConnection() {
+    var connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    return Boolean(connection && (connection.type === 'wifi' || connection.type === 'ethernet'));
+  }
+
+  // Fetch the tiles that are outside the current field of view after the scene
+  // is visible. This makes rotation fluid on a good connection without making
+  // the first image or 3G visits heavier.
+  function preloadActivePanorama(scene) {
+    if (!scene || hasConstrainedConnection() || scene.panoramaPreloaded) {
+      return;
+    }
+
+    var levels = scene.data.levels;
+    var levelIndex = levels.length - 1;
+    var level = levels[levelIndex];
+    if (!level || !level.size || !level.tileSize) {
+      return;
+    }
+
+    var generation = ++panoramaPreloadGeneration;
+    var tilesPerFace = Math.ceil(level.size / level.tileSize);
+    var faces = ['b', 'd', 'f', 'l', 'r', 'u'];
+    var queue = [];
+    var concurrency = 2;
+    var completed = 0;
+
+    for (var faceIndex = 0; faceIndex < faces.length; faceIndex++) {
+      for (var y = 0; y < tilesPerFace; y++) {
+        for (var x = 0; x < tilesPerFace; x++) {
+          queue.push('tiles/' + scene.data.id + '/' + levelIndex + '/' + faces[faceIndex] + '/' + y + '/' + x + '.jpg');
+        }
+      }
+    }
+
+    function loadNext() {
+      if (generation !== panoramaPreloadGeneration || activeScene !== scene) {
+        return;
+      }
+      var url = queue.shift();
+      if (!url) {
+        completed++;
+        if (completed === concurrency) {
+          scene.panoramaPreloaded = true;
+        }
+        return;
+      }
+      fetch(url, { cache: 'force-cache' })
+        .catch(function() {})
+        .then(loadNext);
+    }
+
+    for (var worker = 0; worker < concurrency; worker++) {
+      loadNext();
+    }
+  }
+
+  function schedulePanoramaPreload(scene) {
+    clearTimeout(panoramaPreloadTimer);
+    panoramaPreloadGeneration++;
+    if (hasConstrainedConnection() || scene.panoramaPreloaded) {
+      return;
+    }
+    panoramaPreloadTimer = setTimeout(function() {
+      preloadActivePanorama(scene);
+    }, hasFastLocalConnection() ? 0 : 1800);
   }
 
   // Registre des points Photo (Meritxell - Prefixe pic-)
@@ -641,6 +711,7 @@
     startAutorotate();
     updateSceneName(scene);
     updateSceneList(scene);
+    schedulePanoramaPreload(scene);
   }
 
   function updateSceneName(scene) {
