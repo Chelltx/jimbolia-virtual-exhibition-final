@@ -1780,6 +1780,10 @@
 
     // 1. Pointer Down (Start Pan sau Zoom)
     imgEl.addEventListener('pointerdown', function(e) {
+      // Opreste propagarea evenimentelor parinte
+      e.stopPropagation();
+      e.preventDefault();
+      
       imgEl.setPointerCapture(e.pointerId);
       startX = e.clientX - translateX;
       startY = e.clientY - translateY;
@@ -1796,6 +1800,10 @@
     // 2. Pointer Move (Pan)
     imgEl.addEventListener('pointermove', function(e) {
       if (isPanning) {
+        // Opreste propagarea evenimentelor parinte
+        e.stopPropagation();
+        e.preventDefault();
+        
         translateX = e.clientX - startX;
         translateY = e.clientY - startY;
         applyPicTransform();
@@ -1805,6 +1813,7 @@
     // 3. Pointer Up (Stop Pan)
     imgEl.addEventListener('pointerup', function(e) {
       if (isPanning) {
+        e.stopPropagation();
         isPanning = false;
         imgEl.style.cursor = 'grab';
       }
@@ -1827,6 +1836,9 @@
     });
 
     imgEl.addEventListener('pointerup', function(e) {
+      // Opreste propagarea evenimentelor parinte
+      e.stopPropagation();
+      
       // Daca miscarea e foarte mica, e un click
       if (Math.abs(e.clientX - clickStartX) < 5 && Math.abs(e.clientY - clickStartY) < 5) {
         var rect = imgEl.getBoundingClientRect();
