@@ -28,6 +28,7 @@
   var contentHotspotRegistry = [];
   var linkHotspotsRegistry = [];
   var activeModalHotspot = null;
+  var sceneTransitionTimer = null;
 
   // Registre des points Objets detoures (Xavier - Prefixe item-)
   var itemHotspotsRegistry = [];
@@ -457,6 +458,13 @@
   function switchScene(scene) {
     if (!scene) {
       return;
+    }
+    if (activeScene) {
+      document.body.classList.add('scene-changing');
+      clearTimeout(sceneTransitionTimer);
+      sceneTransitionTimer = setTimeout(function() {
+        document.body.classList.remove('scene-changing');
+      }, 460);
     }
     activeScene = scene;
     clearAllSidebarHighlights();

@@ -42,6 +42,20 @@ a, a:hover, a:active, a:visited {
   overflow: hidden;
 }
 
+#scene-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 18;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(48, 37, 28, 0.16), rgba(10, 11, 14, 0.72));
+  transition: opacity 0.23s ease-in-out;
+}
+
+body.scene-changing #scene-transition {
+  opacity: 1;
+}
+
 .network-status {
   display: none;
   position: fixed;
@@ -452,6 +466,16 @@ body.single-scene #sceneList, body.single-scene #sceneListToggle {
   margin-left: -19px;
   margin-top: -19px;
   cursor: pointer;
+}
+
+.link-hotspot,
+.info-hotspot {
+  animation: hotspot-enter 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes hotspot-enter {
+  from { opacity: 0; }
+  to { opacity: 0.9; }
 }
 
 .mobile .link-hotspot {
@@ -1740,6 +1764,30 @@ body.video-gallery-open {
   visibility: visible;
   -webkit-transition: opacity 0.25s ease, visibility 0s 0s;
   transition: opacity 0.25s ease, visibility 0s 0s;
+}
+
+.item-modal-overlay.item-modal-visible .item-modal-container,
+.pic-modal-overlay.pic-modal-visible .pic-modal-container {
+  animation: modal-enter 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes modal-enter {
+  from { opacity: 0; transform: translateY(14px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.slow-connection .link-hotspot,
+.slow-connection .info-hotspot {
+  animation: none;
 }
 
 .item-modal-container {
