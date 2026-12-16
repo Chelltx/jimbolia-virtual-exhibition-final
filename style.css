@@ -58,6 +58,11 @@ a, a:hover, a:active, a:visited {
   cursor: pointer;
 }
 
+.webxr-toggle:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
 body:has(canvas) #pano,
 body:has(canvas) > :not(canvas):not(#webxrToggle) {
   visibility: hidden;

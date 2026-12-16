@@ -3,7 +3,15 @@
   'use strict';
 
   var button = document.getElementById('webxrToggle');
-  if (!button || !navigator.xr) return;
+  if (!button) return;
+
+  // Keep the control visible so desktop users can see whether WebXR is ready.
+  if (!navigator.xr) {
+    button.textContent = 'WebXR indisponible';
+    button.disabled = true;
+    button.title = 'Activez l’émulation WebXR dans Chrome DevTools ou utilisez un casque compatible';
+    return;
+  }
 
   var activeScene = null;
   var session = null;
@@ -17,7 +25,11 @@
   var raycaster = null;
 
   navigator.xr.isSessionSupported('immersive-vr').then(function (supported) {
-    if (supported) button.hidden = false;
+    if (!supported) {
+      button.textContent = 'WebXR indisponible';
+      button.disabled = true;
+      button.title = 'Ce navigateur ne propose pas de session VR immersive';
+    }
   }).catch(function () {});
 
   function loadThree() {
