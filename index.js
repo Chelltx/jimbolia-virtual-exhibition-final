@@ -139,6 +139,9 @@
       itemDefaultView: 'Foto',
       picZoomIn: 'Mărește',
       picZoomOut: 'Micșorează',
+      gyroEnable: 'Activează navigarea prin mișcarea dispozitivului',
+      gyroDisable: 'Dezactivează navigarea prin mișcarea dispozitivului',
+      gyroUnavailable: 'Giroscopul nu este disponibil pe acest dispozitiv.',
       openStandalone: 'Deschide vizita într-o filă nouă ↗'
     },
     en: {
@@ -159,6 +162,9 @@
       itemDefaultView: 'Photo',
       picZoomIn: 'Zoom in',
       picZoomOut: 'Zoom out',
+      gyroEnable: 'Enable motion navigation',
+      gyroDisable: 'Disable motion navigation',
+      gyroUnavailable: 'The gyroscope is unavailable on this device.',
       openStandalone: 'Open the full visit in a new tab ↗'
     },
     fr: {
@@ -180,6 +186,9 @@
       itemDefaultView: 'Vue',
       picZoomIn: 'Agrandir',
       picZoomOut: 'Rétrécir',
+      gyroEnable: 'Activer la navigation par mouvement',
+      gyroDisable: 'Désactiver la navigation par mouvement',
+      gyroUnavailable: 'Le gyroscope n’est pas disponible sur cet appareil.',
       openStandalone: 'Ouvrir la visite en plein écran ↗'
     }
   };
@@ -384,7 +393,10 @@
   var sceneElements = document.querySelectorAll('#sceneList .scene');
   var sceneListToggleElement = document.querySelector('#sceneListToggle');
   var autorotateToggleElement = document.querySelector('#autorotateToggle');
+  var gyroscopeToggleElement = document.querySelector('#gyroscopeToggle');
   var fullscreenToggleElement = document.querySelector('#fullscreenToggle');
+  var gyroscopeEnabled = false;
+  var gyroscopeCalibration = null;
 
   // Detect desktop or mobile mode.
   if (window.matchMedia) {
@@ -770,6 +782,90 @@
     }
   }
 
+  function normalizeGyroscopeAngle(angle) {
+    return ((angle + 180) % 360 + 360) % 360 - 180;
+  }
+
+  function updateGyroscopeButton() {
+    if (!gyroscopeToggleElement) {
+      return;
+    }
+    var ui = UI_TRANSLATIONS[currentLang];
+    var label = gyroscopeEnabled ? ui.gyroDisable : ui.gyroEnable;
+    gyroscopeToggleElement.classList.toggle('enabled', gyroscopeEnabled);
+    gyroscopeToggleElement.setAttribute('aria-pressed', gyroscopeEnabled ? 'true' : 'false');
+    gyroscopeToggleElement.setAttribute('aria-label', label);
+    gyroscopeToggleElement.setAttribute('title', label);
+  }
+
+  function handleGyroscopeOrientation(event) {
+    if (!gyroscopeEnabled || !activeScene || event.alpha === null || event.beta === null) {
+      return;
+    }
+    if (!gyroscopeCalibration) {
+      gyroscopeCalibration = {
+        alpha: event.alpha,
+        beta: event.beta,
+        yaw: activeScene.view.yaw(),
+        pitch: activeScene.view.pitch()
+      };
+      return;
+    }
+    activeScene.view.setParameters({
+      yaw: gyroscopeCalibration.yaw - normalizeGyroscopeAngle(event.alpha - gyroscopeCalibration.alpha) * Math.PI / 180,
+      pitch: gyroscopeCalibration.pitch - (event.beta - gyroscopeCalibration.beta) * Math.PI / 180
+    });
+  }
+
+  function disableGyroscope() {
+    gyroscopeEnabled = false;
+    gyroscopeCalibration = null;
+    window.removeEventListener('deviceorientation', handleGyroscopeOrientation, true);
+    updateGyroscopeButton();
+  }
+
+  function enableGyroscope() {
+    gyroscopeEnabled = true;
+    gyroscopeCalibration = null;
+    stopAutorotate();
+    window.addEventListener('deviceorientation', handleGyroscopeOrientation, true);
+    updateGyroscopeButton();
+  }
+
+  function initGyroscopeControl() {
+    if (!gyroscopeToggleElement) {
+      return;
+    }
+    if (!window.DeviceOrientationEvent) {
+      gyroscopeToggleElement.hidden = true;
+      return;
+    }
+    gyroscopeToggleElement.addEventListener('click', function() {
+      if (gyroscopeEnabled) {
+        disableGyroscope();
+        return;
+      }
+      var requestPermission = window.DeviceOrientationEvent.requestPermission;
+      if (typeof requestPermission === 'function') {
+        requestPermission.call(window.DeviceOrientationEvent).then(function(state) {
+          if (state === 'granted') {
+            enableGyroscope();
+          } else {
+            window.alert(UI_TRANSLATIONS[currentLang].gyroUnavailable);
+          }
+        }).catch(function() {
+          window.alert(UI_TRANSLATIONS[currentLang].gyroUnavailable);
+        });
+      } else {
+        enableGyroscope();
+      }
+    });
+    window.addEventListener('orientationchange', function() {
+      gyroscopeCalibration = null;
+    });
+    updateGyroscopeButton();
+  }
+
   function createLinkHotspotElement(hotspot) {
     var wrapper = document.createElement('div');
     wrapper.classList.add('hotspot');
@@ -1036,6 +1132,7 @@
     }
 
     var ui = UI_TRANSLATIONS[lang];
+    updateGyroscopeButton();
     document.title = ui.seoTitle;
     var metaDescription = document.getElementById('meta-description');
     var ogTitle = document.getElementById('og-title');
@@ -2568,6 +2665,7 @@
   if (!compactEmbeddedVisit) {
     splashInitModal();
     langInitSwitcher();
+    initGyroscopeControl();
     initNetworkAwareness();
     registerOfflineCache();
     switchScene(scenes[0]);

@@ -329,6 +329,67 @@ body.fullscreen-enabled.mobile #autorotateToggle {
   display: none;
 }
 
+#gyroscopeToggle {
+  display: none;
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(82px, calc(env(safe-area-inset-bottom) + 70px));
+  z-index: 25;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 2px solid rgba(245, 194, 138, 0.82);
+  border-radius: 50%;
+  background: rgba(31, 25, 22, 0.92);
+  color: #fff;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+#gyroscopeToggle svg {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#gyroscopeToggle.enabled {
+  background: #d96b32;
+  border-color: #fff;
+  box-shadow: 0 8px 24px rgba(217, 107, 50, 0.44);
+}
+
+@media (max-width: 700px) {
+  #gyroscopeToggle:not([hidden]) {
+    display: grid;
+    place-items: center;
+  }
+}
+
+@media (min-width: 701px) and (max-width: 1100px) {
+  #gyroscopeToggle:not([hidden]) {
+    display: grid;
+    place-items: center;
+    right: 22px;
+    bottom: 22px;
+    width: 52px;
+    height: 52px;
+  }
+}
+
+.no-touch #gyroscopeToggle:hover,
+#gyroscopeToggle:focus-visible {
+  background-color: #a54a1b;
+  border-color: #fff;
+  transform: translateY(-2px);
+}
+
 #sceneListToggle {
   position: absolute;
   top: 0;
