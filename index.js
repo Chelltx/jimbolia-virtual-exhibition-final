@@ -55,6 +55,8 @@
       splashBadge: 'JIMBOLIA • TUR VIRTUAL 360°',
       splashTitle: 'Cu toate țiglele pe casă',
       splashDesc: 'Bine ați venit în reprezentarea virtuală interactivă a expoziției temporare „Cu toate țiglele pe casă” din Jimbolia. Explorați sălile la 360°, examinați exponatele în detaliu și consultați documentele colecției.',
+      seoTitle: 'Cu toate țiglele pe casă | Tur virtual 360°',
+      seoDescription: 'Descoperiți expoziția temporară „Cu toate țiglele pe casă” din Jimbolia: tur virtual 360°, obiecte interactive și arhivele industriei ceramice.',
       cta: '📄 Apasă pentru a deschide documentul (PDF)',
       openNewTab: 'Deschide într-o filă nouă ↗',
       close: 'Închide',
@@ -73,6 +75,8 @@
       splashBadge: 'JIMBOLIA • 360° VIRTUAL TOUR',
       splashTitle: 'With All the Tiles on the Roof',
       splashDesc: 'Welcome to the interactive virtual representation of the temporary exhibition "With All the Tiles on the Roof" (Cu toate țiglele pe casă) in Jimbolia. Explore the rooms in 360°, inspect the artifacts in detail, and browse the exhibition\'s documents.',
+      seoTitle: 'Cu toate țiglele pe casă | 360° Virtual Tour',
+      seoDescription: 'Discover the temporary exhibition “Cu toate țiglele pe casă” in Jimbolia: a 360° virtual tour, interactive objects, and ceramic-industry archives.',
       cta: '📄 Click to open document (PDF)',
       openNewTab: 'Open in new tab ↗',
       close: 'Close',
@@ -91,6 +95,8 @@
       splashBadge: 'JIMBOLIA • VISITE VIRTUELLE À 360°',
       splashTitle: 'Cu toate țiglele pe casă',
       splashDesc: 'Bienvenue dans la représentation virtuelle interactive de l’exposition temporaire « Cu toate țiglele pe casă » à Jimbolia. Explorez les salles à 360°, examinez les pièces en détail et consultez les documents de la collection.',
+      seoTitle: 'Cu toate țiglele pe casă | Visite virtuelle 360°',
+      seoDescription: 'Découvrez l’exposition temporaire « Cu toate țiglele pe casă » à Jimbolia : une visite virtuelle à 360°, des objets interactifs et les archives de l’industrie de la céramique.',
       cta: '📄 Cliquez pour ouvrir le document (PDF)',
       openNewTab: 'Ouvrir dans un nouvel onglet ↗',
       close: 'Fermer',
@@ -820,6 +826,13 @@
     }
 
     var ui = UI_TRANSLATIONS[lang];
+    document.title = ui.seoTitle;
+    var metaDescription = document.getElementById('meta-description');
+    var ogTitle = document.getElementById('og-title');
+    var ogDescription = document.getElementById('og-description');
+    if (metaDescription) metaDescription.setAttribute('content', ui.seoDescription);
+    if (ogTitle) ogTitle.setAttribute('content', ui.seoTitle);
+    if (ogDescription) ogDescription.setAttribute('content', ui.seoDescription);
     if (window.updateEmbeddedVisitLinkLabel) {
       window.updateEmbeddedVisitLinkLabel();
     }
