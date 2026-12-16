@@ -1,0 +1,3485 @@
+var APP_DATA = {
+  "scenes": [
+    {
+      "id": "0-1-outside-pano-1-final",
+      "name": "01. Exterior",
+      "nameEn": "01. Exterior",
+      "levels": [
+        {
+          "tileSize": 256,
+          "size": 256,
+          "fallbackOnly": true
+        },
+        {
+          "tileSize": 512,
+          "size": 512
+        },
+        {
+          "tileSize": 512,
+          "size": 1024
+        }
+      ],
+      "faceSize": 1024,
+      "initialViewParameters": {
+        "yaw": 2.0987459506095067,
+        "pitch": -0.0908112892339954,
+        "fov": 1.3274289077235746
+      },
+      "linkHotspots": [
+        {
+          "yaw": 2.2019817218057707,
+          "pitch": 0.03361403555545195,
+          "rotation": 0,
+          "target": "1-2-outside-pano-2-final"
+        }
+      ],
+      "infoHotspots": []
+    },
+    {
+      "id": "1-2-outside-pano-2-final",
+      "name": "02. Exterior",
+      "nameEn": "02. Exterior",
+      "levels": [
+        {
+          "tileSize": 256,
+          "size": 256,
+          "fallbackOnly": true
+        },
+        {
+          "tileSize": 512,
+          "size": 512
+        },
+        {
+          "tileSize": 512,
+          "size": 1024
+        }
+      ],
+      "faceSize": 1024,
+      "initialViewParameters": {
+        "yaw": -2.952782866472422,
+        "pitch": -0.10209884877128594,
+        "fov": 1.3274289077235746
+      },
+      "linkHotspots": [
+        {
+          "yaw": -2.909857473662811,
+          "pitch": 0.21903022517937387,
+          "rotation": 6.283185307179586,
+          "target": "2-3-downstairs-pano-1-final"
+        },
+        {
+          "yaw": -0.35593963030062703,
+          "pitch": 0.10429638084981008,
+          "rotation": 6.283185307179586,
+          "target": "0-1-outside-pano-1-final"
+        }
+      ],
+      "infoHotspots": []
+    },
+    {
+      "id": "2-3-downstairs-pano-1-final",
+      "name": "03. Holul de Primire",
+      "nameEn": "03. Welcome Hall",
+      "levels": [
+        {
+          "tileSize": 256,
+          "size": 256,
+          "fallbackOnly": true
+        },
+        {
+          "tileSize": 512,
+          "size": 512
+        },
+        {
+          "tileSize": 512,
+          "size": 1024
+        }
+      ],
+      "faceSize": 1024,
+      "initialViewParameters": {
+        "yaw": -2.283891531958112,
+        "pitch": 0.036176606102216624,
+        "fov": 1.3274289077235746
+      },
+      "linkHotspots": [
+        {
+          "yaw": -1.0948011645697235,
+          "pitch": 0.46586001707744984,
+          "rotation": 0,
+          "target": "1-2-outside-pano-2-final"
+        },
+        {
+          "yaw": 0.789190730717408,
+          "pitch": 0.01029877919950728,
+          "rotation": 0,
+          "target": "3-4-midstairs-pano-1-final"
+        }
+      ],
+      "infoHotspots": [
+        {
+          "yaw": -2.59992310355808,
+          "pitch": -0.21226597740627895,
+          "title": "P 3: Poster Brown",
+          "title_ro": "Cu toate țiglele pe casă – Patrimoniu viu",
+          "title_en": "With All Tiles on the Roof – Living Heritage",
+          "image": "pictures/p3-1.jpg"
+        },
+        {
+          "yaw": -2.228487710719655,
+          "pitch": -0.22812934025789566,
+          "title": "T 3: With All Tiles on the Roof – Living Heritage",
+          "title_ro": "T 3: Cu toate țiglele pe casă – Patrimoniu viu",
+          "title_en": "T 3: With All Tiles on the Roof – Living Heritage",
+          "text": "This exhibition revives the history of Jimbolia's brick and tile factories through archives, sounds, and workers' testimonies.\nCreated by GAL Banat-Vest and the Jimbolia Youth Association with 24 volunteers from 9 countries, it turns local memory into living heritage.",
+          "text_ro": "Expoziția readuce la viață istoria fabricilor de cărămidă din Jimbolia prin arhive, sunete și mărturii ale muncitorilor.\nRealizată de GAL Banat-Vest și Asociația Tinerilor din Jimbolia cu 24 de voluntari din 9 țări, ea transformă trecutul în patrimoniu viu.",
+          "text_en": "This exhibition revives the history of Jimbolia's brick and tile factories through archives, sounds, and workers' testimonies.\nCreated by GAL Banat-Vest and the Jimbolia Youth Association with 24 volunteers from 9 countries, it turns local memory into living heritage.",
+          "pdf": "pdf/T-3-CU-TOATE-TIGLELE-PE-CASA.pdf"
+        }
+      ]
+    },
+    {
+      "id": "3-4-midstairs-pano-1-final",
+      "name": "04. Fabrici din Jimbolia",
+      "nameEn": "04. Factories in Jimbolia",
+      "levels": [
+        {
+          "tileSize": 256,
+          "size": 256,
+          "fallbackOnly": true
+        },
+        {
+          "tileSize": 512,
+          "size": 512
+        },
+        {
+          "tileSize": 512,
+          "size": 1024
+        }
+      ],
+      "faceSize": 1024,
+      "initialViewParameters": {
+        "yaw": 0.05699034292228333,
+        "pitch": -0.1849204384680334,
+        "fov": 1.3274289077235746
+      },
+      "linkHotspots": [
+        {
+          "yaw": -0.28374929163543605,
+          "pitch": 0.09674485943407873,
+          "rotation": 0,
+          "target": "4-5-upstairs-pano-1-final"
+        },
+        {
+          "yaw": 0.9531324041851157,
+          "pitch": 0.7501059018704588,
+          "rotation": 5.497787143782138,
+          "target": "2-3-downstairs-pano-1-final"
+        }
+      ],
+      "infoHotspots": [
+        {
+          "yaw": 0.5596372665766118,
+          "pitch": 0.36917963995839465,
+          "title": "T 4: The Josef Quint Brick Factory",
+          "title_ro": "T 4: Fabrica de cărămidă Josef Quint",
+          "title_en": "T 4: The Josef Quint Brick Factory",
+          "text": "Operating from 1897 to 1918 near the Abator district, Josef Quint’s factory used a single ring kiln and manual labor. Crafting bricks and Biberschwanz tiles for Jimbolia, it persevered as a small artisanal unit alongside large industrial factories.",
+          "text_ro": "Activă între 1897 și 1918 lângă cartierul Abator, fabrica lui Josef Quint funcționa manual, cu un singur cuptor circular. Producând cărămizi și țigle solzi pentru piața locală, a rezistat prin perseverență alături de marii giganți industriali ai Jimboliei.",
+          "text_en": "Operating from 1897 to 1918 near the Abator district, Josef Quint’s factory used a single ring kiln and manual labor. Crafting bricks and Biberschwanz tiles for Jimbolia, it persevered as a small artisanal unit alongside large industrial factories.",
+          "pdf": "pdf/T-4-The-Josef-Quint-Brick-Factory.pdf"
+        },
+        {
+          "yaw": 0.716300425771859,
+          "pitch": 0.06764160107274364,
+          "title": "P 4: Farkas Tiled Stove Factory",
+          "title_ro": "Fabrica de sobe de teracotă Farkas",
+          "title_en": "The Farkas Tiled Stove Factory",
+          "images": [
+            {"src": "pictures/p4-2a.jpeg", 
+              "desc_ro": "Echipa Fabricii de Sobe de Teracotă „Josef Farkas” în 1938. Josef Farkas junior în centru, pe rândul din mijloc. Sursă: Horst Farkas.", 
+              "desc_en": "The staff of the Josef Farkas Tiled Stove Factory in 1938. Josef Farkas junior is in the centre of the middle row. Source: Horst Farkas."
+            }, 
+            {"src": "pictures/p4-2b.jpeg", 
+              "desc_ro": "Hornul fabricii Farkas, circa 1962. Sursă: Horst Farkas.", 
+              "desc_en": "The chimney of the Farkas factory, c. 1962. Source: Horst Farkas."
+            }, 
+            {"src": "pictures/p4-2c.jpeg", 
+              "desc_ro": "Brevet de meserie a lui Josef Farkas senior. Sursă: Horst Farkas.", 
+              "desc_en": "Josef Farkas senior’s craftsman’s certificate. Source: Horst Farkas."
+            }, 
+            {"src": "pictures/p4-2d.jpeg", 
+              "desc_ro": "Diplomă cu plachetă de bronz oferită lui Josef Farkas la expoziția industrială și meșteșugărească de la Jimbolia din 1925, pentru sobele de teracotă. Sursă: Horst Farkas.", 
+              "desc_en": "Diploma with a bronze plaque awarded to Josef Farkas for his toned stoves at the 1925 Industrial and Crafts Exhibition in Jimbolia. Source: Horst Farkas."
+            }
+          ]
+        },
+        {
+          "yaw": 0.7714957132572131,
+          "pitch": 0.31447701220105984,
+          "title": "T 4: The Farkas Tiled Stove Factory",
+          "title_ro": "T 4:Fabrica de sobe de teracotă Farkas",
+          "title_en": "T 4: The Farkas Tiled Stove Factory",
+          "text": "Founded around 1905 by Josef Farkas senior, this factory crafted tiled stoves and expanded to Timișoara and Oradea. After studying ceramics in Germany, Josef junior modernized production, earning praise for making some of the finest stoves by 1934.",
+          "text_ro": "Fondată în jurul anului 1905 de Josef Farkas senior, fabrica producea sobe de teracotă și s-a extins la Timișoara și Oradea. Format în ceramică în Germania, Josef junior a modernizat producția, sobele lor fiind lăudate printre cele mai bune în 1934.",
+          "text_en": "Founded around 1905 by Josef Farkas senior, this factory crafted tiled stoves and expanded to Timișoara and Oradea. After studying ceramics in Germany, Josef junior modernized production, earning praise for making some of the finest stoves by 1934.",
+          "pdf": "pdf/T-4-THE-FARKAS-TILED-STOVE-FACTORY.pdf"
+        },
+        {
+          "yaw": 1.0234221956878038,
+          "pitch": -0.1543324624864706,
+          "title": "T 4: Establishment of the Feldioara Branch",
+          "title_ro": "T 4: Înființarea filialei din Feldioara",
+          "title_en": "T 4: Establishment of the Feldioara Branch",
+          "text": "Founded in 1936 by Jimbolia’s Bohn factory to cut high transport costs, the Feldioara branch operated its own power plant producing tiles, bricks, and stoves. Hit by wartime market losses after the Second Vienna Award, it fell into steep post-war decline by 1945.",
+          "text_ro": "Înființată în 1936 de fabrica Bohn din Jimbolia pentru a reduce costurile de transport, filiala din Feldioara producea țigle, cărămizi și sobe cu propria centrală energetică. Afectată de pierderea piețelor în timpul războiului, a intrat într-un declin puternic în 1945.",
+          "text_en": "Founded in 1936 by Jimbolia’s Bohn factory to cut high transport costs, the Feldioara branch operated its own power plant producing tiles, bricks, and stoves. Hit by wartime market losses after the Second Vienna Award, it fell into steep post-war decline by 1945.",
+          "pdf": "pdf/T-4-Establishment-of-the-feldiora-branch.pdf"
+        },
+        {
+          "yaw": 1.2562181460828228,
+          "pitch": -0.5272394339843469,
+          "title": "P 4: Establishment of the Feldioara Branch",
+          "title_ro": "Înființarea filialei din Feldioara",
+          "title_en": "Establishment of the Feldioara Branch",
+          "images": [
+            {"src": "pictures/p4-3a.jpeg",
+              "desc_ro": "Parte a fabricii Bohn în 1940. Sursă: Sergiu Dema.",
+              "desc_en": "Part of the Bohn factory in 1940. Source: Sergiu Dema."
+            },
+            { "src": "pictures/p4-3c.jpeg",
+              "desc_ro": "O parte a uzinelor Bohn în 1931. Sursă: Bohn'scher Volkskalender 1931.",
+              "desc_en": "Part of the Bohn factory complex in 1931. Source: Bohn'scher Volkskalender 1931."
+            },
+            { "src": "pictures/p4-3b.jpeg",
+              "desc_ro": "O altă parte a uzinelor Bohn. Sursă: Bohn'scher Volkskalender 1931.",
+              "desc_en": "Another part of the Bohn factory complex. Source: Bohn'scher Volkskalender 1931."
+            }, 
+            { "src": "pictures/p4-3d.jpeg",
+              "desc_ro": "Zona din care a început imperiul Bohn de la Jimbolia. Sursă: Oficiul de Cadastru și Publicitate Imobiliară Timișoara.",
+              "desc_en": "The area where the Bohn industrial empire in Jimbolia began. Source: Oficiul de Cadastru și Publicitate Imobiliară Timișoara."
+            }
+          ]
+        },
+        {
+          "yaw": 1.8990252656528321,
+          "pitch": -0.5262234440974858,
+          "title": "T 4: The Two Bohn Factories",
+          "title_ro": "T 4: Cele două uzine Bohn",
+          "title_en": "T 4: The Two Bohn Factories",
+          "text": "In the early 20th century, the Bohn name covered two major Jimbolia factories that merged in 1933 into an industrial giant employing up to 2,500 workers. Nationalised in 1948 after the Fritsch heirs were forced out, it became Ceramica Jimbolia.",
+          "text_ro": "La începutul secolului XX, numele Bohn reunea două mari fabrici din Jimbolia, fuzionate în 1933 într-un gigant cu până la 2.500 de muncitori. Naționalizată în 1948, după alungarea moștenitorilor Fritsch, uzina a devenit Ceramica Jimbolia.",
+          "text_en": "In the early 20th century, the Bohn name covered two major Jimbolia factories that merged in 1933 into an industrial giant employing up to 2,500 workers. Nationalised in 1948 after the Fritsch heirs were forced out, it became Ceramica Jimbolia.",
+          "pdf": "pdf/T-4-The-two-Bohn-factories.pdf"
+        },
+        {
+          "yaw": 3.063628085783387,
+          "pitch": -0.5989819937404377,
+          "title": "T 4: With All Tiles on the Roof – History of the Jimbolia Ceramic Industry",
+          "title_ro": "T 4: Cu toate țiglele pe casă – Istoria industriei ceramice a Jimboliei",
+          "title_en": "T 4: With All Tiles on the Roof – History of the Jimbolia Ceramic Industry",
+          "text": "From handmade bricks to industrial empires, Jimbolia’s clay industry grew through hard work, wars, redrawn borders, and crises. This exhibition bridges past and present, inviting us to keep “all tiles on the roof” by safeguarding local memory.",
+          "text_ro": "De la primele cărămizi la imperii industriale, ceramica din Jimbolia a crescut prin trudă, înfruntând războaie, crize și schimbări de granițe. Expoziția leagă trecutul de prezent, îndemnându-ne să rămânem „cu toate țiglele pe casă” în păstrarea memoriei.",
+          "text_en": "From handmade bricks to industrial empires, Jimbolia’s clay industry grew through hard work, wars, redrawn borders, and crises. This exhibition bridges past and present, inviting us to keep “all tiles on the roof” by safeguarding local memory.",
+          "pdf": "pdf/T-4-Cu-toate-tiglele-pe-casa.pdf"
+        },
+        {
+          "yaw": -1.8622257332104137,
+          "pitch": -0.6662330539431807,
+          "title": "T 4: The History of the Jimbolia Steam Brick Factory",
+          "title_ro": "T 4: Istoria Fabricii de Cărămidă cu Abur din Jimbolia",
+          "title_en": "T 4: The History of the Jimbolia Steam Brick Factory",
+          "text": "Founded in 1894 by Josef Treiss and Dr. Karl Diel, this local brickworks sparked a fierce rivalry. After Jakob Muschong’s 1902 stock takeover and modernization, Michael Bohn senior took full control, turning it into an interwar industrial giant.",
+          "text_ro": "Fondată în 1894 de Josef Treiss și dr. Karl Diel, fabrica a declanșat o luptă acerbă pentru control. După preluarea acțiunilor și modernizarea conduse de Jakob Muschong, Michael Bohn senior a preluat conducerea deplină, consolidând un gigant interbelic.",
+          "text_en": "Founded in 1894 by Josef Treiss and Dr. Karl Diel, this local brickworks sparked a fierce rivalry. After Jakob Muschong’s 1902 stock takeover and modernization, Michael Bohn senior took full control, turning it into an interwar industrial giant.",
+          "pdf": "pdf/T-4-The-history-of-the-Jimbolia-steam-brick-factory.pdf"
+        },
+        {
+          "yaw": -1.3014847984392741,
+          "pitch": -0.5421254245954366,
+          "title": "P 4: 5 pictures next to history of jimbolia brick factory",
+          "title_ro": "Istoria Fabricii de Cărămidă cu Abur din Jimbolia",
+          "title_en": "The History of the Jimbolia Steam Brick Factory",
+          "images": [
+            {"src": "pictures/p4-4a.jpeg", 
+              "desc_ro": "Fabrica Treiss pe locul în care astăzi se află Poliția de Frontieră. Sursă: Kultur und Dokumentationszentrum der Landsmannschaft der Banater Schwaben Ulm (Centrul de Cultură și Documentare al Asociației Șvabilor Bănățeni din Ulm).", 
+              "desc_en": "The Treiss factory on the site now occupied by the Border Police. Source: Kultur und Dokumentationszentrum der Landsmannschaft der Banater Schwaben Ulm (Centrul de Cultură și Documentare al Asociației Șvabilor Bănățeni din Ulm)."
+            },
+            {"src": "pictures/p4-4b.jpg", 
+              "desc_ro": "Fațada clădirii birourilor fabricii Treiss. Sursă: Banater Deutsche Zeitung, 03.06.1925.", 
+              "desc_en": "The façade of the Treiss factory office building. Source: Banater Deutsche Zeitung, 03.06.1925."
+            },
+            {"src": "pictures/p4-4c.jpg", 
+              "desc_ro": "Linie de producție a fabricii Treiss. Sursă: Banater Deutsche Zeitung, 03.06.1925.", 
+              "desc_en": "A production line at the Treiss factory. Source: Banater Deutsche Zeitung, 03.06.1925."
+            },
+            {"src": "pictures/p4-4d.jpg", 
+              "desc_ro": "Dărâmarea hornului fabricii Treiss după faliment. Sursă: Heimatbuch Hatzfeld, p. 847.", 
+              "desc_en": "The demolition of the Treiss factory chimney after the bankruptcy. Source: Heimatbuch Hatzfeld, p. 847."
+            },
+            {"src": "pictures/p4-4e.jpg", 
+              "desc_ro": "Prima fabrică a lui Treiss. Sursă: Kaba Gábor.", 
+              "desc_en": "Treiss’s first factory. Source: Kaba Gábor."
+            }
+          ]
+        },
+        {
+          "yaw": -0.8906515399986876,
+          "pitch": -0.5857734938059629,
+          "title": "T 4: Josef Leitheim's Pottery Workshop",
+          "title_ro": "T 4: Atelierul de olărit al lui Josef Leitheim",
+          "title_en": "T 4: Josef Leitheim's Pottery Workshop",
+          "text": "Located on today’s Tudor Vladimirescu Street, Josef Leitheim’s workshop kept Jimbolia’s traditional pottery alive through manual and mechanised craft. Under communist management, his small team made flowerpots for Arad greenhouses and decorative vases until he left in 1979.",
+          "text_ro": "Situat pe actuala stradă Tudor Vladimirescu, atelierul lui Josef Leitheim a păstrat tradiția olăritului din Jimbolia prin metode manuale și mecanizate. În perioada comunistă, echipa sa restrânsă producea ghivece pentru serele din Arad și vaze decorative, până la plecarea sa în 1979.",
+          "text_en": "Located on today’s Tudor Vladimirescu Street, Josef Leitheim’s workshop kept Jimbolia’s traditional pottery alive through manual and mechanised craft. Under communist management, his small team made flowerpots for Arad greenhouses and decorative vases until he left in 1979.",
+          "pdf": "pdf/T-4-Josef-Leithems-portery-workshop.pdf"
+        },
+        {
+          "yaw": -0.6215738999757967,
+          "pitch": -0.44354347762971,
+          "title": "P 4: 2 Joseph Leitheim's Pottery Workshop",
+          "title_ro": "Atelierul de olărit al lui Josef Leitheim",
+          "title_en": "Josef Leitheim's Pottery Workshop",
+          "images": [
+            {"src":"pictures/p4-5a.jpg",
+              "desc_ro": "Roata olarului utilizată în atelierul lui Leitheim. Sursă: Theophil Soltesz.",
+              "desc_en": "The potters’ wheel used in Leitheim’s workshop. Source: Theophil Soltesz."
+            }, 
+            {"src":"pictures/p4-5b.jpg",
+              "desc_ro": "Vază realizată în atelierul lui Leitheim. Sursă: (Foto) Theophil Soltesz; Ștefan Poța.",
+              "desc_en": "Vase made in Leitheim’s workshop. Source: (Photo) Theophil Soltesz; Ștefan Poța."
+            }
+          ]
+        },
+        {
+          "yaw": 0.5558129229258899,
+          "pitch": 0.18192899680572516,
+          "title": "P 4: Josef Quint factory",
+          "title_ro":"Fabrica de cărămidă Josef Quint",
+          "title_en":"The Josef Quint Brick Factory",
+          "desc_ro": "Uscătorii ale fabricii Quint în perioada interbelică. În stângă, în spatele muncitorilor se observă groapa de exploatare. Sursă: Anton Kampf, Matthias Kampf, via Heimatblatt Hatzfeld 2004, p. 171.",
+          "desc_en": "Drying facilities of the Quint factory during the interwar period. On the left, behind the workers, the clay pit can be seen. Source: Anton Kampf, Matthias Kampf, via Heimatblatt Hatzfeld 2004, p. 171.",
+          "image": "pictures/p4-1.jpeg"
+        }
+      ]
+    },
+    {
+      "id": "4-5-upstairs-pano-1-final",
+      "name": "05. Fabrici din Jimbolia 2",
+      "nameEn": "05. Factories in Jimbolia 2",
+      "levels": [
+        {
+          "tileSize": 256,
+          "size": 256,
+          "fallbackOnly": true
+        },
+        {
+          "tileSize": 512,
+          "size": 512
+        },
+        {
+          "tileSize": 512,
+          "size": 1024
+        }
+      ],
+      "faceSize": 1024,
+      "initialViewParameters": {
+        "yaw": -1.5774080354870215,
+        "pitch": -0.011761872529911344,
+        "fov": 1.3274289077235746
+      },
+      "linkHotspots": [
+        {
+          "yaw": -2.4483594149666086,
+          "pitch": 0.27505063428479914,
+          "rotation": 0,
+          "target": "3-4-midstairs-pano-1-final"
+        },
+        {
+          "yaw": -1.0174300495906508,
+          "pitch": 0.4352652266560355,
+          "rotation": 0,
+          "target": "5-6-room-1-pano-1-final"
+        }
+      ],
+      "infoHotspots": [
+        {
+          "yaw": -2.224451144362755,
+          "pitch": -0.39437931169836205,
+          "title": "T 5: Establishment and Profile of the “Hungária” Company",
+          "title_ro": "T 5: Înființarea și profilul societății „Hungária”",
+          "title_en": "T 5: Establishment and Profile of the “Hungária” Company",
+          "text": "Founded in 1903 by Josef Treiss to rival Bohn, the “Hungária” brickworks expanded to Brașov before WWI debts halted output in 1914. Revived by his son Michael as Treissische Ziegelei, the factory was demolished in 1932.",
+          "text_ro": "Fondată în 1903 de Josef Treiss pentru a concura firma Bohn, fabrica „Hungária” s-a extins la Brașov înainte ca datoriile din 1914 să-i oprească activitatea. Preluată de fiul său Michael ca Treissische Ziegelei, uzina a fost demolată în 1932.",
+          "text_en": "Founded in 1903 by Josef Treiss to rival Bohn, the “Hungária” brickworks expanded to Brașov before WWI debts halted output in 1914. Revived by his son Michael as Treissische Ziegelei, the factory was demolished in 1932.",
+          "pdf": "pdf/T-5-The-establishment-and-profile-of-the-hungaria.pdf"
+        },
+        {
+          "yaw": -2.22364817429208,
+          "pitch": -0.11538887963179434,
+          "title": "P 5: 2 images factory image and map",
+          "title_ro": "Fabrica de cărămidă a lui Johann Koch",
+          "title_en": "Johann Koch's Brick Factory",
+          "images": [
+            {"src": "pictures/p5-1a.jpg", 
+              "desc_ro": "Locul în care s-a aflat întreprinderea Koch. Sursă: Oficiul de Cadastru și Publicitate Imobiliară Timișoara.", 
+              "desc_en": "The site of the former Koch factory. Source: Oficiul de Cadastru și Publicitate Imobiliară Timișoara."
+            }, 
+            {"src": "pictures/p5-1b.jpg",
+              "desc_ro": "Parte a fabricii Hungaria. Sursă: Sergiu Dema.",
+              "desc_en": "Part of the Hungaria factory. Source: Sergiu Dema."
+            }
+          ]
+        },
+        {
+          "yaw": -2.3299003793046307,
+          "pitch": -0.04110601997964558,
+          "title": "T 5: Johann Koch's Brick Factory",
+          "title_ro": "T 5: Fabrica de cărămidă a lui Johann Koch",
+          "title_en": "T 5: Johann Koch's Brick Factory",
+          "text": "Opened in 1888 by tanner Johann Koch and local partners, this early Jimbolia brickworks won a Millennium Exhibition quality diploma. Serving local demand with around 25 permanent workers, it passed to Pál Matye in 1903 before closing in 1904.",
+          "text_ro": "Deschisă în 1888 de tăbăcarul Johann Koch și asociați locali, această fabrică timpurie din Jimbolia a primit o diplomă pentru calitate la Expoziția Milenium. Cu circa 25 de angajați permanenți, a fost preluată de Pál Matye în 1903 și închisă în 1904.",
+          "text_en": "Opened in 1888 by tanner Johann Koch and local partners, this early Jimbolia brickworks won a Millennium Exhibition quality diploma. Serving local demand with around 25 permanent workers, it passed to Pál Matye in 1903 before closing in 1904.",
+          "pdf": "pdf/T-5-Johann-Kocks-Brick-Factory.pdf"
+        }
+      ]
+    },
+    {
+      "id": "5-6-room-1-pano-1-final",
+      "name": "06. Dinastia Bohn",
+      "nameEn": "06. The Bohn Dynasty",
+      "levels": [
+        {
+          "tileSize": 256,
+          "size": 256,
+          "fallbackOnly": true
+        },
+        {
+          "tileSize": 512,
+          "size": 512
+        },
+        {
+          "tileSize": 512,
+          "size": 1024
+        }
+      ],
+      "faceSize": 1024,
+      "initialViewParameters": {
+        "pitch": 0,
+        "yaw": 0,
+        "fov": 1.5707963267948966
+      },
+      "linkHotspots": [
+        {
+          "yaw": -2.1718450846871296,
+          "pitch": 0.42251930396303194,
+          "rotation": 0,
+          "target": "4-5-upstairs-pano-1-final"
+        },
+        {
+          "yaw": -0.3682228419956832,
+          "pitch": 0.3321334535440208,
+          "rotation": 0,
+          "target": "6-7-room-1-pano-2-final"
+        }
+      ],
+      "infoHotspots": [
+        {
+          "yaw": 1.4196831398296865,
+          "pitch": -0.38821700927890923,
+          "title": "T 6: The Bohn Dynasty – Three Generations",
+          "title_ro": "T 6: Dinastia Bohn – Trei generații",
+          "title_en": "T 6: The Bohn Dynasty – Three Generations",
+          "text": "Starting in the 1860s, Stefan Bohn overcame early debt auctions to build a network of over 3,000 workers across Banat.\nMichael Bohn senior electrified and modernized the Jimbolia plants, securing patents and international exports before dividing the empire in 1920.\nVienna-educated Michael Bohn junior expanded exports to Egypt and backed local causes until his untimely death at 32 in 1925.",
+          "text_ro": "Începând din anii 1860, Stefan Bohn a depășit licitațiile cauzate de datorii, clădind o rețea cu peste 3.000 de muncitori în Banat.\nMichael Bohn senior a electrificat și modernizat uzinele din Jimbolia, obținând brevete și exporturi internaționale înainte de a împărți imperiul în 1920.\nȘcolit la Viena, Michael Bohn junior a extins exporturile până în Egipt și a sprijinit comunitatea până la moartea sa prematură la 32 de ani, în 1925.",
+          "text_en": "Starting in the 1860s, Stefan Bohn overcame early debt auctions to build a network of over 3,000 workers across Banat.\nMichael Bohn senior electrified and modernized the Jimbolia plants, securing patents and international exports before dividing the empire in 1920.\nVienna-educated Michael Bohn junior expanded exports to Egypt and backed local causes until his untimely death at 32 in 1925.",
+          "pdf": "pdf/T-6-Stefan-Bohn-Micheal-Bohn-Sr-Michael-Bohn-Jr.pdf"
+        },
+        {
+          "yaw": 1.761862360539011,
+          "pitch": 0.3359247165710091,
+          "title": "I 6: Bohn factory light thingy",
+          "title_ro": "Luminator Bohn",
+          "title_en": "Bohn rooflight",
+          "text": "Text",
+          "objects": [
+            {
+              "images": [
+                { "src": "assets/items/i-6-Bohn-factory-light-thingy-o1-p1.PNG" },
+                { "src": "assets/items/i-6-Bohn-factory-light-thingy-o1-p2.PNG" },
+                { "src": "assets/items/i-6-Bohn-factory-light-thingy-o1-p3.PNG" }
+              ]
+            },
+            {
+              "images": [
+                { "src": "assets/items/i-6-Bohn-factory-light-thingy-o2.PNG" }
+              ]
+            },
+            {
+              "images": [
+                { "src": "assets/items/i-6-Bohn-factory-light-thingy-o3.PNG" }
+              ]
+            }
+          ]
+        },
+        {
+          "yaw": 1.8710389811147543,
+          "pitch": -0.04292347017240772,
+          "title": "P 6: Picture of the factory building",
+          "title_ro": "Carte poştală - Palatul Muschong",
+          "title_en": "Postcard - Muschong Palace",
+          "desc_ro": "",
+          "desc_en": "",
+          "image": "pictures/p6-2.jpg"
+        },
+        {
+          "yaw": -2.7544179818775323,
+          "pitch": -0.21889379846958512,
+          "title": "P 6: group of 6 pictures next to door",
+          "title_ro": "Muncitorii",
+          "title_en": "Workers",
+          "images": [
+            {"src": "pictures/p6-5a.jpg", 
+              "desc_ro": "Sursă: Josefine Junker.", 
+              "desc_en": "Source: Josefine Junker."
+            }, 
+            {"src": "pictures/p6-5b.jpg", 
+              "desc_ro": "Sursă: Josefine Junker.", 
+              "desc_en": "Source: Josefine Junker."
+            }, 
+            {"src": "pictures/p6-5c.jpg", 
+              "desc_ro": "Sursă: Josefine Junker.", 
+              "desc_en": "Source: Josefine Junker."
+            },
+            {"src": "pictures/p6-5d.jpg", 
+              "desc_ro": "Sursă: Josefine Junker.", 
+              "desc_en": "Source: Josefine Junker."
+            }, 
+            {"src": "pictures/p6-5e.jpg", 
+              "desc_ro": "Sursă: Josefine Junker.", 
+              "desc_en": "Source: Josefine Junker."
+            },
+            {"src": "pictures/p6-5f.jpg", 
+              "desc_ro": "Sursă: Josefine Junker.", 
+              "desc_en": "Source: Josefine Junker."
+            }
+          ]
+        },
+        {
+          "yaw": 2.7177925322332284,
+          "pitch": -0.26225111278607116,
+          "title": "P 6: 1 Picture near Undisz text",
+          "title_ro": "Michael Undisz",
+          "title_en": "Michael Undisz",
+          "desc_ro": "Michael Undisz în stângă, alături de Else Roth și de inginerul Werther Fritsch. Sursă: Anton Schenk, Heimatblatt Hatzfeld 2011, p. 53.",
+          "desc_en": "Michael Undisz on the left, with Else Rath and engineer Werther Fritsch. Source: Anton Schenk, Heimatblatt Hatzfeld 2011, p. 53.",
+          "image": "pictures/p6-4.jpg"
+        },
+        {
+          "yaw": 2.3510501938177217,
+          "pitch": -0.38973143052765913,
+          "title": "P 6: 2 pictures above conflict Bohn and Muschong text",
+          "title_ro": "Jakob Muschong și ruptura dintre Bohn și Muschong",
+          "title_en": "Jakob Muschong & the Bohn–Muschong Split",
+          "images": [
+            {"src": "pictures/p6-3a.jpg", 
+              "desc_ro": "Industriașul Jakob Muschong. Sursă: Heimatblatt Hatzfeld 2011, p. 57.", 
+              "desc_en": "Industrialist Jakob Muschong. Source: Heimatblatt Hatzfeld 2011, p. 57."
+            },
+
+            {"src": "pictures/p6-3b.jpg", 
+              "desc_ro": "Casa Muschong, devenită ulterior Casa Szinberger, astăzi „Parfumeria”. Sursă: Sergiu Dema", 
+              "desc_en": "The Muschong House, later the Szinberger House, now known as “Parfumeria”. Source: Sergiu Dema."
+            }
+          ]
+        },
+        {
+          "yaw": 2.5200343585814595,
+          "pitch": -0.26618112103291836,
+          "title": "T 6: Michael Undisz & the 1940 Court Attack",
+          "title_ro": "T 6: Michael Undisz și atacul de la Judecătoria din Jimbolia",
+          "title_en": "T 6: Michael Undisz & the 1940 Court Attack",
+          "text": "Bohn’s general director from 1925, Michael Undisz backed Futok’s church, sports, and workers' families despite tense 1929 wage talks. Fleeing the Soviet advance in 1944, he survived a convoy attack that killed his wife and later led Wienerberger in Vienna.\nEarlier, on 27 May 1940, hungry former worker Andreas Liptay stabbed Undisz in the chest during a court wage dispute; Undisz recovered at Dr. Schwarz’s sanatorium.",
+          "text_ro": "Director general la Bohn din 1925, Michael Undisz a sprijinit biserica din Futok, sportul și familiile nevoiașe, în pofida tensiunilor salariale din 1929. Refugiat în 1944 din calea armatei sovietice, a supraviețuit unui atac în care soția sa a murit, ajungând director la Wienerberger în Viena.\nAnterior, pe 27 mai 1940, fostul muncitor Andreas Liptay, neavând ce mânca, l-a înjunghiat în piept la Judecătorie într-un proces salarial; Undisz s-a recuperat la sanatoriul dr. Schwarz.",
+          "text_en": "Bohn’s general director from 1925, Michael Undisz backed Futok’s church, sports, and workers' families despite tense 1929 wage talks. Fleeing the Soviet advance in 1944, he survived a convoy attack that killed his wife and later led Wienerberger in Vienna.\nEarlier, on 27 May 1940, hungry former worker Andreas Liptay stabbed Undisz in the chest during a court wage dispute; Undisz recovered at Dr. Schwarz’s sanatorium.",
+          "pdf": "pdf/T-6-Michael-Undisz--The-attack-at-the-Jimbolia-district.pdf"
+        },
+        {
+          "yaw": 2.334651214548078,
+          "pitch": 0.08071196732921138,
+          "title": "T 6: Jakob Muschong & the Bohn–Muschong Split",
+          "title_ro": "T 6: Jakob Muschong și ruptura dintre Bohn și Muschong",
+          "title_en": "T 6: Jakob Muschong & the Bohn–Muschong Split",
+          "text": "United by business and double marriages, Michael Bohn senior and Jakob Muschong split after Stefan Bohn’s death. Under “Muschong divides and Bohn chooses,” Bohn claimed two-thirds—including Jimbolia—sparking a market rivalry between Bohn’s lion and Muschong’s elephant.\nHaving modernized Jimbolia’s plants, Muschong deeply felt their loss in 1907, focusing on the Lugoj factory and Buziaș spa resort until his sudden death at 54 in 1923.",
+          "text_ro": "Uniți prin afaceri și căsătorii încrucișate, Michael Bohn senior și Jakob Muschong s-au separat după moartea lui Stefan Bohn. Sub regula „Muschong împarte și Bohn alege”, Bohn a luat două treimi, inclusiv Jimbolia, rivalitatea continuând între leul Bohn și elefantul Muschong.\nDupă ce modernizase uzinele din Jimbolia, Muschong a resimțit pierderea lor în 1907, dezvoltând fabrica din Lugoj și stațiunea Buziaș până la moartea sa subită la 54 de ani, în 1923.",
+          "text_en": "United by business and double marriages, Michael Bohn senior and Jakob Muschong split after Stefan Bohn’s death. Under “Muschong divides and Bohn chooses,” Bohn claimed two-thirds—including Jimbolia—sparking a market rivalry between Bohn’s lion and Muschong’s elephant.\nHaving modernized Jimbolia’s plants, Muschong deeply felt their loss in 1907, focusing on the Lugoj factory and Buziaș spa resort until his sudden death at 54 in 1923.",
+          "pdf": "pdf/T-6-The-conflict-between-Bohn-and-Mushang--jacob.pdf"
+        },
+        {
+          "yaw": 2.5882912186222793,
+          "pitch": 0.15273079484307317,
+          "title": "I 6: Mixed medium suitcase artwork",
+          "text": "Text",
+          "images": [
+            { "src": "assets/items/i-6-mixed-medium-suitcase-artwork.PNG" }
+          ]
+        },
+        {
+          "yaw": 1.422488706265927,
+          "pitch": 0.19323292005827852,
+          "title": "P 6: Picture of Bohn",
+          "title_ro": "Michael Bohn senior",
+          "title_en": "Michael Bohn Sr.",
+          "desc_ro": "Michael Bohn senior. Sursă: Vujin, Vladislav; Regatul de tiglă și cărămidă.",
+          "desc_en": "Michael Bohn senior. Source: Vujin, Vladislav; Regatul de tiglă și cărămidă.",
+          "image": "pictures/p6-1.jpg"
+        }
+      ]
+    },
+    {
+      "id": "6-7-room-1-pano-2-final",
+      "name": "07. Geologie și Argilă",
+      "nameEn": "07. Geology & Clay",
+      "levels": [
+        {
+          "tileSize": 256,
+          "size": 256,
+          "fallbackOnly": true
+        },
+        {
+          "tileSize": 512,
+          "size": 512
+        },
+        {
+          "tileSize": 512,
+          "size": 1024
+        }
+      ],
+      "faceSize": 1024,
+      "initialViewParameters": {
+        "yaw": 0.7584237948386914,
+        "pitch": 0.19130881030569213,
+        "fov": 1.3274289077235746
+      },
+      "linkHotspots": [
+        {
+          "yaw": 2.180201351846545,
+          "pitch": 0.30520525103767326,
+          "rotation": 0,
+          "target": "5-6-room-1-pano-1-final"
+        },
+        {
+          "yaw": 0.13537720086604388,
+          "pitch": 0.42012848190996976,
+          "rotation": 0.7853981633974483,
+          "target": "7-8-room-1-pano-3-final"
+        }
+      ],
+      "infoHotspots": [
+      
+        {
+          "yaw": -1.3946303610843458,
+          "pitch": -0.2278229104783076,
+          "title": "P 7: Extras din Harta Geologica Generala - Foaia 23",
+          "title_ro": "Extras din Harta Geologică Generală - Foaia 23 Jimbolia (Succesiune Stratigrafică)",
+          "title_en": "Excerpt from the General Geological Map - Sheet 23 Jimbolia (Stratigraphic Succession)",
+          "desc_ro": "Subsolul zonei Jimbolia reflectă o istorie complexă, structurată pe trei mari ere geologice. Fundamentul este alcătuit din granodiorit paleogen, peste care s-au depus masivele sedimente neogene ale fostului Bazin Panonic, formate din marne, argila și nisipuri de până la 2100 de metri grosime, bogate în hidrocarburi și ape geotermale. Straturile de suprafață aparțin Cuaternarului și conțin aluviuni, loess și un zăcământ compact de argilă albastră pleistocenă. Sursă: Balur Junker.",
+          "desc_en": "The subsoil of the Jimbolia area reflects a complex history spanning three major geological periods. Its basement consists of Paleogene granodiorite, overlain by thick Neogene sediments deposited in the former Pannonian Basin. These layers, composed of marl, clay and sand, reach thicknesses of up to 2,100 meters and contain hydrocarbons and geothermal waters. The surface deposits date from the Quaternary and consist of alluvium, loess and a compact layer of Pleistocene blue clay. Source: Baldur Junker.",
+          "image": "pictures/p7-2.jpg"
+        },
+        {
+          "yaw": 2.892528385662902,
+          "pitch": 0.15655902792568988,
+          "title": "P 7: 3 Images next to traces in the clay text",
+          "title_ro": "Amprente în lut",
+          "title_en": "Traces in Clay",
+          "images": [
+            {"src": "pictures/p7-1a.jpg", 
+              "desc_ro": "Printre vestigiile arheologice din Jimbolia se numără o spadă de fier, schelete umane și vase din lut. Piesa cea mai deosebită este o piatră de râșniță în anii ’70, probabil la Balta Herișanu, în timpul decopertării solului. Obiectul este un disc neregulat de rocă metamorfică cenușie, foarte dură, ușor bombat spre centru. Are un diametru de circa 30 cm și o grosime centrală de 8 cm, care scade spre margini la aproximativ 5 cm. Pe fața superioară prezintă o adâncitură centrală adâncă de 5,7cm și lată de 1,85 cm, iar fața inferioară este scobită neregulat, confirmând utilizarea sa la măcinat înainte de colonizarea zonei. Sursă: Karl-Hans Gross.", 
+              "desc_en": "Among the archaeological finds from Jimbolia are an iron sword, human skeletons and clay vessels. The most distinctive object is a hand-operated quern stone, discovered in the 1970s, probably the Herișanu Pond, during the removal of the topsoil. The object is an irregular disc made of very hard grey metamorphic rock, slightly raised towards the centre. It measures approximately 30cm in diameter and 8 cm thick at the centre, tapering to about 5 cm at the edges. Its upper surface has a central depression 5.7 cm deep and 1.85 cm wide, while the underside is irregularly hollowed, confirming that it was used for grinding before the colonization of the area. Source: Karl-Hans Gross"
+            }, 
+            {"src": "pictures/p7-1b.jpg", 
+              "desc_ro": "În nordul hotarului din Jimbolia, în timpul unor săpături de nisip din 1925, s-au descoperit mai multe schelete orientate spre est și vase din lut. Printre piese s-a păstrat o oală scundă din argilă „albastră” nearsă, modelată grosolan cu mâna, usacată la soare și înnegrită în fum deschis, asemănătoare unei oale de lapte. Din același sit provine un craniu uman cu trăsături pronunțate: pomeți prominenți, mandibulă puternică și o gaură de 4x4 cm în osul occipital, ce sugerează o moarte violentă. Sursă: Karl-Hans Gross.", 
+              "desc_en": "In the northern part of Jimbolia’s territory, several east-facing skeletons and clay vessels were discovered during sand excavations in 1925. Among the surviving objects is a low vessel made of unfired “blue” clay, roughly shaped by hand, dried in the sun and blackened over an open fire, resembling a milk pot. A human skull from the same site displays pronounced features: prominent cheekbones, a strong jaw and a 4x4 cm hole in the occipital bone, suggesting a violent death. Source: Karl-Hans Gross."
+            }, 
+            {"src": "pictures/p7-1c.jpg", 
+              "desc_ro": "Printre vestigiile arheologice din Jimbolia se numără o spadă de fier, schelete umane și vase din lut. Piesa cea mai deosebită este o piatră de râșniță manuală (moară de mână), descoperită în anii ’’70, probabil la Balta Herișanu, în timpul decopertării solului. Obiectul este un disc neregulat de rocă metamorfică cenușie, foarte dură, ușor bombat spre centru. Are un diametru de circa 30 cm și o grosime centrală de 8 cm, care scade spre margini la aproximativ 5 cm. Pe fața superioară prezintă o adâncitură centrală adâncă de 5,7cm și lată de 1,85 cm, iar fața inferioară este scobită neregulat, confirmând utilizarea sa la măcinat înainte de colonizarea zonei. Sursă: Karl-Hans Gross.", 
+              "desc_en": "Among the archaeological finds from Jimbolia are an iron sword, human skeletons and clay vessels. The most distinctive object is a hand-operated quern stone, discovered in the 1970s, probably the Herișanu Pond, during the removal of the topsoil. The object is an irregular disc made of very hard grey metamorphic rock, slightly raised towards the centre. It measures approximately 30cm in diameter and 8 cm thick at the centre, tapering to about 5 cm at the edges. Its upper surface has a central depression 5.7 cm deep and 1.85 cm wide, while the underside is irregularly hollowed, confirming that it was used for grinding before the colonization of the area. Source: Karl-Hans Gross"
+            }
+          ]
+        },
+        {
+          "yaw": -2.6833894713178807,
+          "pitch": 0.24359485511278223,
+          "title": "T 7: Traces in Clay",
+          "title_ro": "T 7: Amprente în lut",
+          "title_en": "T 7: Traces in Clay",
+          "text": "Since settlers arrived in 1766, digging earth around Jimbolia’s central rectangle left depressions still known today as caule. Later industrial pits supplied yellow, sandy, and blue clay—mixed with sawdust and cleared of calcareous shell remains—for the town’s factories.",
+          "text_ro": "Încă de la venirea coloniștilor în 1766, săpăturile din jurul centrului Jimboliei au lăsat gropi numite și azi caule. Ulterior, carierele industriale au furnizat argilă galbenă, nisipoasă și albastră — amestecată cu rumeguș și curățată de resturi calcaroase de cochilii — pentru fabricile locale.",
+          "text_en": "Since settlers arrived in 1766, digging earth around Jimbolia’s central rectangle left depressions still known today as caule. Later industrial pits supplied yellow, sandy, and blue clay—mixed with sawdust and cleared of calcareous shell remains—for the town’s factories.",
+          "pdf": "pdf/T-7-Traces-in-clay.pdf"
+        },
+      ]
+    },
+    {
+      "id": "7-8-room-1-pano-3-final",
+      "name": "08. Extracție și Transport",
+      "nameEn": "08. Extraction & Transport",
+      "levels": [
+        {
+          "tileSize": 256,
+          "size": 256,
+          "fallbackOnly": true
+        },
+        {
+          "tileSize": 512,
+          "size": 512
+        },
+        {
+          "tileSize": 512,
+          "size": 1024
+        }
+      ],
+      "faceSize": 1024,
+      "initialViewParameters": {
+        "yaw": 1.8245830640688743,
+        "pitch": 0.02338868731302668,
+        "fov": 1.3274289077235746
+      },
+      "linkHotspots": [
+        {
+          "yaw": 2.5157035803638435,
+          "pitch": 0.3969878329977927,
+          "rotation": 0,
+          "target": "8-9-room-1-pano-4-final"
+        },
+        {
+          "yaw": -1.580317635721343,
+          "pitch": 0.39040806439092535,
+          "rotation": 5.497787143782138,
+          "target": "6-7-room-1-pano-2-final"
+        }
+      ],
+      "infoHotspots": [
+        {
+          "yaw": -0.6270681652721954,
+          "pitch": -0.12575119789255673,
+          "title": "P 8: 6 images to the left side",
+          "title_ro": "Vagonete, baggere, „Mucki”",
+          "title_en": "Wagons, Baggers, “Mucki”",
+          "images": [
+            {"src": "pictures/p8-1a.jpg", 
+              "desc_ro": "Sursă: (Foto) Eduard Jankovits; Oswald Zachari.", 
+              "desc_en": "Source: Foto: Eduard Jankovits; Oswald Zachari."
+            }, 
+            {"src": "pictures/p8-1b.jpg", 
+              "desc_ro": "Sursă: Josef Koch.", 
+              "desc_en": "Source: Josef Koch."
+            }, 
+            {"src": "pictures/p8-1c.jpg", 
+              "desc_ro": "Sursă: Francisc Jung.", 
+              "desc_en": "Source: Francisc Jung."
+            }, 
+            {"src": "pictures/p8-1d.jpg", 
+              "desc_ro": "Sursă: Josef Koch.", 
+              "desc_en": "Source: Josef Koch."
+            }, 
+            {"src": "pictures/p8-1e.jpg", 
+              "desc_ro": "Sursă: Francisc Jung.", 
+              "desc_en": "Source: Francisc Jung."
+            },
+            {"src": "pictures/p8-1f.jpg", 
+              "desc_ro": "Sursă: Josef Koch.", 
+              "desc_en": "Source: Josef Koch."
+            }
+          ]
+        },
+        {
+          "yaw": 0.48252077305296126,
+          "pitch": -0.17674358317629668,
+          "title": "P 8: 4 images in the middle",
+          "title_ro": "Vagonete, baggere, „Mucki”",
+          "title_en": "Wagons, Baggers, “Mucki”",
+          "images": [
+            {"src": "pictures/p8-2a.jpg",
+              "desc_ro": "Sursă: Francisc Jung, Tatiana Siminiuc.", 
+              "desc_en": "Source: Francisc Jung, Tatiana Siminiuc."
+            }, 
+            {"src": "pictures/p8-2b.jpg", 
+              "desc_ro": "Sursă: Francisc Jung.", 
+              "desc_en": "Source: Francisc Jung."
+            }, 
+            {"src": "pictures/p8-2c.jpg", 
+              "desc_ro": "Sursă: Francisc Jung, Tatiana Siminiuc.", 
+              "desc_en": "Source: Francisc Jung, Tatiana Siminiuc."
+            }, 
+            {"src": "pictures/p8-2d.jpg", 
+              "desc_ro": "Sursă: Francisc Jung.", 
+              "desc_en": "Source: Francisc Jung."
+            }
+          ]
+        },
+        {
+          "yaw": 1.4740530280136337,
+          "pitch": -0.4978594335248623,
+          "title": "T 8: Wagons, Baggers, “Mucki”",
+          "title_ro": "T 8: Vagonete, baggere, „Mucki”",
+          "title_en": "T 8: Wagons, Baggers, “Mucki”",
+          "text": "A 60-centimetre narrow-gauge railway—reaching 46 km by 1959—linked Jimbolia’s clay pits and kilns, using tipping wagons (Grondwagle) and platform wagons (Kaschtewagle).\nBucket-chain excavators (baggere), later built in the factory's own workshops, loaded the clay, while small industrial locomotives nicknamed “Mucki” replaced horses to haul the trains.",
+          "text_ro": "O rețea decovil cu ecartament de 60 cm — ce atingea 46 km în 1959 — lega carierele de cuptoare, folosind vagonete basculante (Grondwagle) și platformă (Kaschtewagle).\nExcavatoarele cu elindă (baggere), produse ulterior chiar în atelierele fabricii, încărcau argila, iar micile locotractoare „Mucki” au înlocuit treptat caii.",
+          "text_en": "A 60-centimetre narrow-gauge railway—reaching 46 km by 1959—linked Jimbolia’s clay pits and kilns, using tipping wagons (Grondwagle) and platform wagons (Kaschtewagle).\nBucket-chain excavators (baggere), later built in the factory's own workshops, loaded the clay, while small industrial locomotives nicknamed “Mucki” replaced horses to haul the trains.",
+          "pdf": "pdf/T-8-Wagons-baggers-mucki.pdf"
+        }
+      ]
+    },
+    {
+      "id": "8-9-room-1-pano-4-final",
+      "name": "09. Transport 2",
+      "nameEn": "09. Transport 2",
+      "levels": [
+        {
+          "tileSize": 256,
+          "size": 256,
+          "fallbackOnly": true
+        },
+        {
+          "tileSize": 512,
+          "size": 512
+        },
+        {
+          "tileSize": 512,
+          "size": 1024
+        }
+      ],
+      "faceSize": 1024,
+      "initialViewParameters": {
+        "yaw": -2.2299836045508243,
+        "pitch": 0.0967037341655157,
+        "fov": 1.3274289077235746
+      },
+      "linkHotspots": [
+        {
+          "yaw": -0.4008656211930681,
+          "pitch": 0.29414887161167513,
+          "rotation": 0,
+          "target": "7-8-room-1-pano-3-final"
+        },
+        {
+          "yaw": -2.8024462308677958,
+          "pitch": 0.4721145591285083,
+          "rotation": 0,
+          "target": "9-10-room-1-pano-5-final"
+        }
+      ],
+      "infoHotspots": [
+        {
+          "yaw": -1.6465249413039729,
+          "pitch": -0.17940277736682475,
+          "title": "P 9: 5 pictures to the right&nbsp;",
+          "title_ro": "Vagonete, baggere, „Mucki”",
+          "title_en": "Wagons, Baggers, “Mucki”",
+          "images": [
+            {"src": "pictures/p9-1a.jpg",
+              "desc_ro": "Sursă: Casa de Cultură a Orașului Jimbolia.",
+              "desc_en": "Source: Casa de Cultură a Orașului Jimbolia."
+            },
+            {"src": "pictures/p9-1b.jpg",
+              "desc_ro": "Sursă: Francisc Jung.",
+              "desc_en": "Source: Francisc Jung."
+            },
+            {"src": "pictures/p9-1c.jpg",
+              "desc_ro": "Source: Francisc Jung.",
+              "desc_en": "Source: Francisc Jung."
+            },
+            {"src": "pictures/p9-1d.jpg",
+              "desc_ro": "",
+              "desc_en": ""
+            },
+            {"src": "pictures/p9-1e.jpg",
+              "desc_ro": "Sursă: Francisc Jung.",
+              "desc_en": "Source: Francisc Jung."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9-10-room-1-pano-5-final",
+      "name": "10. Familia Treiss",
+      "nameEn": "10. The Treiss Family",
+      "levels": [
+        {
+          "tileSize": 256,
+          "size": 256,
+          "fallbackOnly": true
+        },
+        {
+          "tileSize": 512,
+          "size": 512
+        },
+        {
+          "tileSize": 512,
+          "size": 1024
+        }
+      ],
+      "faceSize": 1024,
+      "initialViewParameters": {
+        "yaw": 2.4352668214483906,
+        "pitch": 0.013990745676837335,
+        "fov": 1.3274289077235746
+      },
+      "linkHotspots": [
+        {
+          "yaw": 1.8229834276131927,
+          "pitch": 0.548023230425045,
+          "rotation": 6.283185307179586,
+          "target": "10-11-room-1-pano-6-final"
+        },
+        {
+          "yaw": -1.3081697459228838,
+          "pitch": 0.435081200612613,
+          "rotation": 5.497787143782138,
+          "target": "8-9-room-1-pano-4-final"
+        },
+        {
+          "yaw": 0.415944071718199,
+          "pitch": 0.2458923083053186,
+          "rotation": 5.497787143782138,
+          "target": "11-12-upstairs-pano-2-final"
+        }
+      ],
+      "infoHotspots": [
+        {
+          "yaw": -2.8847374490809514,
+          "pitch": -0.4588801484265552,
+          "title": "P 10: Treiss painting and group pic",
+          "title_ro": "Conducerea Morii cu Aburi și Valțuri din Jimbolia și Michael Treiss",
+          "title_en": "Management board of the Steam and Roller Mill in Jimbolia and Michael Treiss",
+          "images": [
+            {"src": "pictures/p10-1a.jpg",
+              "desc_ro": "",
+              "desc_en": ""
+            }, 
+            {"src": "pictures/p10-1b.jpg",
+            "desc_ro": "",
+            "desc_en": ""
+            }
+          ]
+        },
+        {
+          "yaw": -2.874478998600164,
+          "pitch": -0.19480491303690428,
+          "title": "T 10: Josef & Michael Treiss – The Hunting Rifle",
+          "title_ro": "T 10: Josef și Michael Treiss – Pușca de vânătoare",
+          "title_en": "T 10: Josef & Michael Treiss – The Hunting Rifle",
+          "text": "Farmer and Jimbolia mayor (1896–1902), Josef Treiss founded the “Hungária” brickworks in 1903 and backed local agriculture and the Jesuleum.\nHis son Michael took over after 1918, defending local heritage amid post-war border shifts and debt.\nIn June 1929, after a bank seized the plant and evicted his family, a desperate Michael drove to Timișoara with an unloaded hunting rifle to threaten officials, receiving 15 days in jail in 1931.",
+          "text_ro": "Fermier și primar al Jimboliei (1896–1902), Josef Treiss a fondat fabrica „Hungária” în 1903 și a sprijinit agricultura și Jesuleumul.\nFiul său, Michael, a preluat uzina după 1918, apărând patrimoniul local în ciuda noilor granițe și a datoriilor.\nÎn iunie 1929, după ce banca a preluat fabrica și i-a evacuat familia, Michael a mers disperat la Timișoara cu o pușcă de vânătoare descărcată, fiind condamnat în 1931 la 15 zile de închisoare.",
+          "text_en": "Farmer and Jimbolia mayor (1896–1902), Josef Treiss founded the “Hungária” brickworks in 1903 and backed local agriculture and the Jesuleum.\nHis son Michael took over after 1918, defending local heritage amid post-war border shifts and debt.\nIn June 1929, after a bank seized the plant and evicted his family, a desperate Michael drove to Timișoara with an unloaded hunting rifle to threaten officials, receiving 15 days in jail in 1931.",
+          "pdf": "pdf/T-10-Josef-Treiss-Michael-Treiss-The-Huning-Riffle.pdf"
+        },
+        {
+          "yaw": -2.220503795440843,
+          "pitch": -0.42586310832308527,
+          "title": "P 10: 3 Images of Vietnam",
+          "title_ro": "Misiunea din Vietnam",
+          "title_en": "Mission to Vietnam",
+          "images": [
+            {"src": "pictures/p10-2a.jpg", 
+              "desc_ro": "Sursă: Brigitte Meininger.", 
+              "desc_en": "Source: Brigitte Meininger."
+            }, 
+            {"src": "pictures/p10-2b.jpg", 
+              "desc_ro": "Sursă: Brigitte Meininger.", 
+              "desc_en": "Source: Brigitte Meininger."
+            },
+            {"src": "pictures/p10-2c.jpg", 
+              "desc_ro": "Sursă: Brigitte Meininger.", 
+              "desc_en": "Source: Brigitte Meininger."
+            }
+          ]
+        },
+        {
+          "yaw": -2.354416501699175,
+          "pitch": -0.15226367770427274,
+          "title": "T 10: Mission to Vietnam",
+          "title_ro": "T 10: Misiunea din Vietnam",
+          "title_en": "T 10: Mission to Vietnam",
+          "text": "In January 1972, 60-year-old Ceramica worker Peter Klein went to war-torn Vietnam to equip two factories with brick presses, sending home rare letters and gifts bought with unexchangeable pay.\nEvacuated after six months via bus and train across China and the USSR, he returned exhausted, white-haired, and trembling, recovering only after surviving dysentery.",
+          "text_ro": "În ianuarie 1972, la 60 de ani, Peter Klein de la fabrica Ceramica a plecat în Vietnamul aflat în război pentru a dota două fabrici cu prese de cărămidă, trimițând acasă scrisori rare și daruri cumpărate cu banii ce nu puteau fi schimbați.\nEvacuat după șase luni cu autobuzul și trenul prin China și URSS, s-a întors slăbit, albit și cu un tremur puternic, revenindu-și după ce a învins dizenteria.",
+          "text_en": "In January 1972, 60-year-old Ceramica worker Peter Klein went to war-torn Vietnam to equip two factories with brick presses, sending home rare letters and gifts bought with unexchangeable pay.\nEvacuated after six months via bus and train across China and the USSR, he returned exhausted, white-haired, and trembling, recovering only after surviving dysentery.",
+          "pdf": "pdf/T-10-Vietnam.pdf"
+        }
+      ]
+    },
+    {
+      "id": "10-11-room-1-pano-6-final",
+      "name": "11. Paleontologie",
+      "nameEn": "11. Paleontology",
+      "levels": [
+        {
+          "tileSize": 256,
+          "size": 256,
+          "fallbackOnly": true
+        },
+        {
+          "tileSize": 512,
+          "size": 512
+        },
+        {
+          "tileSize": 512,
+          "size": 1024
+        }
+      ],
+      "faceSize": 1024,
+      "initialViewParameters": {
+        "yaw": 1.3619748626664574,
+        "pitch": -0.22225971991026405,
+        "fov": 1.3274289077235746
+      },
+      "linkHotspots": [
+        {
+          "yaw": -0.1514942236865835,
+          "pitch": 0.45733965631304585,
+          "rotation": 0,
+          "target": "9-10-room-1-pano-5-final"
+        },
+        {
+          "yaw": 1.0034198943597108,
+          "pitch": 0.1856723643398155,
+          "rotation": 0,
+          "target": "11-12-upstairs-pano-2-final"
+        }
+      ],
+      "infoHotspots": [
+        {
+          "yaw": -1.426778186315012,
+          "pitch": 0.5604438921071928,
+          "title": "I 11: Clay mammoth mask",
+          "title_ro": "Mamut din ceramică",
+          "title_en": "Ceramic Mammoth",
+          "desc_ro": "Mamut din ceramică realizat în 2024 de artista germană Angela Wagner în cadrul Simpozionului Internațional de Artă „Experimental Firings”.",
+          "desc_en": "Ceramic mammoth created in 2024 by German artist Angela Wagner during \"Experimental Firings\" International Art Symposium.",
+          "text": "Text",
+          "images": [
+            { "src": "assets/items/i-11-clay-mammoth-mask-p1.PNG" },
+            { "src": "assets/items/i-11-clay-mammoth-mask-p2.PNG" },
+            { "src": "assets/items/i-11-clay-mammoth-mask-p3.PNG" }
+          ]
+        },
+        {
+          "yaw": -2.601813298602689,
+          "pitch": -0.13296473296436595,
+          "title": "P 11: 4 images of the bones and people involved",
+          "title_ro": "Oasele de mamut din carierele Ceramicii",
+          "title_en": "Mammoth Bones from the Ceramica Clay Pits",
+          "images": [
+            {"src": "pictures/p11-2a.jpg", 
+              "desc_ro": "", 
+              "desc_en": ""
+            }, 
+            {"src": "pictures/p11-2b.jpg", 
+              "desc_ro": "Sursă: Josefine Junker.", 
+              "desc_en": "Source: Josefine Junker."
+            },
+            {"src": "pictures/p11-2c.jpg", 
+              "desc_ro": "Sursă: Josefine Junker.", 
+              "desc_en": "Source: Josefine Junker."
+            }, 
+            {"src": "pictures/p11-2d.jpg", 
+              "desc_ro": "Sursă: Josefine Junker.", 
+              "desc_en": "Source: Josefine Junker."
+            }
+          ]
+        },
+        {
+          "yaw": -2.1618534100934905,
+          "pitch": -0.18676634394728353,
+          "title": "T 11: Mammoth Bones from the Ceramica Clay Pits",
+          "title_ro": "T 11: Oasele de mamut din carierele Ceramicii",
+          "title_en": "T 11: Mammoth Bones from the Ceramica Clay Pits",
+          "text": "On 31 October 1972, excavator operator Hans Becker and Filip Stuprich struck a hard object in Ceramica’s new clay pit, unearthing the skull of a five-tonne woolly mammoth.\nFrom 1953 to 1987, biology teacher Karl-Hans Gross rescued fossils from blue clay layers up to 25 metres deep, restoring them with his students for the Jimbolia Technological High School museum.",
+          "text_ro": "Pe 31 octombrie 1972, excavatoristul Hans Becker și Filip Stuprich au lovit un obiect dur în cariera cea nouă a fabricii Ceramica, scoțând la iveală craniul unui mamut lânos de circa cinci tone.\nÎntre 1953 și 1987, profesorul de biologie Karl-Hans Gross a salvat fosile din argila albastră de la 18–25 m adâncime, restaurându-le cu elevii săi pentru muzeul Liceului Tehnologic Jimbolia.",
+          "text_en": "On 31 October 1972, excavator operator Hans Becker and Filip Stuprich struck a hard object in Ceramica’s new clay pit, unearthing the skull of a five-tonne woolly mammoth.\nFrom 1953 to 1987, biology teacher Karl-Hans Gross rescued fossils from blue clay layers up to 25 metres deep, restoring them with his students for the Jimbolia Technological High School museum.",
+          "pdf": "pdf/T-11-MAMMOTH-Bones-from-the-ceramica-caly-pits.pdf"
+        },
+        {
+          "yaw": 1.66767714124037,
+          "pitch": 0.20848180246050418,
+          "title": "I 11: Two bones (left)",
+          "title_en": "Mammoth bones (left)",
+          "title_ro": "Oase de mamut (stânga)",
+          "text": "Text",
+          "objects": [
+            {
+              "label_en": "Mammoth bone, probably a humerus",
+              "label_ro": "Os de mamut (probabil humerus)",
+              "images": [
+                { "src": "assets/items/i-11-two-bones-left-o1-p1.PNG" },
+                { "src": "assets/items/i-11-two-bones-left-o1-p2.PNG" },
+                { "src": "assets/items/i-11-two-bones-left-o1-p3.PNG" }
+              ]
+            },
+            {
+              "label_en": "Mammoth rib",
+              "label_ro": "Coastă de mamut",
+              "images": [
+                { "src": "assets/items/i-11-two-bones-left-o2.PNG" }
+              ]
+            }
+          ]
+        },
+        {
+          "yaw": 3.115859892106359,
+          "pitch": 0.12322759573199349,
+          "title": "I 11: Two bones (right)",
+          "title_en": "Mammoth bones (right)",
+          "title_ro": "Oase de mamut (dreapta)",
+          "text": "Text",
+          "objects": [
+            {
+              "label_en": "Mammoth bone, probably a humerus",
+              "label_ro": "Os de mamut (probabil humerus)",
+              "images": [
+                { "src": "assets/items/i-11-two-bones-right-o1.PNG" }
+              ]
+            },
+            {
+              "label_en": "Mammoth rib",
+              "label_ro": "Coastă de mamut",
+              "images": [
+                { "src": "assets/items/i-11-two-bones-right-o2.PNG" }
+              ]
+            }
+          ]
+        },
+        {
+          "yaw": -0.7556159041949542,
+          "pitch": 0.5649174600335058,
+          "title": "I 11: Mammoth Jaw (?)",
+          "title_ro": "Mandibulă de mamut",
+          "title_en": "Mammoth mandible",
+          "desc_ro": "Mandibulă de mamut din colecția Liceului Tehnologic Jimbolia",
+          "desc_en": "Mammoth mandible from the collection of Jimbolia Technological High School",
+          "text": "Text",
+          "images": [
+            { "src": "assets/items/i-11-mammoth-jaw-p1.PNG" },
+            { "src": "assets/items/i-11-mammoth-jaw-p2.PNG" },
+            { "src": "assets/items/i-11-mammoth-jaw-p3.PNG" }
+          ]
+        },
+        {
+          "yaw": 1.386643755435795,
+          "pitch": -0.06870048533438222,
+          "title": "I 11: Mammoth tusk",
+          "title_en": "Mammoth tusk",
+          "title_ro": "Fildeș de mamut",
+          "text": "Text",
+          "objects": [
+            {
+              "images": [
+                { "src": "assets/items/i-11-mammoth-tusk-p1.PNG" },
+                { "src": "assets/items/i-11-mammoth-tusk-p2.PNG" },
+                { "src": "assets/items/i-11-mammoth-tusk-p3.PNG" }
+              ]
+            }
+          ]
+        },
+        {
+          "yaw": 1.220014982551314,
+          "pitch": -0.15027405493545842,
+          "title": "P 11: 6 images, Excavation of bones",
+          "title_ro": "Oasele de mamut din carierele Ceramicii",
+          "title_en": "Mammoth Bones from the Ceramica Clay Pits",
+          "images": [
+            {"src": "pictures/p11-1a.jpg", 
+              "desc_ro": "Sursă: Josefine Junker.", 
+              "desc_en": "Source: Josefine Junker."
+            }, 
+            {"src": "pictures/p11-1b.jpg", 
+              "desc_ro": "Sursă: Josefine Junker.", 
+              "desc_en": "Source: Josefine Junker."
+            }, 
+            {"src": "pictures/p11-1c.jpg", 
+              "desc_ro": "Sursă: Josefine Junker.", 
+              "desc_en": "Source: Josefine Junker."
+            }, 
+            {"src": "pictures/p11-1d.jpg", 
+              "desc_ro": "Sursă: Josefine Junker.", 
+              "desc_en": "Source: Josefine Junker."
+            }, 
+            {"src": "pictures/p11-1e.jpg", 
+              "desc_ro": "Sursă: Josefine Junker.", 
+              "desc_en": "Source: Josefine Junker."
+            }, 
+            {"src": "pictures/p11-1f.jpg", 
+              "desc_ro": "Sursă: Josefine Junker.", 
+              "desc_en": "Source: Josefine Junker."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "11-12-upstairs-pano-2-final",
+      "name": "12. Obiecte decorative",
+      "nameEn": "12. Decorative objects",
+      "levels": [
+        {
+          "tileSize": 256,
+          "size": 256,
+          "fallbackOnly": true
+        },
+        {
+          "tileSize": 512,
+          "size": 512
+        },
+        {
+          "tileSize": 512,
+          "size": 1024
+        }
+      ],
+      "faceSize": 1024,
+      "initialViewParameters": {
+        "yaw": -1.751315320249196,
+        "pitch": 0.05440001908133851,
+        "fov": 1.3274289077235746
+      },
+      "linkHotspots": [
+        {
+          "yaw": -0.49331652775439494,
+          "pitch": 0.33259517425276997,
+          "rotation": 0,
+          "target": "10-11-room-1-pano-6-final"
+        },
+        {
+          "yaw": -2.123775135649801,
+          "pitch": 0.5817332863408282,
+          "rotation": 0,
+          "target": "12-13-midstairs-pano-2-final"
+        }
+      ],
+      "infoHotspots": [
+        {
+          "yaw": -1.2840202295567735,
+          "pitch": -0.1898288006386153,
+          "title": "I 12: Top left shelf",
+          "text": "Text",
+          "objects": [
+            {
+              "images": [
+                { "src": "assets/items/i-12-top-left-shelf-o1.PNG" }
+              ]
+            },
+            {
+              "images": [
+                { "src": "assets/items/i-12-top-left-shelf-o2.PNG" }
+              ]
+            }
+          ]
+        },
+        {
+          "yaw": -1.284154252701681,
+          "pitch": 0.13289755352595023,
+          "title": "I 12: Middle left shelf",
+          "text": "Text",
+          "objects": [
+            {
+              "images": [
+                { "src": "assets/items/i-12-middle-left-shelf-o1.PNG" }
+              ]
+            },
+            {
+              "images": [
+                { "src": "assets/items/i-12-middle-left-shelf-o2.PNG" }
+              ]
+            },
+            {
+              "images": [
+                { "src": "assets/items/i-12-middle-left-shelf-o3.PNG" }
+              ]
+            }
+          ]
+        },
+        {
+          "yaw": -1.2800477180061414,
+          "pitch": 0.4365972963407252,
+          "title": "I 12: Lower left shelf",
+          "text": "Text",
+          "objects": [
+            {
+              "images": [
+                { "src": "assets/items/i-12-lower-left-shelf-o1.PNG" }
+              ]
+            },
+            {
+              "images": [
+                { "src": "assets/items/i-12-lower-left-shelf-o2.PNG" }
+              ]
+            },
+            {
+              "images": [
+                { "src": "assets/items/i-12-lower-left-shelf-o3.PNG" }
+              ]
+            },
+            {
+              "images": [
+                { "src": "assets/items/i-12-lower-left-shelf-o4.PNG" }
+              ]
+            }
+          ]
+        },
+        {
+          "yaw": -1.0205823375382543,
+          "pitch": -0.1739249262559106,
+          "title": "I 12: Top right shelf",
+          "text": "Text",
+          "objects": [
+            {
+              "images": [
+                { "src": "assets/items/i-12-top-right-shelf-o1.PNG" }
+              ]
+            },
+            {
+              "images": [
+                { "src": "assets/items/i-12-top-right-shelf-o2.PNG" }
+              ]
+            }
+          ]
+        },
+        {
+          "yaw": -1.0250951888801545,
+          "pitch": 0.06266791411168171,
+          "title": "I 12: Middle right shelf",
+          "text": "Text",
+          "objects": [
+            {
+              "images": [
+                { "src": "assets/items/i-12-middle-right-shelf-o1.PNG" }
+              ]
+            },
+            {
+              "images": [
+                { "src": "assets/items/i-12-middle-right-shelf-o2.PNG" }
+              ]
+            }
+          ]
+        },
+        {
+          "yaw": -1.0310576682829442,
+          "pitch": 0.2990951296848934,
+          "title": "I 12: Lower right shelf",
+          "text": "Text",
+          "objects": [
+            {
+              "images": [
+                { "src": "assets/items/i-12-lower-right-shelf-o1.PNG" }
+              ]
+            },
+            {
+              "images": [
+                { "src": "assets/items/i-12-lower-right-shelf-o2.PNG" }
+              ]
+            },
+            {
+              "images": [
+                { "src": "assets/items/i-12-lower-right-shelf-o3.PNG" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "12-13-midstairs-pano-2-final",
+      "name": "13. Edificii",
+      "nameEn": "13. Buildings",
+      "levels": [
+        {
+          "tileSize": 256,
+          "size": 256,
+          "fallbackOnly": true
+        },
+        {
+          "tileSize": 512,
+          "size": 512
+        },
+        {
+          "tileSize": 512,
+          "size": 1024
+        }
+      ],
+      "faceSize": 1024,
+      "initialViewParameters": {
+        "yaw": -0.7441445347206059,
+        "pitch": 0.1697018293149668,
+        "fov": 1.3274289077235746
+      },
+      "linkHotspots": [
+        {
+          "yaw": -1.1592262823306339,
+          "pitch": -0.2822887745345568,
+          "rotation": 0,
+          "target": "11-12-upstairs-pano-2-final"
+        },
+        {
+          "yaw": -0.7054882433816818,
+          "pitch": 0.7050092555671963,
+          "rotation": 0,
+          "target": "13-14-downstairs-pano-2-final"
+        }
+      ],
+      "infoHotspots": [
+        {
+          "yaw": 1.1153292998666497,
+          "pitch": -0.12460255515490815,
+          "title": "T 13: Timișoara Metropolitan Cathedral",
+          "title_ro": "T 13: Catedrala Mitropolitană din Timișoara",
+          "title_en": "T 13: Timișoara Metropolitan Cathedral",
+          "text": "Designed by architect Ioan Traianescu and begun in 1936, Timișoara’s 11-towered Metropolitan Cathedral features exposed bricks, decorative ceramics, and colourful glazed roof tiles made in Jimbolia. Damaged in 1944 bombings, it was consecrated in October 1946 with King Michael I attending.",
+          "text_ro": "Proiectată de arhitectul Ioan Traianescu și începută în 1936, Catedrala Mitropolitană din Timișoara, cu cele 11 turle ale sale, poartă cărămizi aparente, ceramică decorativă și țigle smălțuite produse la Jimbolia. Avariată în bombardamentele din 1944, a fost sfințită în octombrie 1946 în prezența Regelui Mihai I.",
+          "text_en": "Designed by architect Ioan Traianescu and begun in 1936, Timișoara’s 11-towered Metropolitan Cathedral features exposed bricks, decorative ceramics, and colourful glazed roof tiles made in Jimbolia. Damaged in 1944 bombings, it was consecrated in October 1946 with King Michael I attending.",
+          "pdf": "pdf/T-13-Timisoara-metropolitican-cathdral.pdf"
+        },
+        {
+          "yaw": 0.6410800756701569,
+          "pitch": 0.17554209927785536,
+          "title": "P 13: Timisoara church, 4 pictures bottom",
+          "title_ro": "Catedrala Mitropolitană din Timișoara",
+          "title_en": "Timișoara Metropolitan Cathedral",
+          "images": [
+            {"src": "pictures/p13-2l.jpg", 
+              "desc_ro": "Sursă: Theophil Soltesz.", 
+              "desc_en": "Source: Theophil Soltesz."
+            },
+            {"src": "pictures/p13-2m.jpg", 
+              "desc_ro": "Sursă: Theophil Soltesz.", 
+              "desc_en": "Source: Theophil Soltesz."
+            }, 
+            {"src": "pictures/p13-2n.jpg", 
+              "desc_ro": "Sursă: Theophil Soltesz.", 
+              "desc_en": "Source: Theophil Soltesz."
+            }, 
+            {"src": "pictures/p13-2o.jpg", 
+              "desc_ro": "Sursă: Theophil Soltesz.", 
+              "desc_en": "Source: Theophil Soltesz."
+            }
+
+          ]
+        },
+        {
+          "yaw": 0.6429670017093798,
+          "pitch": -0.486221633394992,
+          "title": "P 13: Timisoara church, top 4 pictures",
+          "title_ro": "Catedrala Mitropolitană din Timișoara",
+          "title_en": "Timișoara Metropolitan Cathedral",
+          "images": [
+            {"src": "pictures/p13-2f.jpg", 
+              "desc_ro": "Sursă: Theophil Soltesz.", 
+              "desc_en": "Source: Theophil Soltesz."
+            },
+            {"src": "pictures/p13-2g.jpg", 
+              "desc_ro": "Sursă: Theophil Soltesz.", 
+              "desc_en": "Source: Theophil Soltesz."
+            }, 
+            {"src": "pictures/p13-2j.jpg", 
+              "desc_ro": "Sursă: Theophil Soltesz.", 
+              "desc_en": "Source: Theophil Soltesz."
+            }, 
+            {"src": "pictures/p13-2k.jpg", 
+              "desc_ro": "Sursă: Theophil Soltesz.", 
+              "desc_en": "Source: Theophil Soltesz."
+            }
+          ]
+        },
+        {
+          "yaw": 0.03042133206115949,
+          "pitch": -0.42611825953174787,
+          "title": "P 13: Timisoara church, left 4 pictures",
+          "title_ro": "Catedrala Mitropolitană din Timișoara",
+          "title_en": "Timișoara Metropolitan Cathedral",
+          "images": [
+            {"src": "pictures/p13-2d.jpg", 
+              "desc_ro": "Sursă: Theophil Soltesz.", 
+              "desc_en": "Source: Theophil Soltesz."
+            },
+            {"src": "pictures/p13-2e.jpg", 
+              "desc_ro": "Sursă: Theophil Soltesz.", 
+              "desc_en": "Source: Theophil Soltesz."
+            }, 
+            {"src": "pictures/p13-2h.jpg", 
+              "desc_ro": "Imagine a Catedralei Metropolitan „Sfinții Trei Ierarhi” din 1946. Sursă: Universul, 9 octombire 1946.", 
+              "desc_en": "Photograph of the Metropolitan Cathedral of the Three Holy Hierarchs in 1946. Source: Universul, 9 octombire 1946."
+            }, 
+            {"src": "pictures/p13-2i.jpg", 
+              "desc_ro": "Sursă: Theophil Soltesz.", 
+              "desc_en": "Source: Theophil Soltesz."
+            }
+          ]
+        },
+        {
+          "yaw": -0.13700734194782704,
+          "pitch": 0.33758194395894847,
+          "title": "P 13: Jimbolia church, right 4 pictures",
+          "title_ro": "Biserica „Sfântul Mihail”",
+          "title_en": "St. Michael’s Church",
+          "images": [
+            {"src": "pictures/p13-1f.jpg", 
+              "desc_ro": "Sursă: Theophil Soltesz.", 
+              "desc_en": "Source: Theophil Soltesz."
+            },
+            {"src": "pictures/p13-1g.jpg", 
+              "desc_ro": "Sursă: Theophil Soltesz.", 
+              "desc_en": "Source: Theophil Soltesz."
+            }, 
+            {"src": "pictures/p13-1k.jpg", 
+              "desc_ro": "Sursă: Theophil Soltesz.", 
+              "desc_en": "Source: Theophil Soltesz."
+            }, 
+            {"src": "pictures/p13-1l.jpg", 
+              "desc_ro": "Sursă: Theophil Soltesz.", 
+              "desc_en": "Source: Theophil Soltesz."
+            }
+          ]
+        },
+        {
+          "yaw": -0.4198046089218437,
+          "pitch": 0.04715600833874589,
+          "title": "P 13: Jimbolia church, top 5 pictures",
+          "title_ro": "Biserica „Sfântul Mihail”",
+          "title_en": "St. Michael’s Church",
+          "images": [
+            {"src": "pictures/p13-1a.jpg", 
+              "desc_ro": "Sursă: Theophil Soltesz.", 
+              "desc_en": "Source: Theophil Soltesz."
+            },
+            {"src": "pictures/p13-1b.jpg", 
+              "desc_ro": "Sursă: Theophil Soltesz.", 
+              "desc_en": "Source: Theophil Soltesz."
+            }, 
+            {"src": "pictures/p13-1c.jpg", 
+              "desc_ro": "Sursă: Theophil Soltesz.", 
+              "desc_en": "Source: Theophil Soltesz."
+            }, 
+            {"src": "pictures/p13-1d.jpg", 
+              "desc_ro": "Sursă: Theophil Soltesz.", 
+              "desc_en": "Source: Theophil Soltesz."
+            },
+            {"src": "pictures/p13-1e.jpg", 
+              "desc_ro": "Sursă: Theophil Soltesz.", 
+              "desc_en": "Source: Theophil Soltesz."
+            }
+          ]
+        },
+        {
+          "yaw": -0.38151415491187457,
+          "pitch": 0.3989583248061539,
+          "title": "P 13: Jimbolia church, 4 pictures bottom middle",
+          "title_ro": "Biserica „Sfântul Mihail”",
+          "title_en": "St. Michael’s Church",
+          "images": [
+            {"src": "pictures/p13-1i.jpg", 
+              "desc_ro": "Sursă: Theophil Soltesz.", 
+              "desc_en": "Source: Theophil Soltesz."
+            },
+            {"src": "pictures/p13-1j.jpg", 
+              "desc_ro": "Sursă: Theophil Soltesz.", 
+              "desc_en": "Source: Theophil Soltesz."
+            }, 
+            {"src": "pictures/p13-1n.jpg", 
+              "desc_ro": "Interior al Bisericii Romano-Catolice „Sfântul Arhanghel Mihail”. În partea dreaptă se poate observa icoana Fecioara cu pruncul, realizată de Ștefan Jäger. Sursă: Kultur und Dokumentationszentrum der Landsmannschaft der Banater Schwaben Ulm (Centrul de Cultură și Documentare al Asociației Șvabilor Bănățeni din Ulm).", 
+              "desc_en": "Interior of the Roman Catholic Church of St. Michael the Archangel. On the right is the painting of the Virgin and Child by Stefan Jäger. Source: Kultur und Dokumentationszentrum der Landsmannschaft der Banater Schwaben Ulm (Centrul de Cultură și Documentare al Asociației Șvabilor Bănățeni din Ulm)."
+            }, 
+            {"src": "pictures/p13-1o.jpg", 
+              "desc_ro": "Carte poștală „Arta”, circulată în 1939. Sursă: Marius Mixich.", 
+              "desc_en": "“Arta” postcard, 1939. Source: Marius Mixich."
+            }
+          ]
+        },
+        {
+          "yaw": -0.5451261949262687,
+          "pitch": 0.34468333237896154,
+          "title": "P 13: Jimbolia church, 4 pictures, left L shape",
+          "title_ro": "Biserica „Sfântul Mihail”",
+          "title_en": "St. Michael’s Church",
+          "images": [
+            {"src": "pictures/p13-1h.jpg", 
+              "desc_ro": "Una din clădirile deosebite construite în „stilul Bohn” este grădinița din cartierul Futok. Sursă: Kultur und Dokumentationszentrum der Landsmannschaft der Banater Schwaben Ulm (Centrul de Cultură și Documentare al Asociației Șvabilor Bănățeni din Ulm).", 
+              "desc_en": "One of the remarkable buildings constructed in the “Bohn style” is the kindergarten in the Futok district. Source: Kultur und Dokumentationszentrum der Landsmannschaft der Banater Schwaben Ulm (Centrul de Cultură și Documentare al Asociației Șvabilor Bănățeni din Ulm)."
+            },
+            {"src": "pictures/p13-1m.jpg", 
+              "desc_ro": "Biseria Sfântul Arhanghel Mihail aflată în proces de construire. Sursă: Francisc Jung.", 
+              "desc_en": "St. Michael Church under construction. Source: Francisc Jung"
+            }, 
+            {"src": "pictures/p13-1p.jpg", 
+              "desc_ro": "În jurul bisericii din cartierul Futok au fost construite clădiri din cărămidă netencuită de o frumusețe aparte. Sursă: Kultur und Dokumentationszentrum der Landsmannschaft der Banater Schwaben Ulm (Centrul de Cultură și Documentare al Asociației Șvabilor Bănățeni din Ulm).", 
+              "desc_en": "Distinctive unplastered brick buildings were constructed around the church in the Futok district. Source: Kultur und Dokumentationszentrum der Landsmannschaft der Banater Schwaben Ulm (Centrul de Cultură și Documentare al Asociației Șvabilor Bănățeni din Ulm)."
+            }, 
+            {"src": "pictures/p13-1q.jpg", 
+              "desc_ro": "Sursă: Theophil Soltesz.", 
+              "desc_en": "Source: Theophil Soltesz."
+            }
+          ]
+        },
+        {
+          "yaw": -0.6498617619378955,
+          "pitch": 0.26102876847041045,
+          "title": "T 13: St. Michael’s Church",
+          "title_ro": "T 13: Biserica „Sfântul Mihail”",
+          "title_en": "T 13: St. Michael’s Church",
+          "text": "Funded entirely by the Bohn family in memory of Michael Bohn junior, this Gothic church in the Futok workers' district was consecrated in 1929. Built from Bohn bricks, glazed tiles, and ceramic altar elements—with paintings from Stefan Jäger’s workshop—it remains a lasting landmark of the factory.",
+          "text_ro": "Finanțată integral de familia Bohn în memoria lui Michael Bohn junior, această biserică gotică din cartierul muncitoresc Futok a fost sfințită în 1929. Ridicată cu cărămizi, țigle solzi și elemente ceramice Bohn — și picturi din atelierul lui Stefan Jäger — ea rămâne o mărturie vie a fabricii.",
+          "text_en": "Funded entirely by the Bohn family in memory of Michael Bohn junior, this Gothic church in the Futok workers' district was consecrated in 1929. Built from Bohn bricks, glazed tiles, and ceramic altar elements—with paintings from Stefan Jäger’s workshop—it remains a lasting landmark of the factory.",
+          "pdf": "pdf/T-13-St-Micheal-church.pdf"
+        },
+        {
+          "yaw": 0.4596208849412964,
+          "pitch": -0.8848990479139118,
+          "title": "P 13: 3 images Timisoara church, top row",
+          "title_ro": "Catedrala Mitropolitană din Timișoara",
+          "title_en": "Timișoara Metropolitan Cathedral",
+          "images": [
+            {"src": "pictures/p13-2a.jpg", 
+              "desc_ro": "Sursă: Theophil Soltesz.", 
+              "desc_en": "Source: Theophil Soltesz."
+            },
+            {"src": "pictures/p13-2b.jpg", 
+              "desc_ro": "Sursă: Theophil Soltesz.", 
+              "desc_en": "Source: Theophil Soltesz."
+            }, 
+            {"src": "pictures/p13-2c.jpg", 
+              "desc_ro": "Sursă: Theophil Soltesz.", 
+              "desc_en": "Source: Theophil Soltesz."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "13-14-downstairs-pano-2-final",
+      "name": "14. Procesul Tehnologic",
+      "nameEn": "14. Production Process",
+      "levels": [
+        {
+          "tileSize": 256,
+          "size": 256,
+          "fallbackOnly": true
+        },
+        {
+          "tileSize": 512,
+          "size": 512
+        },
+        {
+          "tileSize": 512,
+          "size": 1024
+        }
+      ],
+      "faceSize": 1024,
+      "initialViewParameters": {
+        "yaw": -1.1283795773349077,
+        "pitch": 0.04225373512814734,
+        "fov": 1.3274289077235746
+      },
+      "linkHotspots": [
+        {
+          "yaw": 2.148024963953617,
+          "pitch": 0.15326751084749368,
+          "rotation": 5.497787143782138,
+          "target": "12-13-midstairs-pano-2-final"
+        },
+        {
+          "yaw": -0.7700059124905785,
+          "pitch": 0.29925226144221995,
+          "rotation": 0,
+          "target": "14-15-tunnel-pano-1-final"
+        }
+      ],
+      "infoHotspots": [
+        {
+          "yaw": 2.596663408165149,
+          "pitch": -0.4002144126967817,
+          "title": "T 14: The Production Process from A to Z",
+          "title_ro": "T 14: Procesul tehnologic de la A la Z",
+          "title_en": "T 14: The Production Process from A to Z",
+          "text": "Extracted by bucket excavators (baggere) and hauled on narrow-gauge trains, yellow, sandy, and blue clays were cleaned of roots before shaping—bricks in one press, roof tiles in two stages via a revolver press.\nDried above the furnaces and lowered by sancă lifts, items entered a continuous oval tunnel kiln where loading, firing, and unloading ran simultaneously before outdoor storage and standard-gauge shipping.",
+          "text_ro": "Extrasă cu baggerele și adusă pe linii decovil, argila galbenă, nisipoasă și albastră era curățată de impurități înainte de presare — cărămizile într-o singură presă, iar țiglele în două etape, la presa revolver.\nUscate deasupra cuptoarelor și coborâte cu lifturi „sancă”, piesele intrau într-un cuptor-tunel oval continuu, unde încărcarea, arderea și descărcarea aveau loc simultan, înainte de depozitare și livrare pe cale ferată.",
+          "text_en": "Extracted by bucket excavators (baggere) and hauled on narrow-gauge trains, yellow, sandy, and blue clays were cleaned of roots before shaping—bricks in one press, roof tiles in two stages via a revolver press.\nDried above the furnaces and lowered by sancă lifts, items entered a continuous oval tunnel kiln where loading, firing, and unloading ran simultaneously before outdoor storage and standard-gauge shipping.",
+          "pdf": "pdf/T-14-The-production-process-from-A-to-Z.pdf"
+        },
+        {
+          "yaw": 2.8709929950342676,
+          "pitch": -0.07316970033656567,
+          "title": "P 14: 4 pictures, left side",
+          "title_ro": "Procesul tehnologic de la A la Z",
+          "title_en": "The Production Process from A to Z",
+          "images": [
+            {"src": "pictures/p14-1a.jpg", 
+              "desc_ro": "În spatele muncitoarelor se găsesc ramele de lemn pe care se așezau la uscau cărămizile eficient și țiglele. Sursă: Francisc Jung, Tatiana Siminiuc.", 
+              "desc_en": "Behind the workers are the wooden frames on which the hollow bricks and roof tiles were placed to dry. Source: Francisc Jung, Tatiana Siminiuc."
+            },
+            {"src": "pictures/p14-1b.jpg", 
+              "desc_ro": "Cahle realizate la Jimbolia. Sursă: Casa de Cultură a Orașului Jimbolia.", 
+              "desc_en": "Stove tiles made in Jimbolia. Source: Casa de Cultură a Orașului Jimbolia."
+            }, 
+            {"src": "pictures/p14-1c.jpg", 
+              "desc_ro": "În lateralul clădirii pe care scrie Bohn se observă trei case de lift. Aici funcționa celebra „sancă” - lift rudimentar folosit la coborârea produselor uscate de la etaj la parter, unde urmau să fie arse. Sursă: Kultur und Dokumentationszentrum der Landsmannschaft der Banater Schwaben Ulm (Centrul de Cultură și Documentare al Asociației Șvabilor Bănățeni din Ulm).", 
+              "desc_en": "Alongside the building bearing the Bohn name, three lift housings can be seen. These contained the well-known sancă, a rudimentary lift used to lower dried products from the upper floor to the ground floor, where they were then fired. Source: Kultur und Dokumentationszentrum der Landsmannschaft der Banater Schwaben Ulm (Centrul de Cultură și Documentare al Asociației Șvabilor Bănățeni din Ulm)"
+            }, 
+            {"src": "pictures/p14-1d.jpg", 
+              "desc_ro": "Fotografii realizate în rafală, care surprind dărâmarea hornului secției B. Sursă: (Foto) Eduard Jankovits; Carol Brandmayer.", 
+              "desc_en": "A burst sequence of photographs showing the demolition of the Section B chimney. Source: (Photo) Eduard Jankovits; Carol Brandmayer."
+            }
+          ]
+        },
+        {
+          "yaw": -2.387580356950169,
+          "pitch": -0.015906911128608314,
+          "title": "P 14: 4 pictures, middle",
+          "title_ro": "Procesul tehnologic de la A la Z",
+          "title_en": "The Production Process from A to Z",
+          "images": [
+            {"src": "pictures/p14-2a.jpg", 
+              "desc_ro": "Prezentare de produse după modul de așezare în cuptor. Deosebirea e că soclul unui banchet se clădea din cărămidă plină și nu din cărămidă eficientă. Sursă: Francisc Jung.", 
+              "desc_en": "Display of products according to their arrangement in the kiln. The difference is that the base of a “banquet” was built from solid bricks rather than hollow bricks. Source: Francisc Jung."
+            },
+            {"src": "pictures/p14-2b.jpg", 
+              "desc_ro": "Se observă un urcuș ce poate fi „aufzug”, punctul în care vagonetele erau trase cu troliul pentru a bascula pământul în alimentatorul presei. Sursă: Francisc Jung.", 
+              "desc_en": "An incline can be seen, possibly the Aufzug, where the wagons were hauled up by a winch to tip the clay into the press feeder. Source: Francisc Jung"
+            }, 
+            {"src": "pictures/p14-2c.jpg", 
+              "desc_ro": "Imagine cu secția A. Se poate observa „podul-pământ” traversând șoseaua. În acesta se transfera argila din zona carierelor la presele de țiglă și cărămidă. Sursă: Josef Koch.", 
+              "desc_en": "Image of Section A. The so-called “earth bridge” can be seen crossing the road. It carried clay from the quarry area to the roof-tile and brick presses. Source: Josef Koch."
+            }, 
+            {"src": "pictures/p14-2d.jpg", 
+              "desc_ro": "O parte a secției A, văzută de pe drumul Comloșului. Sursă: Kultur und Dokumentationszentrum der Landsmannschaft der Banater Schwaben Ulm (Centrul de Cultură și Documentare al Asociației Șvabilor Bănățeni din Ulm).", 
+              "desc_en": "Part of Section A, viewed from the road to Comloș. Source: Kultur und Dokumentationszentrum der Landsmannschaft der Banater Schwaben Ulm (Centrul de Cultură și Documentare al Asociației Șvabilor Bănățeni din Ulm)."
+            }
+          ]
+        },
+        {
+          "yaw": -1.373196360127558,
+          "pitch": -0.043834961448972365,
+          "title": "P 14: 4 pictures, right side",
+          "title_ro": "Procesul tehnologic de la A la Z",
+          "title_en": "The Production Process from A to Z",
+          "images": [
+            {"src": "pictures/p14-3a.jpg", 
+              "desc_ro": "Piesă de fontă realizată în turnătoria Merky, situată pe Calea Mărășești. Sursă: Magdalena Rus, Heimatblatt 2011.", 
+              "desc_en": "Cast-iron component made at the Merky foundry on Calea Mărășești. Source: Magdalena Rus, Heimatblatt 2011."
+            },
+            {"src": "pictures/p14-3b.jpg", 
+              "desc_ro": "Secția A. Sursă: (Foto) Nicolae Pozoevici; Oswald Zachari.", 
+              "desc_en": "Section A. Source: (Photo) Nicolae Pozoevici; Oswald Zachari."
+            }, 
+            {"src": "pictures/p14-3c.jpg", 
+              "desc_ro": "Vedere înspre Balta Roșie. Șoproanele de dincolo de A formau „poligonul”, a altă zonă de presare și uscare. Sursă: Kultur und Dokumentationszentrum der Landsmannschaft der Banater Schwaben Ulm (Centrul de Cultură și Documentare al Asociației Șvabilor Bănățeni din Ulm).", 
+              "desc_en": "View towards Balta Roșie. The sheds beyond Section A formed the area known as the polygon, another production zone used for pressing and drying. Source: Kultur und Dokumentationszentrum der Landsmannschaft der Banater Schwaben Ulm (Centrul de Cultură și Documentare al Asociației Șvabilor Bănățeni din Ulm)."
+            }, 
+            {"src": "pictures/p14-3d.jpg", 
+              "desc_ro": "Secția B în momentul demolării. Sursă: Francisc Jung.", 
+              "desc_en": "Section B during demolition. Source: Francisc Jung."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "14-15-tunnel-pano-1-final",
+      "name": "15. Cuptor Hoffmann",
+      "nameEn": "15. Kiln Hoffmann",
+      "levels": [
+        {
+          "tileSize": 256,
+          "size": 256,
+          "fallbackOnly": true
+        },
+        {
+          "tileSize": 512,
+          "size": 512
+        },
+        {
+          "tileSize": 512,
+          "size": 1024
+        }
+      ],
+      "faceSize": 1024,
+      "initialViewParameters": {
+        "yaw": 0.7889600598300852,
+        "pitch": 0.019991398753310463,
+        "fov": 1.3274289077235746
+      },
+      "linkHotspots": [
+        {
+          "yaw": 0.8566322862981686,
+          "pitch": 0.028762210840300284,
+          "rotation": 0,
+          "target": "15-16-room-2-pano-1-final"
+        },
+        {
+          "yaw": -2.342140362011449,
+          "pitch": 0.18589146161207992,
+          "rotation": 0,
+          "target": "13-14-downstairs-pano-2-final"
+        }
+      ],
+      "infoHotspots": [
+        {
+          "yaw": 0.22106510070203633,
+          "pitch": -0.3394818581587309,
+          "title": "C 15: Oven",
+          "title_ro": "Cuptorul",
+          "title_en": "Oven",
+          "text_ro": "Cuptorul era de forma unui tunel boltit, zidit din cărămizi, urmărind un contur oval, ceea ce permitea ca în interior în același timp să se petreacă ardere, să se scoată produsele arse, să se așeze obiecte spre ardere.",
+          "text_en":" The kiln took the form of a brick-built, vaulted tunnel following an oval circuit. This arrangement allowed firing, the removal of fired products and the loading of unfired items to take place simultaneously in different sections."
+        }
+      ]
+    },
+    {
+      "id": "15-16-room-2-pano-1-final",
+      "name": "16. Proiecție 2018",
+      "nameEn": "16. Projection 2018",
+      "levels": [
+        {
+          "tileSize": 256,
+          "size": 256,
+          "fallbackOnly": true
+        },
+        {
+          "tileSize": 512,
+          "size": 512
+        },
+        {
+          "tileSize": 512,
+          "size": 1024
+        }
+      ],
+      "faceSize": 1024,
+      "initialViewParameters": {
+        "yaw": 1.4802917765291488,
+        "pitch": 0.10267870857731864,
+        "fov": 1.3274289077235746
+      },
+      "linkHotspots": [
+        {
+          "yaw": 0.3633425834603905,
+          "pitch": 0.4888246022589744,
+          "rotation": 0,
+          "target": "14-15-tunnel-pano-1-final"
+        },
+        {
+          "yaw": 1.7126383574095367,
+          "pitch": 0.5335120507720106,
+          "rotation": 5.497787143782138,
+          "target": "16-17-room-2-pano-2-clean-final"
+        }
+      ],
+      "infoHotspots": []
+    },
+    {
+      "id": "16-17-room-2-pano-2-clean-final",
+      "name": "17. Monografia Ceramicii",
+      "nameEn": "17. Ceramics Monograph",
+      "levels": [
+        {
+          "tileSize": 256,
+          "size": 256,
+          "fallbackOnly": true
+        },
+        {
+          "tileSize": 512,
+          "size": 512
+        },
+        {
+          "tileSize": 512,
+          "size": 1024
+        }
+      ],
+      "faceSize": 1024,
+      "initialViewParameters": {
+        "yaw": 1.4021671091826367,
+        "pitch": -0.06878834594299654,
+        "fov": 1.3274289077235746
+      },
+      "linkHotspots": [
+        {
+          "yaw": -1.7931374538546674,
+          "pitch": 0.10207253643208247,
+          "rotation": 0.7853981633974483,
+          "target": "15-16-room-2-pano-1-final"
+        },
+        {
+          "yaw": 1.4224384658165174,
+          "pitch": 0.32279187379087126,
+          "rotation": 0,
+          "target": "17-18-room-2-pano-3-final"
+        }
+      ],
+      "infoHotspots": [
+        {
+          "yaw": 0.016491614557082812,
+          "pitch": -0.03683173116516514,
+          "title": "T 17: Hanging pages, second row on right from stage near wall",
+          "title_ro": "Monografie despre Întreprinderea de Produse Ceramice din Jimbolia, de profesorul Thomas Breier",
+          "title_en": "Monograph on the Jimbolia Ceramic Products Enterprise by Professor Thomas Breier",
+          "text": "Pages 12 - 18",
+          "text_ro": "Paginile 12 – 18",
+          "text_en": "Pages 12 - 18",
+          "pdf": "pdf/T-17-Monografie-ceramica-part-2.pdf"
+        },
+        {
+          "yaw": 2.6890387271520364,
+          "pitch": -0.07107791763144178,
+          "title": "T 17: Hanging pages, second row on left from stage, near wall",
+          "title_ro": "Monografie despre Întreprinderea de Produse Ceramice din Jimbolia, de profesorul Thomas Breier",
+          "title_en": "Monograph on the Jimbolia Ceramic Products Enterprise by Professor Thomas Breier",
+          "text": "Pages 19 - 31",
+          "text_ro": "Paginile 19 - 31",
+          "text_en": "Pages 19 - 31",
+          "pdf": "pdf/T-17-Monografie-ceramica-part-3.pdf"
+        },
+        {
+          "yaw": 3.112096293246485,
+          "pitch": -0.04584343414028247,
+          "title": "T 17: Hanging pages, first row on left from stage near wall",
+          "title_ro": "Monografie despre Întreprinderea de Produse Ceramice din Jimbolia, de profesorul Thomas Breier",
+          "title_en": "Monograph on the Jimbolia Ceramic Products Enterprise by Professor Thomas Breier",
+          "text": "Pages 32 - 33",
+          "text_ro": "Paginile 32 - 33",
+          "text_en": "Pages 32 - 33",
+          "pdf": "pdf/T-17-Monografie-ceramica-part-4.pdf"
+        },
+        {
+          "yaw": -0.3518978574662128,
+          "pitch": -0.02129404983645955,
+          "title": "T 17: Hanging pages, first row on right from stage near wall",
+          "title_ro": "Monografie despre Întreprinderea de Produse Ceramice din Jimbolia, de profesorul Thomas Breier",
+          "title_en": "Monograph on the Jimbolia Ceramic Products Enterprise by Professor Thomas Breier",
+          "text": "Title page and Pages 3 - 11",
+          "text_ro": "Pagina de titlu și paginile 3 – 11",
+          "text_en": "Title page and Pages 3 - 11",
+          "pdf": "pdf/T-17-Monografie-ceramica-part-1.pdf"
+        }
+      ]
+    },
+    {
+      "id": "17-18-room-2-pano-3-final",
+      "name": "18. Țigle din vecini",
+      "nameEn": "18. Roof tiles from the neighbours",
+      "levels": [
+        {
+          "tileSize": 256,
+          "size": 256,
+          "fallbackOnly": true
+        },
+        {
+          "tileSize": 512,
+          "size": 512
+        },
+        {
+          "tileSize": 512,
+          "size": 1024
+        }
+      ],
+      "faceSize": 1024,
+      "initialViewParameters": {
+        "pitch": 0,
+        "yaw": 0,
+        "fov": 1.5707963267948966
+      },
+      "linkHotspots": [
+        {
+          "yaw": -2.879575833681562,
+          "pitch": 0.22438931349339697,
+          "rotation": 0,
+          "target": "16-17-room-2-pano-2-clean-final"
+        },
+        {
+          "yaw": 0.2996000775664278,
+          "pitch": 0.22404067861017474,
+          "rotation": 0,
+          "target": "18-19-room-3-pano-1-final"
+        }
+      ],
+      "infoHotspots": [
+        {
+          "yaw": 0.6730243115483958,
+          "pitch": -0.16669078143433147,
+          "title": "I 18: 4 items, last shelf from stage left side",
+          "text": "Text",
+          "objects": [
+            {
+              "label_en": "Wooden roof-tile drying rack",
+              "label_ro": "Suport din lemn pentru uscat țigle",
+              "images": [
+                { "src": "assets/items/i-18-4items-last-shelves-from-stage-left-side-o1.PNG" }
+              ]
+            },
+            {
+              "label_en": "Beaver-tail roof tile",
+              "label_ro": "Țiglă solz",
+              "images": [
+                { "src": "assets/items/i-18-4items-last-shelves-from-stage-left-side-o2.PNG" }
+              ]
+            },
+            {
+              "label_en": "Roof tile",
+              "label_ro": "Țiglă",
+              "images": [
+                { "src": "assets/items/i-18-4items-last-shelves-from-stage-left-side-o3.PNG" }
+              ]
+            },
+            {
+              "label_en": "Roof tile",
+              "label_ro": "Țiglă",
+              "images": [
+                { "src": "assets/items/i-18-4items-last-shelves-from-stage-left-side-o4.PNG" }
+              ]
+            }
+          ]
+        },
+        {
+          "yaw": -0.004293242288476051,
+          "pitch": -0.15501225707020616,
+          "title": "I 18: 4 items, last shelf from stage right side",
+          "text": "Text",
+          "objects": [
+            {
+              "images": [
+                { "src": "assets/items/i-18-4items-last-shelves-from-stage-right-side-o1.PNG" }
+              ]
+            },
+            {
+              "images": [
+                { "src": "assets/items/i-18-4items-last-shelves-from-stage-right-side-o2.PNG" }
+              ]
+            },
+            {
+              "images": [
+                { "src": "assets/items/i-18-4items-last-shelves-from-stage-right-side-o3.PNG" }
+              ]
+            }
+          ]
+        },
+        {
+          "yaw": -1.2144276636001035,
+          "pitch": -0.22301516040376868,
+          "title": "I 18: 4 items, middle shelves from stage right side",
+          "text": "Text",
+          "objects": [
+            {
+              "images": [
+                { "src": "assets/items/i-18-4items-middle-shelves-from-stage-right-side-o1.PNG" }
+              ]
+            },
+            {
+              "images": [
+                { "src": "assets/items/i-18-4items-middle-shelves-from-stage-right-side-o2.PNG" }
+              ]
+            },
+            {
+              "images": [
+                { "src": "assets/items/i-18-4items-middle-shelves-from-stage-right-side-o3.PNG" }
+              ]
+            }
+          ]
+        },
+        {
+          "yaw": 1.9563340056283227,
+          "pitch": -0.3091079926878546,
+          "title": "I 18: 4 items, middle shelf from stage left side",
+          "text": "Text",
+          "objects": [
+            {
+              "images": [
+                { "src": "assets/items/i-18-4items-middle-shelves-from-stage-left-side-o1.PNG" }
+              ]
+            },
+            {
+              "images": [
+                { "src": "assets/items/i-18-4items-middle-shelves-from-stage-left-side-o2.PNG" }
+              ]
+            },
+            {
+              "images": [
+                { "src": "assets/items/i-18-4items-middle-shelves-from-stage-left-side-o3.PNG" }
+              ]
+            },
+            {
+              "images": [
+                { "src": "assets/items/i-18-4items-middle-shelves-from-stage-left-side-o4.PNG" }
+              ]
+            }
+          ]
+        },
+        {
+          "yaw": 3.070103395161663,
+          "pitch": -0.149856619198248,
+          "title": "I 18: 4 items, first shelves from stage, left side",
+          "text": "Text",
+          "objects": [
+            {
+              "images": [
+                { "src": "assets/items/i-18-4items-first-shelves-from-stage-left-side-o1.PNG" }
+              ]
+            },
+            {
+              "images": [
+                { "src": "assets/items/i-18-4items-first-shelves-from-stage-left-side-o2.PNG" }
+              ]
+            }
+          ]
+        },
+        {
+          "yaw": -2.5479777886120463,
+          "pitch": -0.15985589368586517,
+          "title": "I 18: 4 items, first shelves from stage right side",
+          "text": "Text",
+          "objects": [
+            {
+              "images": [
+                { "src": "assets/items/i-18-4items-first-shelves-from-stage-right-side-o1.PNG" }
+              ]
+            },
+            {
+              "images": [
+                { "src": "assets/items/i-18-4items-first-shelves-from-stage-right-side-o2.PNG" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "18-19-room-3-pano-1-final",
+      "name": "19. Sala 3",
+      "nameEn": "19. Room 3",
+      "levels": [
+        {
+          "tileSize": 256,
+          "size": 256,
+          "fallbackOnly": true
+        },
+        {
+          "tileSize": 512,
+          "size": 512
+        },
+        {
+          "tileSize": 512,
+          "size": 1024
+        },
+        {
+          "tileSize": 512,
+          "size": 2048
+        },
+        {
+          "tileSize": 512,
+          "size": 4096
+        }
+      ],
+      "faceSize": 3542.5,
+      "initialViewParameters": {
+        "yaw": -1.2359975626932922,
+        "pitch": 0.11361438151876335,
+        "fov": 1.3274289077235746
+      },
+      "linkHotspots": [
+        {
+          "yaw": -2.799294162253192,
+          "pitch": 0.2938138717381342,
+          "rotation": 0,
+          "target": "19-20-room-3-pano-2-clean-final"
+        },
+        {
+          "yaw": 1.9036472144511078,
+          "pitch": 0.29908717482419434,
+          "rotation": 0,
+          "target": "17-18-room-2-pano-3-final"
+        },
+        {
+          "yaw": -1.1984077399002366,
+          "pitch": 0.7426057439266671,
+          "rotation": 0,
+          "target": "22-23-room-3-pano-5-final"
+        }
+      ],
+      "infoHotspots": []
+    },
+    {
+      "id": "19-20-room-3-pano-2-clean-final",
+      "name": "20. Bohn 1934",
+      "nameEn": "20. Bohn 1934",
+      "levels": [
+        {
+          "tileSize": 256,
+          "size": 256,
+          "fallbackOnly": true
+        },
+        {
+          "tileSize": 512,
+          "size": 512
+        },
+        {
+          "tileSize": 512,
+          "size": 1024
+        }
+      ],
+      "faceSize": 1024,
+      "initialViewParameters": {
+        "yaw": -1.056120220437677,
+        "pitch": 0.1861600237891814,
+        "fov": 1.3274289077235746
+      },
+      "linkHotspots": [
+        {
+          "yaw": 0.7402051671734249,
+          "pitch": 0.29853380599402435,
+          "rotation": 0,
+          "target": "18-19-room-3-pano-1-final"
+        },
+        {
+          "yaw": -1.7034519864179138,
+          "pitch": 0.46483106195965895,
+          "rotation": 0.7853981633974483,
+          "target": "20-21-room-3-pano-3-final"
+        }
+      ],
+      "infoHotspots": [
+        {
+          "yaw": -1.3178562753769079,
+          "pitch": -0.13679705522861596,
+          "title": "I 20: Top shelf left",
+          "title_en": "Roof tile",
+          "title_ro": "Țiglă",
+          "text": "Text",
+          "objects": [
+            {
+              "images": [
+                { "src": "assets/items/i-20-top-shelf-left.PNG" }
+              ]
+            }
+          ]
+        },
+        {
+          "yaw": -0.04301468418591092,
+          "pitch": -0.1395307528470333,
+          "title": "I 20: Top shelf right",
+          "text": "Text",
+          "objects": [
+            {
+              "images": [
+                { "src": "assets/items/i-20-top-shelf-right.PNG" }
+              ]
+            }
+          ]
+        },
+        {
+          "yaw": -0.04109397996256625,
+          "pitch": 0.20471516538543355,
+          "title": "I 20: Middle top shelf right",
+          "text": "Text",
+          "objects": [
+            {
+              "images": [
+                { "src": "assets/items/i-20-middle-top-shelf-right.PNG" }
+              ]
+            }
+          ]
+        },
+        {
+          "yaw": -1.3472359088792416,
+          "pitch": 0.20168185494197033,
+          "title": "I 20: Middle top shelf left",
+          "title_en": "Ceramic ridge",
+          "title_ro": "Cărămidă",
+          "text": "Text",
+          "objects": [
+            {
+              "images": [
+                { "src": "assets/items/i-20-middle-top-shelf-left.PNG" }
+              ]
+            }
+          ]
+        },
+        {
+          "yaw": -1.3729627209844466,
+          "pitch": 0.48201148890997914,
+          "title": "I 20: Middle bottom shelf left",
+          "text": "Text",
+          "objects": [
+            {
+              "images": [
+                { "src": "assets/items/i-20-middle-bottom-shelf-left.PNG" }
+              ]
+            }
+          ]
+        },
+        {
+          "yaw": -0.020586994998321728,
+          "pitch": 0.48337236065154343,
+          "title": "I 20: Middle bottom shelf right",
+          "title_en": "Paving tile",
+          "title_ro": "Element de pavaj",
+          "text": "Text",
+          "objects": [
+            {
+              "images": [
+                { "src": "assets/items/i-20-middle-bottom-shelf-right.PNG" }
+              ]
+            }
+          ]
+        },
+        {
+          "yaw": -1.4062154335285317,
+          "pitch": 0.7061986468108188,
+          "title": "I 20: Bottom shelf left",
+          "title_en": "Brick",
+          "title_ro": "Cărămidă",
+          "text": "Text",
+          "objects": [
+            {
+              "images": [
+                { "src": "assets/items/i-20-bottom-shelf-left.PNG" }
+              ]
+            }
+          ]
+        },
+        {
+          "yaw": -0.01637286919386227,
+          "pitch": 0.7179602884331899,
+          "title": "I 20: Bottom shelf right",
+          "text": "Text",
+          "objects": [
+            {
+              "images": [
+                { "src": "assets/items/i-20-bottom-shelf-right.PNG" }
+              ]
+            }
+          ]
+        },
+        {
+          "yaw": -2.7909009050146416,
+          "pitch": -0.023720576852078068,
+          "title": "P 20: 11 images from the catalogue, orange color",
+          "title_ro": "Catalogul jubiliar Bohn din 1934",
+          "title_en": "The 1934 Bohn Jubilee Catalogue",
+          "images": [
+            {"src": "pictures/p20-2a.jpg", 
+              "desc_ro": "", 
+              "desc_en": ""
+            },
+            {"src": "pictures/p20-2b.jpg", 
+              "desc_ro": "", 
+              "desc_en": ""
+            }, 
+            {"src": "pictures/p20-2c.jpg", 
+              "desc_ro": "", 
+              "desc_en": ""
+            }, 
+            {"src": "pictures/p20-2d.jpg", 
+              "desc_ro": "", 
+              "desc_en": ""
+            },
+            {"src": "pictures/p20-2e.jpg", 
+              "desc_ro": "", 
+              "desc_en": ""
+            },
+            {"src": "pictures/p20-2f.jpg", 
+              "desc_ro": "", 
+              "desc_en": ""
+            }, 
+            {"src": "pictures/p20-2g.jpg", 
+              "desc_ro": "", 
+              "desc_en": ""
+            }, 
+            {"src": "pictures/p20-2h.jpg", 
+              "desc_ro": "", 
+              "desc_en": ""
+            },
+            {"src": "pictures/p20-2i.jpg", 
+              "desc_ro": "", 
+              "desc_en": ""
+            }, 
+            {"src": "pictures/p20-2j.jpg", 
+              "desc_ro": "", 
+              "desc_en": ""
+            }, 
+            {"src": "pictures/p20-2k.jpg", 
+              "desc_ro": "", 
+              "desc_en": ""
+            }
+          ]
+        },
+        {
+          "yaw": 1.2859827596540363,
+          "pitch": -0.2900748281654124,
+          "title": "T 20: The 1934 Bohn Jubilee Catalogue",
+          "title_ro": "T 20: Catalogul jubiliar Bohn din 1934",
+          "title_en": "T 20: The 1934 Bohn Jubilee Catalogue",
+          "text": "Published in 1934 to mark 70 years since the Bohn factories' founding (1864–1934), this illustrated catalogue and price list featured award medals, industrial complexes, and the company's lion trademark on its cover. Written in Romanian, German, and Hungarian, it guided customer orders while showcasing seven decades of scale and prestige.",
+          "text_ro": "Publicat în 1934 la 70 de ani de la fondarea uzinelor Bohn (1864–1934), acest catalog ilustrat și listă de prețuri prezenta pe copertă medalii, complexele industriale și leul, marca fabricii. Redactat în română, germană și maghiară, el ghida comenzile clienților și ilustra prestigiul acumulat în șapte decenii.",
+          "text_en": "Published in 1934 to mark 70 years since the Bohn factories' founding (1864–1934), this illustrated catalogue and price list featured award medals, industrial complexes, and the company's lion trademark on its cover. Written in Romanian, German, and Hungarian, it guided customer orders while showcasing seven decades of scale and prestige.",
+          "pdf": "pdf/T-20-The-1934-Bohn-Jubilee-Catalogue.pdf"
+        },
+        {
+          "yaw": 1.5023819040021884,
+          "pitch": -0.3498219248024945,
+          "title": "P 20: Bohn ad poster next to T 20",
+          "title_ro": "Catalogul jubiliar Bohn din 1934",
+          "title_en": "The 1934 Bohn Jubilee Catalogue",
+          "desc_ro": "",
+          "desc_en": "",
+          "image": "pictures/p20-1.jpg"
+        }
+      ]
+    },
+    {
+      "id": "20-21-room-3-pano-3-final",
+      "name": "21. Teracotă și limbaj",
+      "nameEn": "21. Terracotta and language",
+      "levels": [
+        {
+          "tileSize": 256,
+          "size": 256,
+          "fallbackOnly": true
+        },
+        {
+          "tileSize": 512,
+          "size": 512
+        },
+        {
+          "tileSize": 512,
+          "size": 1024
+        }
+      ],
+      "faceSize": 1024,
+      "initialViewParameters": {
+        "yaw": 0.20160950472979167,
+        "pitch": 0.047572029711385966,
+        "fov": 1.3274289077235746
+      },
+      "linkHotspots": [
+        {
+          "yaw": 0.6271042264056241,
+          "pitch": 0.3914457738397399,
+          "rotation": 0.7853981633974483,
+          "target": "21-22-room-3-pano-4-final"
+        },
+        {
+          "yaw": -2.6809274461897488,
+          "pitch": 0.34628539885247633,
+          "rotation": 5.497787143782138,
+          "target": "19-20-room-3-pano-2-clean-final"
+        }
+      ],
+      "infoHotspots": [
+        {
+          "yaw": -1.7087730536100416,
+          "pitch": -0.24030820593031876,
+          "title": "P 21: 6 Catalogue pages in grey",
+          "title_ro": "Pagini din catalogul Bohn",
+          "title_en": "Bohn catalogue pages",
+          "images": [
+            {"src": "pictures/p21-2a.jpg", 
+              "desc_ro": "", 
+              "desc_en": ""
+            },
+            {"src": "pictures/p21-2b.jpg", 
+              "desc_ro": "", 
+              "desc_en": ""
+            }, 
+            {"src": "pictures/p21-2c.jpg", 
+              "desc_ro": "", 
+              "desc_en": ""
+            }, 
+            {"src": "pictures/p21-2d.jpg", 
+              "desc_ro": "", 
+              "desc_en": ""
+            },
+            {"src": "pictures/p21-2e.jpg", 
+              "desc_ro": "", 
+              "desc_en": ""
+            }, 
+            {"src": "pictures/p21-2f.jpg", 
+              "desc_ro": "", 
+              "desc_en": ""
+            }
+          ]
+        },
+        {
+          "yaw": -0.9923666257264241,
+          "pitch": -0.3379698374137572,
+          "title": "T 21: Roles at Ceramica Jimbolia",
+          "title_ro": "T 21: Roluri la Ceramica Jimbolia",
+          "title_en": "T 21: Roles at Ceramica Jimbolia",
+          "text": "Every brick and roof tile passed through specialized teams speaking a distinct factory jargon rooted in Hungarian and German—from Csapó and Vágó shaping tiles in the press room to Ufșticălăi and Robașii managing the drying sheds.\nMeanwhile, firemen tended the tunnel kilns while excavator operators and Halo signalmen kept the Decauville clay trains moving.",
+          "text_ro": "Fiecare cărămidă și țiglă trecea prin mâinile unor echipe specializate cu un limbaj propriu, de origine maghiară și germană — de la Csapó și Vágó în sala de presă, la Ufșticălăi și Robașii în uscătorii.\nÎn paralel, fochistul veghea arderea în cuptoare, iar excavatoristul și dirijorul de la punctul Halo coordonau transportul pe liniile decovil.",
+          "text_en": "Every brick and roof tile passed through specialized teams speaking a distinct factory jargon rooted in Hungarian and German—from Csapó and Vágó shaping tiles in the press room to Ufșticălăi and Robașii managing the drying sheds.\nMeanwhile, firemen tended the tunnel kilns while excavator operators and Halo signalmen kept the Decauville clay trains moving.",
+          "pdf": "pdf/T-21-Roles-at-ceramica-Jimbolia.pdf"
+        },
+        {
+          "yaw": -0.43409086797509033,
+          "pitch": -0.27567572524454675,
+          "title": "P 21: 2 images grouping on left",
+          "title_ro": "Roluri la Ceramica Jimbolia",
+          "title_en": "Roles at Ceramica Jimbolia",
+          "images": [
+            {"src": "pictures/p21-1a.jpg", 
+              "desc_ro": "Persoana așezată poartă în picioare „bocskor”, adică un fel de șlapi rudimentari făcuți din cauciuc. Existau mai multe variante ale acestui tip de încălțăminte. De exemplu, așezătorii și scotătorii foloseau bocskor cu talpă groasă de cauciuc, pentru a avea picioarele protejate de temperaturile mari din zonele în care lucrau. Sursă: Francisc Jung.", 
+              "desc_en": "The seated person is wearing „bocskor”, a type of rudimentary rubber sandal. Several versions of this footwear existed. For example, the setters and unloaders wore bocskor with thick rubber soles to protect their feet from the high temperatures in the areas where they worked. Source: Francisc Jung."
+            },
+            {"src": "pictures/p21-1b.jpg", 
+              "desc_ro": "Fotografie realizată, cel mai probabil, în preajma anilor ’40-’50 în interiorul unei case de presă. Sursă: Francisc Jung.", 
+              "desc_en": "A photograph most likely taken in the 1940s or 1950s inside a press house. Source: Francisc Jung."
+            }
+          ]
+        },
+        {
+          "yaw": -0.14943714249429263,
+          "pitch": -0.33663147963394024,
+          "title": "P 21: 6 pictures grouping on right",
+          "title_ro": "Roluri la Ceramica Jimbolia",
+          "title_en": "Roles at Ceramica Jimbolia",
+          "images": [
+            {"src": "pictures/p21-1c.jpg", 
+              "desc_ro": "Echipa Fabricii de Sobe de Teracotă „Josef Farkas” în 1938. Josef Farkas junior în centru, pe rândul din mijloc. Sursă: Horst Farkas.", 
+              "desc_en": "The team of the “Josef Farkas” Terracotta Stove Factory in 1938. Josef Farkas junior is in the centre of the middle row. Source: Horst Farkas."
+            },
+            {"src": "pictures/p21-1d.jpg", 
+              "desc_ro": "Grup de muncitori, cel mai probabil din perioada interbelică. Sursă: Josef Koch.", 
+              "desc_en": "A group of workers, most likely from the interwar period. Source: Josef Koch."
+            }, 
+            {"src": "pictures/p21-1e.jpg", 
+              "desc_ro": "Grup de muncitori ai fabricii Bohn în 1937. Sursă: Josef Koch.", 
+              "desc_en": "A group of Bohn factory workers in 1937. Source: Josef Koch."
+            }, 
+            {"src": "pictures/p21-1f.jpg", 
+              "desc_ro": "În spatele muncitorilor se poate vedea sala cuptorului. Judecând după cărămizile cu orificii circulare, fotografia poate fi situată în anii ’50-’60. Sursă: Francisc Jung.", 
+              "desc_en": "The kiln hall can be seen behind the workers. Judging by the bricks with circular hols, the photograph can be dated to the 1950s or 1960s. Source: Francisc Jung."
+            },
+            {"src": "pictures/p21-1g.jpg", 
+              "desc_ro": "Probabil imaginea este surpinsă la presa de cărămidă de la Balta Szeles. Sursă: Francisc Jung.", 
+              "desc_en": "The photograph was probably taken at the brick press at Balta Szeles. Source: Francisc Jung."
+            }, 
+            {"src": "pictures/p21-1h.jpg", 
+              "desc_ro": "Grup de muncitoare. Sursă: Francisc Jung.", 
+              "desc_en": "A group of female workers. Source: Francisc Jung."
+            }
+          ]
+        },
+        {
+          "yaw": 2.1792984988716384,
+          "pitch": 0.6659573993077164,
+          "title": "I 21: Bottom middle shelf",
+          "text": "Text",
+          "objects": [
+            {
+              "images": [
+                { "src": "assets/items/i-21-bottom-middle-shelf.PNG" }
+              ]
+            }
+          ]
+        },
+        {
+          "yaw": 2.176106759561481,
+          "pitch": 0.2188443845945578,
+          "title": "I 21: Top middle shelf",
+          "text": "Text",
+          "objects": [
+            {
+              "images": [
+                { "src": "assets/items/i-21-top-middle-shelf.PNG" }
+              ]
+            }
+          ]
+        },
+        {
+          "yaw": 2.1646892730863216,
+          "pitch": 0.9629745110788814,
+          "title": "I 21: Bottom shelf",
+          "text": "Text",
+          "objects": [
+            {
+              "label_en": "Paving tile",
+              "label_ro": "Element de pavaj",
+              "images": [
+                { "src": "assets/items/i-21-bottom-shelf-o1.PNG" }
+              ]
+            },
+            {
+              "label_en": "Terracotta stove-tile",
+              "label_ro": "Bucăți de teracotă",
+              "images": [
+                { "src": "assets/items/i-21-bottom-shelf-o2.PNG" }
+              ]
+            }
+          ]
+        },
+        {
+          "yaw": 2.2090336817007437,
+          "pitch": -0.19657499160006964,
+          "title": "I 21: Top shelf",
+          "text": "Text",
+          "objects": [
+            {
+              "images": [
+                { "src": "assets/items/i-21-top-shelf.PNG" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "21-22-room-3-pano-4-final",
+      "name": "22. Afișe și Reclame",
+      "nameEn": "22. Posters & Advertising",
+      "levels": [
+        {
+          "tileSize": 256,
+          "size": 256,
+          "fallbackOnly": true
+        },
+        {
+          "tileSize": 512,
+          "size": 512
+        },
+        {
+          "tileSize": 512,
+          "size": 1024
+        }
+      ],
+      "faceSize": 1024,
+      "initialViewParameters": {
+        "yaw": 2.8999177444450455,
+        "pitch": 0.13675007798407357,
+        "fov": 1.3274289077235746
+      },
+      "linkHotspots": [
+        {
+          "yaw": 2.4396404542897,
+          "pitch": 0.3209737354893569,
+          "rotation": 0,
+          "target": "22-23-room-3-pano-5-final"
+        }
+      ],
+      "infoHotspots": [
+        {
+          "yaw": -0.39873280489309515,
+          "pitch": -0.27354207244708206,
+          "title": "T 22: Advertisements",
+          "title_ro": "T 22: Reclame",
+          "title_en": "T 22: Advertisements",
+          "text": "Published in newspapers from Timișoara to Košice, ceramic ads sold trust through free samples, wagon discounts, and distinct identities: Bohn boasted scale with its lion trademark and “Patent 253” tile, while Treiss detailed its product range.\nAfter their 1907 split, Muschong stamped an elephant on Lugoj goods, famously sharing a 1908 newspaper page with Bohn.",
+          "text_ro": "Publicate în ziare de la Timișoara la Košice, reclamele vindeau încredere prin mostre gratuite, reduceri la vagon și identități clare: Bohn miza pe amploare, leul său și țigla „Patent 253”, iar Treiss își detalia sortimentele.\nDupă ruptura din 1907, Muschong a imprimat elefantul pe produsele din Lugoj, apărând sugestiv în 1908 pe aceeași pagină de ziar cu Bohn.",
+          "text_en": "Published in newspapers from Timișoara to Košice, ceramic ads sold trust through free samples, wagon discounts, and distinct identities: Bohn boasted scale with its lion trademark and “Patent 253” tile, while Treiss detailed its product range.\nAfter their 1907 split, Muschong stamped an elephant on Lugoj goods, famously sharing a 1908 newspaper page with Bohn.",
+          "pdf": "pdf/T-22-Advertisements.pdf"
+        },
+        {
+          "yaw": -0.32067221137512014,
+          "pitch": 0.19288711029557426,
+          "title": "P 22: Framed advertisement",
+          "title_ro": "Reclame",
+          "title_en": "Advertisements",
+          "desc_ro": "",
+          "desc_en": "",
+          "image": "pictures/p22-1.jpg"
+        },
+        {
+          "yaw": -0.025497004247151622,
+          "pitch": -0.16957425399546722,
+          "title": "P 22: 4 Advertisements, left",
+          "title_ro": "Reclame",
+          "title_en": "Advertisements",
+          "images": [
+            {"src": "pictures/p22-2a.jpg", 
+              "desc_ro": "(Stânga) Această reclamă apare într-un ziar din Cernăuți. Fabrica Treiss din Jimbolia promova țiglele 253 și solzi. (Dreapta) Articol apărut la Arad, care e inedit pentru că face reclamă și cărămizilor, nu doar țiglelor. Surse: (Stânga)  Czernowitzer Deutsche Tagespost, 1 mai 1928. (Dreapta) Arader Zeitung, 11 martie 1934.", 
+              "desc_en": "(Left) This advertisement appeared in a newspaper in a newspaper published in Cernăuți. The Treiss factory in Jimbolia promoted No. 253 roof tiles and scale-shaped roof tiles. (Right) An advertisement published in Arad, notable for promoting both bricks and roof tiles. Sources: (Left) Czernowitzer Deutsche Tagespost, 1 mai 1928. (Right) Arader Zeitung, 11 martie 1934. "
+            },
+            {"src": "pictures/p22-2b.jpg", 
+              "desc_ro": "(Stânga) Mottoul care apare pe această reclamă se traduce în română cu „doar ceea ce este bun este ieftin”. La final spune: „Nu costă bani să te convingi. Oferte și modele gratis.” (Dreapta) În partea superioară a reclamei se poate citi „Cea mai mare fabrică de țigle din Europa”, iar în partea inferiorară: „Aceste țigle sunt de neegalat la calitate și execuție”. Surse: (Stânga) Schwäbische Volkspresse, 25 decembrie 1924. (Dreapta) Neuer Volkskalender, 1926.", 
+              "desc_en": "(Left) The motto appearing in this advertisement translates as “Only what is good is inexpensive”. The final line reads: “It costs nothing to see for yourself. Quotations and samples free of charge”. (Right) At the top of the advertisement the words: “The largest roof tile factory in Europe” can be read, while the lower section states: “These roof tiles are unrivalled in quality and workmanship”. Sources: (Left) Schwäbische Volkspresse, 25 decembrie 1924. (Right) Neuer Volkskalender, 1926."
+            }, 
+            {"src": "pictures/p22-2d.jpg", 
+              "desc_ro": "(Stânga) Antet al Întreprinderii de Produse Ceramice Jimbolia în perioada comunistăa, care arată că fabrica de la Cărpiniș a fost, într-o anumită perioadâ, secție a companiei de la Jimbolia (Dreapta) Factură din anul 1929, care prezintă antetul uzinelor Bohn. Cele două reprezentări din susul paginii demonstrează că în 1929 existau două firme Bohn. Cel mai probabil, cele două firme Bohn din perioada respectivă aveau unități distincte de producție. Surse: (Stânga) Nikolaus Horn (Dreapta) Nikolaus Horn.", 
+              "desc_en": "(Left) Letterhead of the Jimbolia Ceramic Products Enterprise from the communist period, showing that, for a certain period, the Cărpiniș factory operated as a division of the Jimbolia enterprise. (Right) A 1929 invoice bearing the letterhead of the Bohn factories. The two images at the top of the page show that two Bohn companies existed in 1929. Most likely, these companies operated separate production facilities. Source: (Left) Nikolaus Horn (Right) Nikolaus Horn."
+            }, 
+            {"src": "pictures/p22-2e.jpg", 
+              "desc_ro": "(Stânga) Articol publicitar al Fabricii de Sobe de Teracotă „Josef Farkas” din Jimbolia, care demonstrează că firma avea un punct de desfacere sau filială și la Timișoara. (Dreapta) Antet al Întreprinderii de Produse Ceramice Jimbolia în perioada comunistă.<br>Surse: (Stânga) Horst Farkas  (Dreapta) Nikolaus Horn.", 
+              "desc_en": "(Left) An advertisement for the “Josef Farkas” Terracotta Stove Factory in Jimbolia, showing that the company also had a sales outlet or branch in Timișoara. (Right) Letterhead of the Jimbolia Ceramic Products Enterprise from the communist period. Source: (Left) Horst Farkas (Right) Nikolaus Horn."
+            }
+          ]
+        },
+        {
+          "yaw": 0.3016305864303188,
+          "pitch": 0.14559217322664253,
+          "title": "P22: 4 Advertisements, right L shape",
+          "title_ro": "Reclame",
+          "title_en": "Advertisements",
+          "images": [
+            {"src": "pictures/p22-2c.jpg", 
+              "desc_ro": "(Stânga) O alăturare interesantă de articole publicitare. Deasupra o reclamă la apa minerală a Phoenix Buziaș, deținută de Jakob Muschong, care tocmai se despărțise de asociatul Michael Bohn, a cărui reclamă se află dedesubt de cea a lui Muschong. (Dreapta) Anunț publicitar din 1909, care demostrează că fabrica Hungaria din Jimbolia avea o filială la Brașov. Surse: (Stânga) Kaschauer Zeitung, 15 august 1908. (Dreapta) Gazette Transilvaniei, 23 aprilie 1909.", 
+              "desc_en": "(Left) An interesting pairing of advertisements. At the top is an advertisement for Phoenix Buziaș mineral water, owned by Jakob Muschong, who had recently parted ways with his business partner Michael Bohn. Below it appears an advertisement for Michael Bohn. (Right) A 1909 advertisement showing that the Hungarian factory in Jimbolia had a branch in Brașov. Sources: (Left) Kaschauer Zeitung, 15 august 1908. (Right) Gazette Transilvaniei, 23 aprilie 1909."
+            },
+            {"src": "pictures/p22-2f.jpg", 
+              "desc_ro": "(Stânga) Inedită la acest anunț este menționarea anului 1864 ca punct de început al imperiului Bohn. (Dreapta) Produse ceramice realizate în perioada comunistă. Se remarcă tipurile de cahle de teracotă, cărămizile eficiente cu model floral pe exterior și bolțarii din materiale ceramice măcinate. Surse: (Stânga) Südostdeutsche Tageszeitung, 9 ianuarie 1944. (Dreapta) Kultur und Dokumentationszentrum der Landsmannschaft der Banater Schwaben Ulm (Centrul de Cultură și Documentare al Asociației Șvabilor Bănățeni din Ulm).", 
+              "desc_en": "(Left) What makes this advertisement particularly noteworthy is the mention of 1864 as the beginning of the Bohn empire. (Right) Ceramic products made during the communist period. Particularly notable are the different types of terracotta stove tiles, the hollow bricks with floral pattern on the exterior, and the masonry blocks made from ground ceramic materials. Sources: (Left) Südostdeutsche Tageszeitung, 9 ianuarie 1944. (Right) Kultur und Dokumentationszentrum der Landsmannschaft der Banater Schwaben Ulm (Centrul de Cultură și Documentare al Asociației Șvabilor Bănățeni din Ulm)."
+            }, 
+            {"src": "pictures/p22-2g.jpg", 
+              "desc_ro": "(Stânga) Unul dintre cele mai timpurii anunțuri publicitare referitoare la consorțiul Bohn.(Dreapta)  O reclamă făcută uzinelor Muschong de la Lugoj, care acoperă întreagă pagină de ziar. Surse: (Stânga) Tribuna Sibiului, 21 aprilie 1896. (Dreapta) Banater Bote, 1 ianuarie 1935.", 
+              "desc_en": "(Left) One of the earliest advertisements for the Bohn consortium. (Right) A full-page newspaper advertisement for the Muschong factories in Lugoj. Sources: (Left) Tribuna Sibiului, 21 aprilie 1896. (Right) Banater Bote, 1 ianuarie 1935."
+            }, 
+            {"src": "pictures/p22-2h.jpg", 
+              "desc_ro": "(Stânga) Plic circulat, cel mai probabil, în perioada interbelică. (Dreapta) Plic circulat, cel mai probabil, în perioada interbelică. Surse: (Stânga) Nikolaus Horn (Dreapta) Nikolaus Horn.", 
+              "desc_en": "(Left) An envelope - most likely dating from the interwar period. (Right) An envelope - most likely dating from the interwar period. Sources: (Left) Nikolaus Horn (Right) Nikolaus Horn."
+            }
+          ]
+        },
+        {
+          "yaw": -3.1117349993206567,
+          "pitch": -0.1654579729261716,
+          "title": "I 22: Top left shelf",
+          "text": "Text",
+          "objects": [
+            {
+              "images": [
+                { "src": "assets/items/i-22-top-shelf-left.PNG" }
+              ]
+            }
+          ]
+        },
+        {
+          "yaw": -1.5653106222854891,
+          "pitch": -0.17501652447006322,
+          "title": "I 22: Top right shelf",
+          "text": "Text",
+          "objects": [
+            {
+              "images": [
+                { "src": "assets/items/i-22-top-shelf-right.PNG" }
+              ]
+            }
+          ]
+        },
+        {
+          "yaw": -1.5659631799538651,
+          "pitch": 0.2253187768933813,
+          "title": "I 22: Top middle right shelf",
+          "text": "Text",
+          "objects": [
+            {
+              "images": [
+                { "src": "assets/items/i-22-middle-top-shelf-right.PNG" }
+              ]
+            }
+          ]
+        },
+        {
+          "yaw": -3.117150301705694,
+          "pitch": 0.21008159088037992,
+          "title": "I 22: Top middle left shelf",
+          "text": "Text",
+          "objects": [
+            {
+              "images": [
+                { "src": "assets/items/i-22-middle-top-shelf-left.PNG" }
+              ]
+            }
+          ]
+        },
+        {
+          "yaw": -3.1273276270131056,
+          "pitch": 0.5358031729396249,
+          "title": "I 22: Bottom middle left shelf",
+          "text": "Text",
+          "objects": [
+            {
+              "images": [
+                { "src": "assets/items/i-22-middle-bottom-shelf-left.PNG" }
+              ]
+            }
+          ]
+        },
+        {
+          "yaw": -1.5690546762264113,
+          "pitch": 0.5583043905113101,
+          "title": "I 22: Bottom middle right shelf",
+          "text": "Text",
+          "objects": [
+            {
+              "images": [
+                { "src": "assets/items/i-22-middle-bottom-shelf-right.PNG" }
+              ]
+            }
+          ]
+        },
+        {
+          "yaw": -1.5932602623867815,
+          "pitch": 0.7861814724103606,
+          "title": "I 22: Bottom right shelf",
+          "text": "Text",
+          "objects": [
+            {
+              "images": [
+                { "src": "assets/items/i-22-bottom-shelf-right.PNG" }
+              ]
+            }
+          ]
+        },
+        {
+          "yaw": 3.141404838648646,
+          "pitch": 0.7654609337257252,
+          "title": "I 22: Bottom left shelf",
+          "text": "Text",
+          "objects": [
+            {
+              "images": [
+                { "src": "assets/items/i-22-bottom-shelf-left.PNG" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "22-23-room-3-pano-5-final",
+      "name": "23. Piramida Vieții",
+      "nameEn": "23. Pyramid of Life",
+      "levels": [
+        {
+          "tileSize": 256,
+          "size": 256,
+          "fallbackOnly": true
+        },
+        {
+          "tileSize": 512,
+          "size": 512
+        },
+        {
+          "tileSize": 512,
+          "size": 1024
+        }
+      ],
+      "faceSize": 1024,
+      "initialViewParameters": {
+        "yaw": 2.952317287379901,
+        "pitch": 0.04117928919093039,
+        "fov": 1.3274289077235746
+      },
+      "linkHotspots": [
+        {
+          "yaw": -0.7082855756837354,
+          "pitch": 0.25824066365911413,
+          "rotation": 0,
+          "target": "21-22-room-3-pano-4-final"
+        },
+        {
+          "yaw": 2.1548106282414397,
+          "pitch": 0.28018026522400064,
+          "rotation": 0,
+          "target": "23-24-room-3-pano-6-final"
+        },
+        {
+          "yaw": -2.345526706797484,
+          "pitch": 0.8288441879051973,
+          "rotation": 0,
+          "target": "18-19-room-3-pano-1-final"
+        }
+      ],
+      "infoHotspots": [
+        {
+          "yaw": 0.7274328358466029,
+          "pitch": -0.028807503393005973,
+          "title": "C 23: Thanks and The End :)",
+          "title_ro": "Sfârșitul expoziției",
+          "title_en": "End of the Exhibition",
+          "text_ro": "Vă mulțumim foarte mult că ați vizitat turul virtual al expoziției!",
+          "text_en": "Thank you very much for visiting the virtual tour of the exhibition!"
+        },
+        {
+          "yaw": -2.4610249235025528,
+          "pitch": -0.3577327800209176,
+          "title": "C 23: Hourglass",
+          "title_ro": "Clepsidră",
+          "title_en": "Hourglass",
+          "text_ro": "Această instalație reprezintă o clepsidră. Dedesubt, putem vedea materiile prime folosite la fabricarea țiglelor care atârnă deasupra noastră. În acest echilibru, vedem și o reflectare a ciclului de viață al materialelor: odată reciclate, ele revin la starea lor inițială de materii prime. Acest lucru reflectă, de asemenea, memoria noastră colectivă; deocamdată, ne amintim de fabricile de țigle și de muncitorii care au făcut ca industria țiglelor să înflorească în Jimbolia, dar, în cele din urmă, memoria noastră se va estompa. Prin această expoziție, dorim să menținem vie memoria noastră colectivă încă o vreme.",
+          "text_en": "This installation represents an hourglass. Beneath, we can see the raw materials used in the creation of the roof tiles hanging overhead. In this balance, we also see a reflection of the materials’ life cycle: once they're recycled, they return to their original state as raw materials. This also reflects our collective memory; for now, we remember the tile factories and the workers that made the tile industry flourish in Jimbolia, but eventually, our memory will fade. With this exhibition, we wish to keep our collective memory alive for a while longer."
+        }
+      ]
+    },
+    {
+      "id": "23-24-room-3-pano-6-final",
+      "name": "24. Condiții de Muncă",
+      "nameEn": "24. Working Conditions",
+      "levels": [
+        {
+          "tileSize": 256,
+          "size": 256,
+          "fallbackOnly": true
+        },
+        {
+          "tileSize": 512,
+          "size": 512
+        },
+        {
+          "tileSize": 512,
+          "size": 1024
+        }
+      ],
+      "faceSize": 1024,
+      "initialViewParameters": {
+        "yaw": -2.3975242370412353,
+        "pitch": 0.015934138220529803,
+        "fov": 1.3274289077235746
+      },
+      "linkHotspots": [
+        {
+          "yaw": -2.522331567033781,
+          "pitch": 0.4478088193294827,
+          "rotation": 0.7853981633974483,
+          "target": "24-25-room-3-pano-7-final"
+        },
+        {
+          "yaw": 0.23584211024435575,
+          "pitch": 0.31045209772291216,
+          "rotation": 0,
+          "target": "22-23-room-3-pano-5-final"
+        }
+      ],
+      "infoHotspots": [
+        {
+          "yaw": 0.7571688536925283,
+          "pitch": -0.13752753370786763,
+          "title": "T 24: Working Conditions & Strikes",
+          "title_ro": "T 24: Condițiile de muncă și grevele",
+          "title_en": "T 24: Working Conditions & Strikes",
+          "text": "Dependent on warm weather, factories housed seasonal workers in barracks for sunrise-to-sunset shifts, with harsh conditions leading to fatal accidents like those of young workers Michael Art (1903) and Mathias Eichert (1940).\nRepeated strikes—including a 2,000-worker protest in 1905 and walkouts in 1921 and 1929—eventually won protective gear, weekly cash pay instead of grain, 25% overtime rates, and official worker representation.",
+          "text_ro": "Dependente de sezonul cald, fabricile cazau muncitorii sezonieri în barăci pentru zile de lucru de la răsărit la apus, condițiile dure ducând la accidente mortale precum cele ale tinerilor Michael Art (1903) și Mathias Eichert (1940).\nGrevele repetate — inclusiv protestul a 2.000 de muncitori din 1905 și cele din 1921 și 1929 — au obținut echipament de protecție, plata săptămânală în bani în locul grâului, spor de 25% pentru ore suplimentare și reprezentare sindicală oficială.",
+          "text_en": "Dependent on warm weather, factories housed seasonal workers in barracks for sunrise-to-sunset shifts, with harsh conditions leading to fatal accidents like those of young workers Michael Art (1903) and Mathias Eichert (1940).\nRepeated strikes—including a 2,000-worker protest in 1905 and walkouts in 1921 and 1929—eventually won protective gear, weekly cash pay instead of grain, 25% overtime rates, and official worker representation.",
+          "pdf": "pdf/T-24-Working-conditions.pdf"
+        },
+        {
+          "yaw": 1.9654865009851612,
+          "pitch": -0.06389883487771009,
+          "title": "P 24: 4 images, left&nbsp;",
+          "title_ro": "Condițiile de muncă și grevele",
+          "title_en": "Working Conditions & Strikes",
+          "images": [
+            {"src": "pictures/p24-1a.jpg", 
+              "desc_ro": "Un munte de cărămidă plină (standard). Sursă: Francisc Jung.", 
+              "desc_en": "A mountain of standard solid bricks. Source: Francisc Jung."
+            },
+            {"src": "pictures/p24-1b.jpg", 
+              "desc_ro": "Muncitorii de jos trebuie să fi fost scotători, judecând după funinginea ce le acoperă trupul. Sursă: Francisc Jung.", 
+              "desc_en": "The workers below must have been kiln unloaders (“scotători”), judging by the soot covering their bodies. Source: Francisc Jung."
+            }, 
+            {"src": "pictures/p24-1d.jpg", 
+              "desc_ro": "În spatele muncitorilor se observă o uscătorie cu obloane de lemn în loc de pereți. Acestea erau folosite la reglarea ritmului de uscare pentru a obține cele mai bune rezultate. Sursă: Francisc Jung.", 
+              "desc_en": "Behind the workers, a drying shed with wooden shutters instead of walls can be seen. These were used to control the drying rate in order to achieve the best results. Source: Francisc Jung."
+            }, 
+            {"src": "pictures/p24-1e.jpg", 
+              "desc_ro": "Apariția calului în acest portret de grup nu trebuie să ne surprindă. Printre caii renumiți din istoria fabricii Ceramica s-au numărat Pleșu, Mojar și Matzi. Unii dintre ei erau capabili să tracteze chiar și un vagon. Matei, ultimatul cal care a lucrat în producție la întreprindere, a fost folosit pentru căratul deșeurilor de la presa de cărămidă. Sursă: Francisc Jung.", 
+              "desc_en": "The presence of the horse in this group portrait should come as no surprise. Among the well-known horses in the history of the Ceramica factory were Pleșu, Mojar and Matzi. Some of them were capable of pulling even a railway wagon. Matzi, the last horse used in production at the enterprise, was employed to hail waste from the brick press. Source: Francisc Jung"
+            }
+          ]
+        },
+        {
+          "yaw": -2.0662833645870435,
+          "pitch": -0.16305047523230876,
+          "title": "I 24: Top left shelf",
+          "text": "Text",
+          "objects": [
+            {
+              "images": [
+                { "src": "assets/items/i-24-top-shelf-left.PNG" }
+              ]
+            }
+          ]
+        },
+        {
+          "yaw": 2.4112680772659054,
+          "pitch": -0.053154674565835336,
+          "title": "P 24: 2 images, column right",
+          "title_ro": "Condițiile de muncă și grevele",
+          "title_en": "Working Conditions & Strikes",
+          "images": [
+            {"src": "pictures/p24-1c.jpg", 
+              "desc_ro": "Muncitori la „poligon”, suprafață aflată la intrarea în zona carierelor, pe partea dreaptă a drumului de beton, în apropierea presei de la Balta Szeles. Sursă: Francisc Jung.", 
+              "desc_en": "Workers at the “polygon”, an area located at the entrance to the quarries, on the right-hand side of the concrete road, near the press at Balta Szeles. Source: Francisc Jung."
+            },
+            {"src": "pictures/p24-1f.jpg", 
+              "desc_ro": "Echipă implicată, cel mai probabil, la cuptorul B. Sursă: Francisc Jung.", 
+              "desc_en": "A team most likely working at Kiln B. Source: Francisc Jung."
+            }
+          ]
+        },
+        {
+          "yaw": -0.5407763953325606,
+          "pitch": -0.1699770068655262,
+          "title": "I 24: Top right shelf",
+          "text": "Text",
+          "objects": [
+            {
+              "images": [
+                { "src": "assets/items/i-24-top-shelf-right.PNG" }
+              ]
+            }
+          ]
+        },
+        {
+          "yaw": -0.5192245909975224,
+          "pitch": 0.196860323803687,
+          "title": "I 24: Top middle right shelf",
+          "text": "Text",
+          "objects": [
+            {
+              "images": [
+                { "src": "assets/items/i-24-middle-top-shelf-right.PNG" }
+              ]
+            }
+          ]
+        },
+        {
+          "yaw": -2.064542939959445,
+          "pitch": 0.234435138326063,
+          "title": "I 24: Top middle left shelf",
+          "text": "Text",
+          "objects": [
+            {
+              "images": [
+                { "src": "assets/items/i-24-middle-top-shelf-left.PNG" }
+              ]
+            }
+          ]
+        },
+        {
+          "yaw": -2.0846453167911854,
+          "pitch": 0.5614737461716697,
+          "title": "I 24: Bottom middle left shelf",
+          "text": "Text",
+          "objects": [
+            {
+              "images": [
+                { "src": "assets/items/i-24-middle-bottom-shelf-left.PNG" }
+              ]
+            }
+          ]
+        },
+        {
+          "yaw": -0.4930550951919912,
+          "pitch": 0.536841935219666,
+          "title": "I 24: Bottom middle right shelf",
+          "text": "Text",
+          "objects": [
+            {
+              "images": [
+                { "src": "assets/items/i-24-middle-bottom-shelf-right.PNG" }
+              ]
+            }
+          ]
+        },
+        {
+          "yaw": -2.0850088134288356,
+          "pitch": 0.7871085804246345,
+          "title": "I 24: Bottom left shelf",
+          "text": "Text",
+          "objects": [
+            {
+              "images": [
+                { "src": "assets/items/i-24-bottom-shelf-left.PNG" }
+              ]
+            }
+          ]
+        },
+        {
+          "yaw": -0.508984092685985,
+          "pitch": 0.7788619894040814,
+          "title": "I 24: Bottom right shelf",
+          "text": "Text",
+          "objects": [
+            {
+              "images": [
+                { "src": "assets/items/i-24-bottom-shelf-right.PNG" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "24-25-room-3-pano-7-final",
+      "name": "25. Cubicașii",
+      "nameEn": "25. The Kubikos Workers",
+      "levels": [
+        {
+          "tileSize": 256,
+          "size": 256,
+          "fallbackOnly": true
+        },
+        {
+          "tileSize": 512,
+          "size": 512
+        },
+        {
+          "tileSize": 512,
+          "size": 1024
+        }
+      ],
+      "faceSize": 1024,
+      "initialViewParameters": {
+        "yaw": 2.785398083758806,
+        "pitch": 0.11529177709946659,
+        "fov": 1.3274289077235746
+      },
+      "linkHotspots": [
+        {
+          "yaw": -2.54246158710483,
+          "pitch": 0.3925933396055168,
+          "rotation": 0.7853981633974483,
+          "target": "25-26-room-3-pano-8-final"
+        },
+        {
+          "yaw": 0.47596555615050384,
+          "pitch": 0.3430447301289625,
+          "rotation": 5.497787143782138,
+          "target": "23-24-room-3-pano-6-final"
+        }
+      ],
+      "infoHotspots": [
+        {
+          "yaw": 0.6719363676262908,
+          "pitch": -0.14182344180712292,
+          "title": "T 25: The Kubikos Workers",
+          "title_ro": "T 25: Cubicașii",
+          "title_en": "T 25: The Kubikos Workers",
+          "text": "Emerging in the 1850s for Tisza and Danube embankment works, nomadic kubikos diggers worked sunrise to sunset in blue-cloth uniforms, excavating 10–12 cubic metres daily with heavy wheelbarrows hauled up ramps using neck harnesses (nyakló) and young helpers (csikó).\nFollowing the 1879 floods, Bohn recruited raw-ceramics specialists from Dorozsma; many abandoned nomadism to settle in Jimbolia, leaving a lasting regional dialect.",
+          "text_ro": "Apăruți în anii 1850 la digurile Tisei și Dunării, săpătorii nomazi (cubicași) munceau de la răsărit la apus în uniforme albastre, excavând 10–12 metri cubi zilnic cu roabe grele tractate pe rampe cu hamuri (nyakló) și ajutoare tinere (csikó).\nDupă inundațiile din 1879, Bohn a recrutat specialiști în ceramică brută din Dorozsma; mulți au renunțat la nomadism stabilindu-se la Jimbolia, păstrând până azi graiul regiunii.",
+          "text_en": "Emerging in the 1850s for Tisza and Danube embankment works, nomadic kubikos diggers worked sunrise to sunset in blue-cloth uniforms, excavating 10–12 cubic metres daily with heavy wheelbarrows hauled up ramps using neck harnesses (nyakló) and young helpers (csikó).\nFollowing the 1879 floods, Bohn recruited raw-ceramics specialists from Dorozsma; many abandoned nomadism to settle in Jimbolia, leaving a lasting regional dialect.",
+          "pdf": "pdf/T-25-The-kubikos-wokers.pdf"
+        },
+        {
+          "yaw": 0.9067731969976123,
+          "pitch": -0.15572987521185055,
+          "title": "P 25: 2 pictures, kubikos workers",
+          "title_ro": "Cubicașii",
+          "title_en": "The Kubikos Workers",
+          "images": [
+            {"src": "pictures/p25-1a.jpg", 
+              "desc_ro": "Cubicaș pornind la muncă la sfârșitul secolului al XIX-lea (după Zsigmond Kubinyi). Sursă: Juhász, Antal; Kubikosok, Élet és Tudomány, Budapesta, 16 august 1974, an 29, nr. 33, p.3.", 
+              "desc_en": "A kubikos worker setting off for work at the end of the nineteenth century (after Zsigmond Kubinyi). Source: Juhász, Antal; Kubikosok, Élet és Tudomány, Budapesta, 16 august 1974, an 29, nr. 33, p.3."
+            },
+            {"src": "pictures/p25-1b.jpg", 
+              "desc_ro": "Ultimul meșter de roabe din Szeged, Szilvester Vöneki, și muncitorul său în anii cincizeci. Sursă: Juhász, Antal; Kubikosok, Élet és Tudomány, Budapesta, 16 august 1974, an 29, nr. 33, p.3.", 
+              "desc_en": "Szeged’s last wheelbarrow maker, Szilveszter Vöneki, and his worker in the fifties. Source: Juhász, Antal; Kubikosok, Élet és Tudomány, Budapesta, 16 august 1974, an 29, nr. 33, p.3."
+            }
+          ]
+        },
+        {
+          "yaw": 2.106516125530378,
+          "pitch": 0.5513469581757597,
+          "title": "C 25: Cubic meter of earth",
+          "title_ro": "Un metru cub de pământ",
+          "title_en": "Cubic meter of earth",
+          "text_ro": "Cubul reprezintă un metru cub de pământ pentru a se putea observa cantitatea muncii manuale depusă de cubicași. Se estimează un volum impresionant de 10-12 metri cubi de pământ excavat zilnic de un singur om.",
+          "text_en": "The cube represents one cubic meter of earth, illustrating the amount of manual labour performed by the clay diggers. It is estimated that a single worker excavated an impressive 10–12 cubic metres of earth each day.",
+        },
+        {
+          "yaw": 2.460151445664069,
+          "pitch": -0.013179094593184004,
+          "title": "C 25: Wooden wheelbarrow",
+          "title_ro": "Roabă de lemn",
+          "title_en": "Wooden wheelbarrow",
+          "text_ro": "Roabă de lemn similară cu cea folosită de cubicași.",
+          "text_en": "Wooden wheelbarrow similar to those used by clay diggers.",
+        },
+        {
+          "yaw": -0.9922562699520867,
+          "pitch": -0.16196238353654202,
+          "title": "I 25: Top shelf",
+          "title_en": "Glass fish scale",
+          "title_ro": "Țigle solzi",
+          "text": "Text",
+          "objects": [
+            {
+              "images": [
+                { "src": "assets/items/i-25-top-shelf.PNG" }
+              ]
+            }
+          ]
+        },
+        {
+          "yaw": -0.9803179918689224,
+          "pitch": 0.28025667636235063,
+          "title": "I 25: Top middle shelf",
+          "text": "Text",
+          "objects": [
+            {
+              "images": [
+                { "src": "assets/items/i-25-top-middle-shelf.PNG" }
+              ]
+            }
+          ]
+        },
+        {
+          "yaw": -0.9910440401449101,
+          "pitch": 0.772795191166118,
+          "title": "I 25: Bottom shelf",
+          "text": "Text",
+          "objects": [
+            {
+              "images": [
+                { "src": "assets/items/i-25-bottom-shelf.PNG" }
+              ]
+            }
+          ]
+        },
+        {
+          "yaw": -0.981672107661284,
+          "pitch": 0.5045338800943497,
+          "title": "I 25: Bottom middle shelf",
+          "text": "Text",
+          "objects": [
+            {
+              "images": [
+                { "src": "assets/items/i-25-bottom-middle-shelf.PNG" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "25-26-room-3-pano-8-final",
+      "name": "26. Bohn 1931",
+      "nameEn": "26. Bohn 1931",
+      "levels": [
+        {
+          "tileSize": 256,
+          "size": 256,
+          "fallbackOnly": true
+        },
+        {
+          "tileSize": 512,
+          "size": 512
+        },
+        {
+          "tileSize": 512,
+          "size": 1024
+        }
+      ],
+      "faceSize": 1024,
+      "initialViewParameters": {
+        "yaw": -1.3845286843511069,
+        "pitch": 0.10913314576246158,
+        "fov": 1.3274289077235746
+      },
+      "linkHotspots": [
+        {
+          "yaw": -2.3968262393796724,
+          "pitch": 0.3846720995341357,
+          "rotation": 12.566370614359176,
+          "target": "18-19-room-3-pano-1-final"
+        },
+        {
+          "yaw": -1.7361976190413984,
+          "pitch": 0.5066696719074102,
+          "rotation": 0.7853981633974483,
+          "target": "22-23-room-3-pano-5-final"
+        }
+      ],
+      "infoHotspots": [
+        {
+          "yaw": -1.5316128984669675,
+          "pitch": -0.17969006255293962,
+          "title": "I 26: Top left shelf",
+          "title_en": "Glass fish scale",
+          "title_ro": "Țigle solzi",
+          "text": "Text",
+          "objects": [
+            {
+              "images": [
+                { "src": "assets/items/i-26-top-left-shelf.PNG" }
+              ]
+            }
+          ]
+        },
+        {
+          "yaw": -1.5546928570098206,
+          "pitch": 0.19672119971964364,
+          "title": "I 26: Top middle left shelf",
+          "title_en": "Fish-scale roof tile",
+          "title_ro": "Țiglă solz",
+          "text": "Text",
+          "objects": [
+            {
+              "images": [
+                { "src": "assets/items/i-26-top-middle-left-shelf.PNG" }
+              ]
+            }
+          ]
+        },
+        {
+          "yaw": -1.5657787385453972,
+          "pitch": 0.5324552466388592,
+          "title": "I 26: Bottom middle left shelf",
+          "title_en": "Hollow brick",
+          "title_ro": "Cărămidă eficientă",
+          "text": "Text",
+          "objects": [
+            {
+              "images": [
+                { "src": "assets/items/i-26-bottom-middle-left-shelf.PNG" }
+              ]
+            }
+          ]
+        },
+        {
+          "yaw": -1.5700903997641955,
+          "pitch": 0.7948084278478209,
+          "title": "I 26: Bottom left shelf",
+          "title_en": "Fused bricks and roof tiles",
+          "title_ro": "Șmelturi",
+          "text": "Text",
+          "objects": [
+            {
+              "images": [
+                { "src": "assets/items/i-26-middle-left-shelf.PNG" }
+              ]
+            }
+          ]
+        },
+        {
+          "yaw": 0.0078114433519616,
+          "pitch": -0.158080871793997,
+          "title": "I 26: Top right shelf",
+          "title_en": "Glass fish scale",
+          "title_ro": "Țigle solzi",
+          "text": "Text",
+          "objects": [
+            {
+              "images": [
+                { "src": "assets/items/i-26-top-right-shelf.PNG" }
+              ]
+            }
+          ]
+        },
+        {
+          "yaw": 0.04617504262979466,
+          "pitch": 0.21461847021763347,
+          "title": "I 26: Top middle right shelf&nbsp;",
+          "title_en": "Fish-scale roof tile",
+          "title_ro": "Țiglă solz",
+          "text": "Text",
+          "objects": [
+            {
+              "images": [
+                { "src": "assets/items/i-26-top-middle-right-shelf.PNG" }
+              ]
+            }
+          ]
+        },
+        {
+          "yaw": 0.049345638248109225,
+          "pitch": 0.539665698468843,
+          "title": "I 26: Bottom middle right shelf",
+          "title_en": "Brick used for constructing floors",
+          "title_ro": "Cărămidă pentru construit planșee",
+          "text": "Text",
+          "objects": [
+            {
+              "images": [
+                { "src": "assets/items/i-26-bottom-middle-right-shelf.PNG" }
+              ]
+            }
+          ]
+        },
+        {
+          "yaw": 0.03602668089063599,
+          "pitch": 0.7696260689785905,
+          "title": "I 26: Bottom right shelf",
+          "title_en": "Fused ceramic block",
+          "title_ro": "Șmelt al unui bloc ceramic",
+          "text": "Text",
+          "objects": [
+            {
+              "images": [
+                { "src": "assets/items/i-26-bottom-right-shelf.PNG" }
+              ]
+            }
+          ]
+        },
+        {
+          "yaw": 1.3302218294733859,
+          "pitch": -0.06904839663457984,
+          "title": "P 26: Calendar, 4 (foam board)",
+          "title_ro": "Fabrica Bohn",
+          "title_en": "Bohn Factory",
+          "images": [
+            {"src": "pictures/p26-1a.jpg", 
+              "desc_ro": "Casă de presă de țigle.", 
+              "desc_en": "Roof tiles press house."
+            },
+            {"src": "pictures/p26-1b.jpg", 
+              "desc_ro": "Transportul intern de la linia de producție la rampa de încărcare în vagoane de marfă se face cu garnituri feroviare cu ecartamente îngust. Locotractoactoarele funcționează cu țiței și sunt realizate în regim propriu.", 
+              "desc_en": "Internal transport from the production line to the loading ramp, where the products were transferred into freight wagons, was carried out by narrow-gauge trains. The shunting locomotives ran on crude oil and were built in-house. "
+            }, 
+            {"src": "pictures/p26-1e.jpg", 
+              "desc_ro": "Casă de presă e cărămizi.", 
+              "desc_en": "Brick press house."
+            }, 
+            {"src": "pictures/p26-1f.jpg", 
+              "desc_ro": "Rampă de încărcare la fabrica Bohn. Se observă vagonetele garate lângă vagoanele cu ecartament normal.", 
+              "desc_en": "Loading ramp at the Bohn factory. Narrow-gauge wagons can be seen parked beside standard-gauge railway wagons."
+            }
+          ]
+        },
+        {
+          "yaw": 1.791937817411763,
+          "pitch": -0.044036036328163775,
+          "title": "P 26: Calendar, 3 (foam board)",
+          "title_ro": "Fabrica Bohn",
+          "title_en": "Bohn Factory",
+          "images": [
+            {"src": "pictures/p26-1c.jpg", 
+              "desc_ro": "Uscătorie artificială și cuptor în 1931, la fabrica Bohn.", 
+              "desc_en": "Artificial drying facility and kiln at the Bohn factory in 1931."
+            },
+            {"src": "pictures/p26-1d.jpg", 
+              "desc_ro": "Dispozitiv de preparare a lutului înainte de presare, patentat de Bohn și cunoscut la nivel mondial.", 
+              "desc_en": "A device for preparing clay before pressing, patented by Bohn and known worldwide."
+            }, 
+            {"src": "pictures/p26-1g.jpg", 
+              "desc_ro": "Sortarea produselor după ardere.", 
+              "desc_en": "Sorting the products after firing."
+            }
+          ]
+        },
+        {
+          "yaw": 3.09283419527012,
+          "pitch": -0.27002894576231284,
+          "title": "T 26: Bohn’sche Volkskalender 1931",
+          "title_ro": "T 26: Bohn’sche Volkskalender 1931",
+          "title_en": "T 26: Bohn’sche Volkskalender 1931",
+          "text": "Published in 1931—a year after Michael Bohn senior’s death and two years before the 1933 crisis merger—the Bohn’sche Volkskalender doubled as an illustrated advertising booklet with promotional mottos.\nIt showcased Bohn’s vast catalog, from numbered and fish-scale roof tiles to ornate ridge tiles, 60 cm perforated bricks, patterned paving tiles, clinker pavers, and flowerpots.",
+          "text_ro": "Publicat în 1931 — la un an după moartea lui Michael Bohn senior și cu doi ani înaintea fuziunii din 1933 din timpul crizei — Bohn’sche Volkskalender era o broșură publicitară ilustrată cu mottouri comerciale.\nPrezenta gama vastă Bohn: de la țigle numerotate, solzi și coame ornate, la cărămizi perforate de până la 60 cm, pavaje cu modele, klinker și ghivece.",
+          "text_en": "Published in 1931—a year after Michael Bohn senior’s death and two years before the 1933 crisis merger—the Bohn’sche Volkskalender doubled as an illustrated advertising booklet with promotional mottos.\nIt showcased Bohn’s vast catalog, from numbered and fish-scale roof tiles to ornate ridge tiles, 60 cm perforated bricks, patterned paving tiles, clinker pavers, and flowerpots.",
+          "pdf": "pdf/T-26-Bohn-ScheVolkskalender.pdf"
+        },
+        {
+          "yaw": -2.9602532520466234,
+          "pitch": -0.25335749230071514,
+          "title": "P 26: Calendar, 1 (hartie)",
+          "title_ro": "Bohn’sche Volkskalender 1931",
+          "title_en": "Bohn’sche Volkskalender 1931",
+          "desc_ro": "",
+          "desc_en": "",
+          "image": "pictures/p26-2.jpg"
+        }
+      ]
+    }
+  ],
+  "name": "Cu toate tiglele pe casa ",
+  "settings": {
+    "mouseViewMode": "drag",
+    "autorotateEnabled": false,
+    "fullscreenButton": true,
+    "viewControlButtons": true
+  }
+};

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<title>Cu toate tiglele pe casa </title>
+<meta charset="utf-8">
+<meta name="viewport" content="target-densitydpi=device-dpi, width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, minimal-ui" />
+<style> @-ms-viewport { width: device-width; } </style>
+<link rel="stylesheet" href="vendor/reset.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="multiple-scenes view-control-buttons">
+<div id="splash-modal" class="splash-overlay" role="dialog" aria-modal="true" aria-labelledby="splash-title">
+  <div class="splash-card">
+    <div id="splash-badge" class="splash-badge">JIMBOLIA • TUR VIRTUAL 360°</div>
+    <h1 id="splash-title" class="splash-title">Cu toate țiglele pe casă</h1>
+    <p id="splash-desc" class="splash-desc">
+      Bine ați venit în reprezentarea virtuală interactivă a expoziției temporare „Cu toate țiglele pe casă” din Jimbolia.
+      Explorați sălile la 360°, examinați exponatele în detaliu și consultați documentele colecției.
+    </p>
+    <div class="splash-lang-prompt">Alege limba / Choose your language</div>
+    <div class="splash-actions">
+      <button type="button" class="splash-lang-btn active" data-splash-lang="ro">
+        <span class="splash-lang-code">RO</span>
+        <span class="splash-lang-name">Română</span>
+      </button>
+      <button type="button" class="splash-lang-btn" data-splash-lang="en">
+        <span class="splash-lang-code">EN</span>
+        <span class="splash-lang-name">English</span>
+      </button>
+    </div>
+  </div>
+</div>
+<div id="pano"></div>
+
+<div id="sceneList">
+  <ul class="scenes">
+    
+      <a href="javascript:void(0)" class="scene" data-id="0-1-outside-pano-1-final">
+        <li class="text">1 Outside pano 1 FINAL</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="1-2-outside-pano-2-final">
+        <li class="text">2 Outside pano 2 FINAL</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="2-3-downstairs-pano-1-final">
+        <li class="text">3 Downstairs pano 1 FINAL</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="3-4-midstairs-pano-1-final">
+        <li class="text">4 Midstairs Pano 1 FINAL</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="4-5-upstairs-pano-1-final">
+        <li class="text">5 Upstairs pano 1 FINAL</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="5-6-room-1-pano-1-final">
+        <li class="text">6 Room 1 pano 1 FINAL</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="6-7-room-1-pano-2-final">
+        <li class="text">7 Room 1 pano 2 FINAL</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="7-8-room-1-pano-3-final">
+        <li class="text">8 Room 1 pano 3 FINAL</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="8-9-room-1-pano-4-final">
+        <li class="text">9 Room 1 pano 4 FINAL</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="9-10-room-1-pano-5-final">
+        <li class="text">10 Room 1 pano 5 FINAL</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="10-11-room-1-pano-6-final">
+        <li class="text">11 Room 1 pano 6 FINAL</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="11-12-upstairs-pano-2-final">
+        <li class="text">12 Upstairs pano 2 FINAL</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="12-13-midstairs-pano-2-final">
+        <li class="text">13 Midstairs pano 2 FINAL</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="13-14-downstairs-pano-2-final">
+        <li class="text">14 Downstairs pano 2 FINAL</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="14-15-tunnel-pano-1-final">
+        <li class="text">15 Tunnel pano 1 FINAL</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="15-16-room-2-pano-1-final">
+        <li class="text">16 Room 2 pano 1 FINAL</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="16-17-room-2-pano-2-clean-final">
+        <li class="text">17 Room 2 pano 2 clean FINAL</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="17-18-room-2-pano-3-final">
+        <li class="text">18 Room 2 pano 3 FINAL</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="18-19-room-3-pano-1-final">
+        <li class="text">19 Room 3 pano 1 FINAL</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="19-20-room-3-pano-2-clean-final">
+        <li class="text">20 Room 3 pano 2 clean FINAL</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="20-21-room-3-pano-3-final">
+        <li class="text">21 Room 3 pano 3 FINAL</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="21-22-room-3-pano-4-final">
+        <li class="text">22 Room 3 pano 4 FINAL</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="22-23-room-3-pano-5-final">
+        <li class="text">23 Room 3 pano 5 FINAL</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="23-24-room-3-pano-6-final">
+        <li class="text">24 Room 3 pano 6 FINAL</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="24-25-room-3-pano-7-final">
+        <li class="text">25 Room 3 pano 7 FINAL</li>
+      </a>
+    
+      <a href="javascript:void(0)" class="scene" data-id="25-26-room-3-pano-8-final">
+        <li class="text">26 Room 3 pano 8 FINAL</li>
+      </a>
+    
+  </ul>
+</div>
+
+<div id="titleBar">
+  <h1 class="sceneName"></h1>
+</div>
+
+<a href="javascript:void(0)" id="autorotateToggle">
+  <img class="icon off" src="img/play.png">
+  <img class="icon on" src="img/pause.png">
+</a>
+
+<a href="javascript:void(0)" id="fullscreenToggle">
+  <img class="icon off" src="img/fullscreen.png">
+  <img class="icon on" src="img/windowed.png">
+</a>
+
+<a href="javascript:void(0)" id="sceneListToggle">
+  <img class="icon off" src="img/expand.png">
+  <img class="icon on" src="img/collapse.png">
+</a>
+
+<!-- Selecteur de langue RO | EN en haut a droite (Xavier) -->
+<div id="lang-switcher" class="lang-switcher" role="group" aria-label="Language selector">
+  <div class="lang-switcher-track" data-active="ro">
+    <span class="lang-switcher-slider" aria-hidden="true"></span>
+    <button type="button" class="lang-switcher-btn active" data-lang="ro" title="Română">
+      <span class="lang-switcher-label">RO</span>
+    </button>
+    <button type="button" class="lang-switcher-btn" data-lang="en" title="English">
+      <span class="lang-switcher-label">EN</span>
+    </button>
+  </div>
+</div>
+
+<a href="javascript:void(0)" id="viewUp" class="viewControlButton viewControlButton-1">
+  <img class="icon" src="img/up.png">
+</a>
+<a href="javascript:void(0)" id="viewDown" class="viewControlButton viewControlButton-2">
+  <img class="icon" src="img/down.png">
+</a>
+<a href="javascript:void(0)" id="viewLeft" class="viewControlButton viewControlButton-3">
+  <img class="icon" src="img/left.png">
+</a>
+<a href="javascript:void(0)" id="viewRight" class="viewControlButton viewControlButton-4">
+  <img class="icon" src="img/right.png">
+</a>
+<a href="javascript:void(0)" id="viewIn" class="viewControlButton viewControlButton-5">
+  <img class="icon" src="img/plus.png">
+</a>
+<a href="javascript:void(0)" id="viewOut" class="viewControlButton viewControlButton-6">
+  <img class="icon" src="img/minus.png">
+</a>
+
+<!-- Fenetre modale PDF pour les points Texte (Xavier) -->
+<div id="pdf-modal" class="pdf-modal-overlay">
+  <div id="pdf-modal-container" class="pdf-modal-container">
+    <div class="pdf-modal-header">
+      <h2 id="pdf-modal-title" class="pdf-modal-title">Document</h2>
+      <div class="pdf-modal-actions">
+        <a id="pdf-modal-newtab" class="pdf-modal-newtab" href="#" target="_blank" rel="noopener noreferrer">Deschide într-o filă nouă &#8599;</a>
+        <button id="pdf-modal-close" class="pdf-modal-close" type="button" title="Închide">
+          <svg viewBox="0 0 24 24" width="22" height="22" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="pdf-modal-body">
+      <iframe id="pdf-modal-frame" class="pdf-modal-frame" src=""></iframe>
+      <div id="pdf-modal-fallback" class="pdf-modal-fallback"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Fenetre vitrine pour les Objets detoures (Xavier - Prefixe item-) -->
+<div id="item-modal" class="item-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="item-modal-title">
+  <div id="item-modal-container" class="item-modal-container">
+    <div id="item-modal-header" class="item-modal-header">
+      <h2 id="item-modal-title" class="item-modal-title"></h2>
+      <div class="item-modal-actions">
+        <button id="item-modal-zoom-btn" class="item-modal-zoom-btn" type="button" title="Zoom">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            <line id="item-modal-zoom-plus" x1="11" y1="8" x2="11" y2="14"></line>
+            <line x1="8" y1="11" x2="14" y2="11"></line>
+          </svg>
+        </button>
+        <button id="item-modal-close" class="item-modal-close" type="button" title="Închide">
+          <svg viewBox="0 0 24 24" width="22" height="22" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <p id="item-modal-desc"></p>
+
+    <div id="item-modal-stage" class="item-modal-stage">
+      <div class="item-modal-pedestal" aria-hidden="true"></div>
+      <img id="item-modal-img" class="item-modal-img" src="" alt="">
+      <div id="item-modal-tabs" class="item-modal-tabs"></div>
+      <div id="item-modal-hint" class="item-modal-hint"></div>
+    </div>
+
+    <div id="item-modal-footer" class="item-modal-footer">
+      <div id="item-modal-objects" class="item-modal-objects"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Fenetre modale Photo pour les points Photo (Meritxell - Prefixe pic-) -->
+<div id="pic-modal" class="pic-modal-overlay">
+  <div id="pic-modal-container" class="pic-modal-container">
+    <div class="pic-modal-header">
+      <h2 id="pic-modal-title" class="pic-modal-title"></h2>
+      <div class="pic-modal-actions">
+        <button id="pic-modal-zoom-btn" class="pic-modal-zoom-btn" type="button" title="Mărește">
+          <svg viewBox="0 0 24 24" width="20" height="20" stroke="#ffffff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            <line x1="11" y1="8" x2="11" y2="14"></line>
+            <line x1="8" y1="11" x2="14" y2="11"></line>
+          </svg>
+        </button>
+        <button id="pic-modal-close" class="pic-modal-close" type="button" title="Închide">
+          <svg viewBox="0 0 24 24" width="22" height="22" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="pic-modal-body">
+      <button id="pic-modal-prev" class="pic-modal-nav-btn pic-modal-prev" type="button" title="Înapoi">
+        <svg viewBox="0 0 24 24" width="28" height="28" stroke="#ffffff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+      <img id="pic-modal-img" class="pic-modal-img" src="" alt="">
+      <button id="pic-modal-next" class="pic-modal-nav-btn pic-modal-next" type="button" title="Înainte">
+        <svg viewBox="0 0 24 24" width="28" height="28" stroke="#ffffff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+      <div id="pic-modal-desc" class="pic-modal-desc"></div>
+    </div>
+  </div>
+</div>
+
+<script src="vendor/screenfull.min.js" ></script>
+<script src="vendor/bowser.min.js" ></script>
+<script src="vendor/marzipano.js" ></script>
+
+<script src="data.js"></script>
+<script src="index.js"></script>
+
+</body>
+</html>
