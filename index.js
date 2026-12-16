@@ -215,6 +215,13 @@
     };
   });
 
+  window.webxrNavigateTo = function(targetId) {
+    var target = scenes.filter(function(scene) {
+      return scene.data.id === targetId;
+    })[0];
+    if (target) switchScene(target);
+  };
+
   // Set up autorotate, if enabled.
   var autorotate = Marzipano.autorotate({
     yawSpeed: 0.03,

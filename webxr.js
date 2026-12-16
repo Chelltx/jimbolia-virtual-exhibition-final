@@ -12,6 +12,9 @@
   var camera = null;
   var panorama = null;
   var THREE = null;
+  var hotspotGroup = null;
+  var controller = null;
+  var raycaster = null;
 
   navigator.xr.isSessionSupported('immersive-vr').then(function (supported) {
     if (supported) button.hidden = false;
@@ -35,6 +38,24 @@
     var loader = new THREE.CubeTextureLoader();
     panorama = loader.load(textureUrls(sceneData));
     scene.background = panorama;
+    hotspotGroup = new THREE.Group();
+    scene.add(hotspotGroup);
+    sceneData.linkHotspots.forEach(function (hotspot) {
+      var marker = new THREE.Mesh(
+        new THREE.SphereGeometry(0.16, 16, 12),
+        new THREE.MeshBasicMaterial({ color: 0xf5c28a, depthTest: false })
+      );
+      var radius = 4.5;
+      var horizontal = Math.cos(hotspot.pitch) * radius;
+      marker.position.set(
+        Math.sin(hotspot.yaw) * horizontal,
+        Math.sin(hotspot.pitch) * radius,
+        -Math.cos(hotspot.yaw) * horizontal
+      );
+      marker.renderOrder = 10;
+      marker.userData.target = hotspot.target;
+      hotspotGroup.add(marker);
+    });
   }
 
   function render() {
@@ -53,6 +74,17 @@
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.xr.enabled = true;
     document.body.appendChild(renderer.domElement);
+    raycaster = new THREE.Raycaster();
+    controller = renderer.xr.getController(0);
+    controller.addEventListener('select', function () {
+      if (!hotspotGroup) return;
+      raycaster.setFromXRController(controller);
+      var hits = raycaster.intersectObjects(hotspotGroup.children, false);
+      if (hits.length && window.webxrNavigateTo) {
+        window.webxrNavigateTo(hits[0].object.userData.target);
+      }
+    });
+    scene.add(controller);
     session = await navigator.xr.requestSession('immersive-vr', { optionalFeatures: ['local-floor'] });
     renderer.xr.setSession(session);
     session.addEventListener('end', function () {
