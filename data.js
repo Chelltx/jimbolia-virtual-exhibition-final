@@ -1123,7 +1123,6 @@ var APP_DATA = {
             {
               "label_en": "Mammoth rib",
               "label_ro": "Coastă de mamut",
-              "model": "assets/models/bone-2.glb",
               "images": [
                 { "src": "assets/items/i-11-two-bones-left-o2.PNG" }
               ]

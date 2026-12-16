@@ -1172,7 +1172,7 @@
     }
     var title = String(hotspot && (hotspot.title_en || hotspot.title || '')).toLowerCase();
     if (title.indexOf('two bones (left)') !== -1) {
-      return objectIndex === 1 ? 'assets/models/bone-2.glb' : 'assets/models/bone-1.glb';
+      return objectIndex === 0 ? 'assets/models/bone-1.glb' : '';
     }
     if (title.indexOf('two bones (right)') !== -1) {
       return objectIndex === 1 ? 'assets/models/bone-4.glb' : 'assets/models/bone-3.glb';
