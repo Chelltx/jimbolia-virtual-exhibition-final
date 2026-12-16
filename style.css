@@ -110,12 +110,12 @@ body.multiple-scenes.mobile #titleBar {
 #fullscreenToggle {
   display: none;
   position: fixed;
-  top: 0;
-  right: 0;
+  top: 10px;
+  right: 10px;
   width: 40px;
   height: 40px;
   padding: 5px;
-  z-index: 21;
+  z-index: 10000;
   background-color: rgba(20, 17, 16, 0.88);
   border-left: 1px solid rgba(245, 194, 138, 0.22);
   border-bottom: 1px solid rgba(245, 194, 138, 0.28);
@@ -123,6 +123,8 @@ body.multiple-scenes.mobile #titleBar {
   backdrop-filter: blur(10px);
   -webkit-transition: background-color 0.2s ease, border-color 0.2s ease;
   transition: background-color 0.2s ease, border-color 0.2s ease;
+  overflow: visible;
+  box-sizing: border-box;
 }
 
 .mobile #fullscreenToggle {
@@ -135,7 +137,7 @@ body.fullscreen-enabled #fullscreenToggle {
 }
 
 #fullscreenToggle .icon {
-  position: fixed;
+  position: absolute;
   top: 8px;
   right: 8px;
   width: 24px;
