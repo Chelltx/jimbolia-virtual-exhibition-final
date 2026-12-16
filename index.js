@@ -39,6 +39,11 @@
   var itemPanX = 0;
   var itemPanY = 0;
 
+  function hasConstrainedConnection() {
+    var connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    return Boolean(connection && (connection.saveData || connection.effectiveType === 'slow-2g' || connection.effectiveType === '2g' || connection.effectiveType === '3g'));
+  }
+
   // Registre des points Photo (Meritxell - Prefixe pic-)
   var picHotspotsRegistry = [];
   var activePicHotspot = null;
@@ -212,7 +217,10 @@
     var source = Marzipano.ImageUrlSource.fromString(
       urlPrefix + "/" + data.id + "/{z}/{f}/{y}/{x}.jpg",
       { cubeMapPreviewUrl: urlPrefix + "/" + data.id + "/preview.jpg" });
-    var geometry = new Marzipano.CubeGeometry(data.levels);
+    // On 3G or data-saver connections, cap panoramas at the intermediate level.
+    // Marzipano still starts with the preview, but avoids the most expensive tiles.
+    var panoramaLevels = hasConstrainedConnection() ? data.levels.slice(0, 2) : data.levels;
+    var geometry = new Marzipano.CubeGeometry(panoramaLevels);
 
     var limiter = Marzipano.RectilinearView.limit.traditional(data.faceSize, 100*Math.PI/180, 120*Math.PI/180);
     var view = new Marzipano.RectilinearView(data.initialViewParameters, limiter);
@@ -1639,13 +1647,12 @@
     var status = document.getElementById('network-status');
     if (!status) return;
     function updateNetworkStatus() {
-      var connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-      var isSlow = connection && (connection.saveData || connection.effectiveType === 'slow-2g' || connection.effectiveType === '2g');
+      var isSlow = hasConstrainedConnection();
       document.body.classList.toggle('slow-connection', Boolean(isSlow));
       if (!navigator.onLine) {
         status.textContent = 'Hors connexion : les contenus déjà consultés restent disponibles.';
       } else if (isSlow) {
-        status.textContent = 'Connexion lente : chargement progressif activé.';
+        status.textContent = 'Connexion limitée : panoramas allégés et chargement progressif activés.';
       } else {
         status.textContent = '';
       }
