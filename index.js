@@ -145,7 +145,12 @@
     'Founded in 1894 by Josef Treiss and Dr. Karl Diel, this local brickworks sparked a fierce rivalry. After Jakob Muschong’s 1902 stock takeover and modernization, Michael Bohn senior took full control, turning it into an interwar industrial giant.': 'Fondée en 1894 par Josef Treiss et le Dr Karl Diel, cette briqueterie locale fut à l’origine d’une vive rivalité. Après la prise de contrôle par actions de Jakob Muschong en 1902 et la modernisation du site, Michael Bohn père en devint l’unique propriétaire et en fit un géant industriel de l’entre-deux-guerres.',
     'Located on today’s Tudor Vladimirescu Street, Josef Leitheim’s workshop kept Jimbolia’s traditional pottery alive through manual and mechanised craft. Under communist management, his small team made flowerpots for Arad greenhouses and decorative vases until he left in 1979.': 'Situé dans l’actuelle rue Tudor Vladimirescu, l’atelier de Josef Leitheim a maintenu vivante la poterie traditionnelle de Jimbolia, entre travail manuel et mécanisation. Sous gestion communiste, sa petite équipe fabriqua des pots de fleurs pour les serres d’Arad et des vases décoratifs jusqu’à son départ en 1979.',
     'Founded in 1903 by Josef Treiss to rival Bohn, the “Hungária” brickworks expanded to Brașov before WWI debts halted output in 1914. Revived by his son Michael as Treissische Ziegelei, the factory was demolished in 1932.': 'Fondée en 1903 par Josef Treiss pour concurrencer Bohn, la briqueterie « Hungária » se développa jusqu’à Brașov avant que les dettes liées à la Première Guerre mondiale n’interrompent la production en 1914. Relancée par son fils Michael sous le nom de Treissische Ziegelei, elle fut démolie en 1932.',
-    'Opened in 1888 by tanner Johann Koch and local partners, this early Jimbolia brickworks won a Millennium Exhibition quality diploma. Serving local demand with around 25 permanent workers, it passed to Pál Matye in 1903 before closing in 1904.': 'Ouverte en 1888 par le tanneur Johann Koch et des associés locaux, cette première briqueterie de Jimbolia obtint un diplôme de qualité à l’Exposition du Millénaire. Elle répondait à la demande locale avec environ 25 ouvriers permanents, passa à Pál Matye en 1903, puis ferma en 1904.'
+    'Opened in 1888 by tanner Johann Koch and local partners, this early Jimbolia brickworks won a Millennium Exhibition quality diploma. Serving local demand with around 25 permanent workers, it passed to Pál Matye in 1903 before closing in 1904.': 'Ouverte en 1888 par le tanneur Johann Koch et des associés locaux, cette première briqueterie de Jimbolia obtint un diplôme de qualité à l’Exposition du Millénaire. Elle répondait à la demande locale avec environ 25 ouvriers permanents, passa à Pál Matye en 1903, puis ferma en 1904.',
+    'This installation represents an hourglass. Beneath, we can see the raw materials used in the creation of the roof tiles hanging overhead. In this balance, we also see a reflection of the materials’ life cycle: once they\'re recycled, they return to their original state as raw materials. This also reflects our collective memory; for now, we remember the tile factories and the workers that made the tile industry flourish in Jimbolia, but eventually, our memory will fade. With this exhibition, we wish to keep our collective memory alive for a while longer.': 'Cette installation représente un sablier. En dessous apparaissent les matières premières utilisées pour fabriquer les tuiles suspendues au-dessus de nous. Cette balance évoque aussi le cycle de vie des matériaux : une fois recyclés, ils retournent à leur état premier de matières premières. Elle fait également écho à notre mémoire collective : nous nous souvenons aujourd’hui des fabriques de tuiles et des ouvriers qui ont fait prospérer cette industrie à Jimbolia, mais ce souvenir finira par s’estomper. Par cette exposition, nous souhaitons entretenir cette mémoire collective encore quelque temps.'
+  };
+
+  var FRENCH_EXHIBIT_TITLES = {
+    'Hourglass': 'Sablier'
   };
 
 
@@ -335,6 +340,9 @@
     }
     if (lang === 'fr') {
       var englishValue = source[field + '_en'];
+      if (field === 'title' && FRENCH_EXHIBIT_TITLES[englishValue]) {
+        return FRENCH_EXHIBIT_TITLES[englishValue];
+      }
       if (field === 'text' && FRENCH_EXHIBIT_TEXTS[englishValue]) {
         return FRENCH_EXHIBIT_TEXTS[englishValue];
       }
