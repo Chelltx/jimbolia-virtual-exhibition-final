@@ -1170,19 +1170,6 @@
     if (hotspot && typeof hotspot.model === 'string' && hotspot.model.trim() !== '') {
       return hotspot.model.trim();
     }
-    var title = String(hotspot && (hotspot.title_en || hotspot.title || '')).toLowerCase();
-    if (title.indexOf('two bones (left)') !== -1) {
-      return objectIndex === 0 ? 'assets/models/bone-1.glb' : '';
-    }
-    if (title.indexOf('two bones (right)') !== -1) {
-      return objectIndex === 1 ? 'assets/models/bone-4.glb' : 'assets/models/bone-3.glb';
-    }
-    if (title.indexOf('mammoth jaw') !== -1 || title.indexOf('mandible') !== -1) {
-      return 'assets/models/bone-5.glb';
-    }
-    if (title.indexOf('mammoth tusk') !== -1) {
-      return 'assets/models/bone-ivory.glb';
-    }
     return '';
   }
 
