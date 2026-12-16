@@ -55,6 +55,9 @@
       return new THREE.MeshBasicMaterial({ map: texture, side: THREE.BackSide });
     });
     panoramaMesh = new THREE.Mesh(new THREE.BoxGeometry(10, 10, 10), materials);
+    // The camera is inside this mesh. Its center is behind the near plane, so
+    // Three.js must not remove it during frustum culling.
+    panoramaMesh.frustumCulled = false;
     scene.add(panoramaMesh);
     hotspotGroup = new THREE.Group();
     scene.add(hotspotGroup);
