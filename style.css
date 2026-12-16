@@ -2229,6 +2229,7 @@ body.view-control-buttons .viewControlButton {
   
   /* Zoom/Pan Styles */
   cursor: zoom-in;
+  pointer-events: auto; /* Ensure the image captures pointer events */
   user-select: none;
   -webkit-user-drag: none;
   -webkit-transition: transform 0.3s ease;
