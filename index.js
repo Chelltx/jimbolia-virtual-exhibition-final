@@ -1276,7 +1276,11 @@
         event.stopPropagation();
         var model = document.getElementById('item-modal-model');
         var image = document.getElementById('item-modal-img');
-        if (!model || !model.getAttribute('src')) return;
+        if (!model) return;
+        if (!model.getAttribute('src') && model.dataset.modelSrc) {
+          model.setAttribute('src', model.dataset.modelSrc);
+        }
+        if (!model.getAttribute('src')) return;
         var showingModel = model.classList.toggle('item-model-visible');
         if (image) image.style.display = showingModel ? 'none' : '';
         modelBtn.classList.toggle('active', showingModel);
@@ -1541,7 +1545,8 @@
       img.alt = itemGetActiveTitle(activeItemHotspot, activeObjectIndex, index, currentLang);
     }
     if (model) {
-      model.setAttribute('src', getItemModelPath(activeItemHotspot, activeObjectIndex));
+      model.removeAttribute('src');
+      model.dataset.modelSrc = getItemModelPath(activeItemHotspot, activeObjectIndex);
       model.classList.remove('item-model-visible');
     }
     if (modelBtn) {
@@ -1598,7 +1603,41 @@
       if (!modal.classList.contains('item-modal-visible') && img) {
         img.src = '';
       }
+      var model = document.getElementById('item-modal-model');
+      if (!modal.classList.contains('item-modal-visible') && model) {
+        model.removeAttribute('src');
+      }
     }, 260);
+  }
+
+  function initNetworkAwareness() {
+    var status = document.getElementById('network-status');
+    if (!status) return;
+    function updateNetworkStatus() {
+      var connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      var isSlow = connection && (connection.saveData || connection.effectiveType === 'slow-2g' || connection.effectiveType === '2g');
+      document.body.classList.toggle('slow-connection', Boolean(isSlow));
+      if (!navigator.onLine) {
+        status.textContent = 'Hors connexion : les contenus déjà consultés restent disponibles.';
+      } else if (isSlow) {
+        status.textContent = 'Connexion lente : chargement progressif activé.';
+      } else {
+        status.textContent = '';
+      }
+      status.classList.toggle('visible', Boolean(status.textContent));
+    }
+    window.addEventListener('online', updateNetworkStatus);
+    window.addEventListener('offline', updateNetworkStatus);
+    if (navigator.connection) navigator.connection.addEventListener('change', updateNetworkStatus);
+    updateNetworkStatus();
+  }
+
+  function registerOfflineCache() {
+    if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
+      navigator.serviceWorker.register('sw.js').catch(function(error) {
+        console.warn('Offline cache unavailable:', error);
+      });
+    }
   }
 
   // ==========================================================================
@@ -2247,6 +2286,8 @@
   // Initialise l'ecran d'accueil, le selecteur de langue et affiche la premiere scene.
   splashInitModal();
   langInitSwitcher();
+  initNetworkAwareness();
+  registerOfflineCache();
   switchScene(scenes[0]);
 
 })();

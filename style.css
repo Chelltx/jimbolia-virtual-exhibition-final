@@ -42,6 +42,25 @@ a, a:hover, a:active, a:visited {
   overflow: hidden;
 }
 
+.network-status {
+  display: none;
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  z-index: 50;
+  max-width: min(360px, calc(100vw - 28px));
+  padding: 9px 12px;
+  border: 1px solid rgba(245, 194, 138, 0.48);
+  border-radius: 8px;
+  background: rgba(20, 17, 16, 0.9);
+  color: #fff;
+  font-size: 13px;
+  line-height: 1.35;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+}
+
+.network-status.visible { display: block; }
+
 /* ==========================================================================
    BARRE SUPERIEURE & BOUTONS DE CONTROLE (DA Sombre Translucide)
    ========================================================================== */
