@@ -25,14 +25,19 @@
   var raycaster = null;
   var panoramaCache = new Map();
   var maxCachedPanoramas = 2;
+  var immersiveVrSupported = false;
 
   navigator.xr.isSessionSupported('immersive-vr').then(function (supported) {
+    immersiveVrSupported = supported;
     if (!supported) {
-      button.textContent = 'WebXR indisponible';
+      button.textContent = 'Activez l’émulateur WebXR';
       button.disabled = true;
-      button.title = 'Ce navigateur ne propose pas de session VR immersive';
+      button.title = 'Activez un casque virtuel dans IWER puis rechargez cette page';
     }
-  }).catch(function () {});
+  }).catch(function () {
+    button.textContent = 'WebXR indisponible';
+    button.disabled = true;
+  });
 
   function loadThree() {
     return import('https://cdn.jsdelivr.net/npm/three@0.172.0/build/three.module.js');
@@ -127,6 +132,13 @@
       return;
     }
     if (!activeScene) return;
+    immersiveVrSupported = await navigator.xr.isSessionSupported('immersive-vr');
+    if (!immersiveVrSupported) {
+      button.textContent = 'Activez l’émulateur WebXR';
+      button.disabled = true;
+      button.title = 'IWER ne fournit pas encore de casque VR virtuel à cette page';
+      return;
+    }
     if (!THREE) THREE = await loadThree();
     button.disabled = true;
     button.textContent = 'Chargement de la VR…';
