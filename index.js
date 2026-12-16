@@ -446,6 +446,9 @@
     startAutorotate();
     updateSceneName(scene);
     updateSceneList(scene);
+    if (window.webxrTour) {
+      window.webxrTour.setScene(scene.data);
+    }
   }
 
   function updateSceneName(scene) {

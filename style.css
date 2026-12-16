@@ -42,6 +42,33 @@ a, a:hover, a:active, a:visited {
   overflow: hidden;
 }
 
+.webxr-toggle {
+  position: fixed;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+  border: 1px solid #f5c28a;
+  border-radius: 999px;
+  padding: 8px 14px;
+  color: #171311;
+  background: #f5c28a;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+body:has(canvas) #pano,
+body:has(canvas) > :not(canvas):not(#webxrToggle) {
+  visibility: hidden;
+}
+
+body:has(canvas) canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+}
+
 /* ==========================================================================
    BARRE SUPERIEURE & BOUTONS DE CONTROLE (DA Sombre Translucide)
    ========================================================================== */
