@@ -1162,6 +1162,14 @@
   }
 
   function getItemModelPath(hotspot, objectIndex) {
+    var objects = itemGetNormalizedObjects(hotspot);
+    var currentObject = objects[objectIndex];
+    if (currentObject && typeof currentObject.model === 'string' && currentObject.model.trim() !== '') {
+      return currentObject.model.trim();
+    }
+    if (hotspot && typeof hotspot.model === 'string' && hotspot.model.trim() !== '') {
+      return hotspot.model.trim();
+    }
     var title = String(hotspot && (hotspot.title_en || hotspot.title || '')).toLowerCase();
     if (title.indexOf('two bones (left)') !== -1) {
       return objectIndex === 1 ? 'assets/models/bone-2.glb' : 'assets/models/bone-1.glb';

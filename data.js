@@ -1113,6 +1113,7 @@ var APP_DATA = {
             {
               "label_en": "Mammoth bone, probably a humerus",
               "label_ro": "Os de mamut (probabil humerus)",
+              "model": "assets/models/bone-1.glb",
               "images": [
                 { "src": "assets/items/i-11-two-bones-left-o1-p1.PNG" },
                 { "src": "assets/items/i-11-two-bones-left-o1-p2.PNG" },
@@ -1122,6 +1123,7 @@ var APP_DATA = {
             {
               "label_en": "Mammoth rib",
               "label_ro": "Coastă de mamut",
+              "model": "assets/models/bone-2.glb",
               "images": [
                 { "src": "assets/items/i-11-two-bones-left-o2.PNG" }
               ]
@@ -1140,6 +1142,7 @@ var APP_DATA = {
             {
               "label_en": "Mammoth bone, probably a humerus",
               "label_ro": "Os de mamut (probabil humerus)",
+              "model": "assets/models/bone-3.glb",
               "images": [
                 { "src": "assets/items/i-11-two-bones-right-o1.PNG" }
               ]
@@ -1147,6 +1150,7 @@ var APP_DATA = {
             {
               "label_en": "Mammoth rib",
               "label_ro": "Coastă de mamut",
+              "model": "assets/models/bone-4.glb",
               "images": [
                 { "src": "assets/items/i-11-two-bones-right-o2.PNG" }
               ]
@@ -1163,6 +1167,7 @@ var APP_DATA = {
           "desc_ro": "Mandibulă de mamut din colecția Liceului Tehnologic Jimbolia",
           "desc_en": "Mammoth mandible from the collection of Jimbolia Technological High School",
           "text": "Text",
+          "model": "assets/models/bone-5.glb",
           "images": [
             { "src": "assets/items/i-11-mammoth-jaw-p1.PNG" },
             { "src": "assets/items/i-11-mammoth-jaw-p2.PNG" },
@@ -1179,6 +1184,7 @@ var APP_DATA = {
           "text": "Text",
           "objects": [
             {
+              "model": "assets/models/bone-ivory.glb",
               "images": [
                 { "src": "assets/items/i-11-mammoth-tusk-p1.PNG" },
                 { "src": "assets/items/i-11-mammoth-tusk-p2.PNG" },
