@@ -18,12 +18,13 @@
   var renderer = null;
   var scene = null;
   var camera = null;
-  var panorama = null;
   var panoramaMesh = null;
   var THREE = null;
   var hotspotGroup = null;
   var controller = null;
   var raycaster = null;
+  var panoramaCache = new Map();
+  var maxCachedPanoramas = 2;
 
   navigator.xr.isSessionSupported('immersive-vr').then(function (supported) {
     if (!supported) {
@@ -37,20 +38,56 @@
     return import('https://cdn.jsdelivr.net/npm/three@0.172.0/build/three.module.js');
   }
 
-  function textureUrls(sceneData) {
-    var base = 'tiles/' + sceneData.id + '/1/';
-    // Marzipano cube-map face names are compatible with Three.js after this ordering.
-    return ['r', 'l', 'u', 'd', 'f', 'b'].map(function (face) {
-      return base + face + '/0/0.jpg';
+  function loadImage(url) {
+    return new Promise(function(resolve, reject) {
+      var image = new Image();
+      image.onload = function() { resolve(image); };
+      image.onerror = function() { reject(new Error('Panorama tile unavailable: ' + url)); };
+      image.src = url;
     });
   }
 
-  function buildScene(sceneData) {
+  function loadPanoramaFaces(sceneData) {
+    if (panoramaCache.has(sceneData.id)) return Promise.resolve(panoramaCache.get(sceneData.id));
+
+    var levelIndex = sceneData.levels.length - 1;
+    var level = sceneData.levels[levelIndex];
+    var gridSize = Math.ceil(level.size / level.tileSize);
+    var faces = ['r', 'l', 'u', 'd', 'f', 'b'];
+    var facePromises = faces.map(function(face) {
+      var canvas = document.createElement('canvas');
+      canvas.width = level.size;
+      canvas.height = level.size;
+      var context = canvas.getContext('2d');
+      var tiles = [];
+      for (var y = 0; y < gridSize; y++) {
+        for (var x = 0; x < gridSize; x++) {
+          (function(tileX, tileY) {
+            var url = 'tiles/' + sceneData.id + '/' + levelIndex + '/' + face + '/' + tileY + '/' + tileX + '.jpg';
+            tiles.push(loadImage(url).then(function(image) {
+              context.drawImage(image, tileX * level.tileSize, tileY * level.tileSize);
+            }));
+          }(x, y));
+        }
+      }
+      return Promise.all(tiles).then(function() { return canvas; });
+    });
+
+    return Promise.all(facePromises).then(function(canvases) {
+      panoramaCache.set(sceneData.id, canvases);
+      while (panoramaCache.size > maxCachedPanoramas) {
+        panoramaCache.delete(panoramaCache.keys().next().value);
+      }
+      return canvases;
+    });
+  }
+
+  async function buildScene(sceneData) {
+    var canvases = await loadPanoramaFaces(sceneData);
     scene = new THREE.Scene();
     camera = new THREE.PerspectiveCamera(75, 1, 0.1, 100);
-    var loader = new THREE.TextureLoader();
-    var materials = textureUrls(sceneData).map(function (url) {
-      var texture = loader.load(url);
+    var materials = canvases.map(function(canvas) {
+      var texture = new THREE.CanvasTexture(canvas);
       texture.colorSpace = THREE.SRGBColorSpace;
       return new THREE.MeshBasicMaterial({ map: texture, side: THREE.BackSide });
     });
@@ -77,6 +114,7 @@
       marker.userData.target = hotspot.target;
       hotspotGroup.add(marker);
     });
+    if (controller) scene.add(controller);
   }
 
   function render() {
@@ -90,7 +128,9 @@
     }
     if (!activeScene) return;
     if (!THREE) THREE = await loadThree();
-    buildScene(activeScene);
+    button.disabled = true;
+    button.textContent = 'Chargement de la VR…';
+    await buildScene(activeScene);
     renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.xr.enabled = true;
@@ -113,20 +153,28 @@
       if (renderer && renderer.domElement.parentNode) renderer.domElement.parentNode.removeChild(renderer.domElement);
       if (renderer) renderer.dispose();
       renderer = null;
+      button.disabled = false;
       button.textContent = 'Entrer en VR';
     });
+    button.disabled = false;
     button.textContent = 'Quitter la VR';
     renderer.setAnimationLoop(render);
   }
 
   button.addEventListener('click', function () { enter().catch(function (error) {
+    button.disabled = false;
+    button.textContent = 'Entrer en VR';
     console.error('WebXR unavailable:', error);
   }); });
 
   window.webxrTour = {
     setScene: function (sceneData) {
       activeScene = sceneData;
-      if (session && THREE) buildScene(sceneData);
+      if (session && THREE) {
+        buildScene(sceneData).catch(function(error) {
+          console.error('WebXR panorama update failed:', error);
+        });
+      }
     }
   };
 }());
