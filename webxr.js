@@ -19,6 +19,7 @@
   var scene = null;
   var camera = null;
   var panorama = null;
+  var panoramaMesh = null;
   var THREE = null;
   var hotspotGroup = null;
   var controller = null;
@@ -47,9 +48,14 @@
   function buildScene(sceneData) {
     scene = new THREE.Scene();
     camera = new THREE.PerspectiveCamera(75, 1, 0.1, 100);
-    var loader = new THREE.CubeTextureLoader();
-    panorama = loader.load(textureUrls(sceneData));
-    scene.background = panorama;
+    var loader = new THREE.TextureLoader();
+    var materials = textureUrls(sceneData).map(function (url) {
+      var texture = loader.load(url);
+      texture.colorSpace = THREE.SRGBColorSpace;
+      return new THREE.MeshBasicMaterial({ map: texture, side: THREE.BackSide });
+    });
+    panoramaMesh = new THREE.Mesh(new THREE.BoxGeometry(10, 10, 10), materials);
+    scene.add(panoramaMesh);
     hotspotGroup = new THREE.Group();
     scene.add(hotspotGroup);
     sceneData.linkHotspots.forEach(function (hotspot) {
