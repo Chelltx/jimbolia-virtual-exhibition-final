@@ -1687,13 +1687,14 @@
 
   function initEmbeddedVisitLink() {
     var button = document.getElementById('open-standalone-visit');
-    if (!button || window.top === window.self) return;
+    if (!button || window.top === window.self) return false;
     var compactViewport = window.matchMedia('(max-width: 700px), (max-height: 520px)');
+    var forceCompactEmbed = new URLSearchParams(window.location.search).has('compact-embed');
     function updateLabel() {
       button.textContent = UI_TRANSLATIONS[currentLang].openStandalone;
     }
     function updateVisibility() {
-      button.hidden = !compactViewport.matches;
+      button.hidden = !(compactViewport.matches || forceCompactEmbed);
     }
     updateLabel();
     updateVisibility();
@@ -1702,6 +1703,11 @@
     });
     compactViewport.addEventListener('change', updateVisibility);
     window.updateEmbeddedVisitLinkLabel = updateLabel;
+    if (compactViewport.matches || forceCompactEmbed) {
+      document.body.classList.add('compact-embedded-visit');
+      return true;
+    }
+    return false;
   }
 
   // ==========================================================================
@@ -2348,11 +2354,13 @@
   }
 
   // Initialise l'ecran d'accueil, le selecteur de langue et affiche la premiere scene.
-  splashInitModal();
-  langInitSwitcher();
-  initEmbeddedVisitLink();
-  initNetworkAwareness();
-  registerOfflineCache();
-  switchScene(scenes[0]);
+  var compactEmbeddedVisit = initEmbeddedVisitLink();
+  if (!compactEmbeddedVisit) {
+    splashInitModal();
+    langInitSwitcher();
+    initNetworkAwareness();
+    registerOfflineCache();
+    switchScene(scenes[0]);
+  }
 
 })();

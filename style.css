@@ -109,6 +109,38 @@ body.scene-changing #scene-transition {
   max-width: calc(100vw - 20px);
 }
 
+/* A narrow third-party iframe is not a usable place to navigate a 360° tour.
+ * Show one deliberate exit action instead of loading the panorama underneath. */
+body.compact-embedded-visit {
+  min-height: 100vh;
+  background: #171311;
+}
+
+body.compact-embedded-visit > :not(#open-standalone-visit) {
+  display: none !important;
+}
+
+body.compact-embedded-visit .open-standalone-visit {
+  display: block;
+  position: fixed;
+  top: 50%;
+  right: auto;
+  bottom: auto;
+  left: 50%;
+  width: min(300px, calc(100vw - 40px));
+  min-height: 52px;
+  padding: 13px 18px;
+  transform: translate(-50%, -50%);
+  font-size: 15px;
+  line-height: 1.35;
+  text-align: center;
+}
+
+body.compact-embedded-visit .open-standalone-visit:hover,
+body.compact-embedded-visit .open-standalone-visit:focus-visible {
+  transform: translate(-50%, calc(-50% - 2px));
+}
+
 /* ==========================================================================
    BARRE SUPERIEURE & BOUTONS DE CONTROLE (DA Sombre Translucide)
    ========================================================================== */
