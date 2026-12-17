@@ -796,8 +796,87 @@
     }
   }
 
+  function degreesToRadians(degrees) {
+    return degrees * Math.PI / 180;
+  }
+
   function normalizeGyroscopeAngle(angle) {
-    return ((angle + 180) % 360 + 360) % 360 - 180;
+    return ((angle + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
+  }
+
+  function getScreenOrientationAngle() {
+    if (window.screen && window.screen.orientation && typeof window.screen.orientation.angle === 'number') {
+      return window.screen.orientation.angle;
+    }
+    return typeof window.orientation === 'number' ? window.orientation : 0;
+  }
+
+  function multiplyQuaternions(a, b) {
+    return {
+      x: a.x * b.w + a.w * b.x + a.y * b.z - a.z * b.y,
+      y: a.y * b.w + a.w * b.y + a.z * b.x - a.x * b.z,
+      z: a.z * b.w + a.w * b.z + a.x * b.y - a.y * b.x,
+      w: a.w * b.w - a.x * b.x - a.y * b.y - a.z * b.z
+    };
+  }
+
+  function rotateVectorByQuaternion(vector, quaternion) {
+    var ix = quaternion.w * vector.x + quaternion.y * vector.z - quaternion.z * vector.y;
+    var iy = quaternion.w * vector.y + quaternion.z * vector.x - quaternion.x * vector.z;
+    var iz = quaternion.w * vector.z + quaternion.x * vector.y - quaternion.y * vector.x;
+    var iw = -quaternion.x * vector.x - quaternion.y * vector.y - quaternion.z * vector.z;
+
+    return {
+      x: ix * quaternion.w + iw * -quaternion.x + iy * -quaternion.z - iz * -quaternion.y,
+      y: iy * quaternion.w + iw * -quaternion.y + iz * -quaternion.x - ix * -quaternion.z,
+      z: iz * quaternion.w + iw * -quaternion.z + ix * -quaternion.y - iy * -quaternion.x
+    };
+  }
+
+  function getGyroscopePose(event) {
+    if (![event.alpha, event.beta, event.gamma].every(function(value) { return typeof value === 'number'; })) {
+      return null;
+    }
+
+    // DeviceOrientation reports the physical device axes. Convert them to a
+    // world direction, then compensate for portrait/landscape screen rotation.
+    // This is the same coordinate conversion used by established WebGL device
+    // orientation controls, expressed locally to keep Marzipano dependency-free.
+    var beta = degreesToRadians(event.beta);
+    var alpha = degreesToRadians(event.alpha);
+    var gamma = degreesToRadians(-event.gamma);
+    var c1 = Math.cos(beta / 2);
+    var c2 = Math.cos(alpha / 2);
+    var c3 = Math.cos(gamma / 2);
+    var s1 = Math.sin(beta / 2);
+    var s2 = Math.sin(alpha / 2);
+    var s3 = Math.sin(gamma / 2);
+    var deviceQuaternion = {
+      x: s1 * c2 * c3 + c1 * s2 * s3,
+      y: c1 * s2 * c3 - s1 * c2 * s3,
+      z: c1 * c2 * s3 - s1 * s2 * c3,
+      w: c1 * c2 * c3 + s1 * s2 * s3
+    };
+    var cameraAlignment = {
+      x: -Math.SQRT1_2,
+      y: 0,
+      z: 0,
+      w: Math.SQRT1_2
+    };
+    var screenRotation = degreesToRadians(getScreenOrientationAngle());
+    var screenAlignment = {
+      x: 0,
+      y: 0,
+      z: Math.sin(-screenRotation / 2),
+      w: Math.cos(screenRotation / 2)
+    };
+    var orientation = multiplyQuaternions(multiplyQuaternions(deviceQuaternion, cameraAlignment), screenAlignment);
+    var direction = rotateVectorByQuaternion({ x: 0, y: 0, z: -1 }, orientation);
+
+    return {
+      yaw: Math.atan2(direction.x, -direction.z),
+      pitch: Math.asin(Math.max(-1, Math.min(1, direction.y)))
+    };
   }
 
   function updateGyroscopeButton() {
@@ -813,21 +892,25 @@
   }
 
   function handleGyroscopeOrientation(event) {
-    if (!gyroscopeEnabled || !activeScene || event.alpha === null || event.beta === null) {
+    if (!gyroscopeEnabled || !activeScene) {
+      return;
+    }
+    var pose = getGyroscopePose(event);
+    if (!pose) {
       return;
     }
     if (!gyroscopeCalibration) {
       gyroscopeCalibration = {
-        alpha: event.alpha,
-        beta: event.beta,
+        deviceYaw: pose.yaw,
+        devicePitch: pose.pitch,
         yaw: activeScene.view.yaw(),
         pitch: activeScene.view.pitch()
       };
       return;
     }
     activeScene.view.setParameters({
-      yaw: gyroscopeCalibration.yaw - normalizeGyroscopeAngle(event.alpha - gyroscopeCalibration.alpha) * Math.PI / 180,
-      pitch: gyroscopeCalibration.pitch - (event.beta - gyroscopeCalibration.beta) * Math.PI / 180
+      yaw: normalizeGyroscopeAngle(gyroscopeCalibration.yaw + pose.yaw - gyroscopeCalibration.deviceYaw),
+      pitch: gyroscopeCalibration.pitch + pose.pitch - gyroscopeCalibration.devicePitch
     });
   }
 
@@ -874,9 +957,13 @@
         enableGyroscope();
       }
     });
-    window.addEventListener('orientationchange', function() {
+    var recalibrateGyroscope = function() {
       gyroscopeCalibration = null;
-    });
+    };
+    window.addEventListener('orientationchange', recalibrateGyroscope);
+    if (window.screen && window.screen.orientation && window.screen.orientation.addEventListener) {
+      window.screen.orientation.addEventListener('change', recalibrateGyroscope);
+    }
     updateGyroscopeButton();
   }
 
