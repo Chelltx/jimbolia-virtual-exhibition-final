@@ -568,6 +568,84 @@ body.fullscreen-enabled.mobile #autorotateToggle {
   text-underline-offset: 3px;
 }
 
+/* Presentation mode: a projector or a large display needs controls that remain
+ * readable from a distance, while the panorama stays the primary surface. */
+@media (min-width: 1440px) and (min-height: 800px) {
+  #titleBar {
+    right: 56px;
+    height: 56px;
+  }
+
+  body.fullscreen-enabled #titleBar {
+    right: 112px;
+  }
+
+  body.multiple-scenes #titleBar {
+    left: 56px;
+  }
+
+  #titleBar .sceneName {
+    padding: 8px 20px;
+    font-size: 18px;
+    line-height: 40px;
+  }
+
+  #sceneListToggle,
+  #autorotateToggle,
+  #fullscreenToggle {
+    width: 56px;
+    height: 56px;
+  }
+
+  body.fullscreen-enabled #autorotateToggle {
+    right: 56px;
+  }
+
+  #sceneListToggle .icon,
+  #autorotateToggle .icon,
+  #fullscreenToggle .icon {
+    top: 14px;
+    right: 14px;
+    width: 28px;
+    height: 28px;
+  }
+
+  #sceneList {
+    top: 56px;
+    left: -268px;
+    width: 268px;
+  }
+
+  #sceneList.enabled {
+    margin-left: 268px;
+  }
+
+  #sceneList .scenes {
+    padding: 8px 0;
+  }
+
+  #sceneList .scene {
+    padding: 0 16px;
+  }
+
+  #sceneList .scene .text {
+    font-size: 14px;
+    line-height: 1.3;
+  }
+
+  .link-hotspot {
+    width: 48px;
+    height: 48px;
+    margin-left: -24px;
+    margin-top: -24px;
+  }
+
+  .link-hotspot-svg {
+    width: 25px;
+    height: 25px;
+  }
+}
+
 /* Mise en evidence synchronisee au survol d'une fleche de navigation */
 #sceneList .scene.link-target-highlight {
   background-color: rgba(224, 114, 60, 0.42);

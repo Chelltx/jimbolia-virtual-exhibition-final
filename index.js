@@ -416,6 +416,12 @@
   var fullscreenToggleElement = document.querySelector('#fullscreenToggle');
   var gyroscopeEnabled = false;
   var gyroscopeCalibration = null;
+  var presentationDisplayQuery = window.matchMedia ? window.matchMedia('(min-width: 1440px) and (min-height: 800px)') : null;
+  var presentationMenuTimer = null;
+
+  function isPresentationDisplay() {
+    return Boolean(presentationDisplayQuery && presentationDisplayQuery.matches && !document.body.classList.contains('mobile'));
+  }
 
   // Detect desktop or mobile mode.
   if (window.matchMedia) {
@@ -467,8 +473,9 @@
     // Then Marzipano refines the visible area through the regular tile pyramid.
     // On 2G or data-saver mode, stop at the 256px fallback; on 3G, stop at
     // the 512px intermediate level; high definition remains for stronger links.
-    var panoramaLevels = hasVeryConstrainedConnection() ? data.levels.slice(0, 1) :
-      (hasConstrainedConnection() ? data.levels.slice(0, 2) : data.levels);
+    var panoramaLevels = isPresentationDisplay() && hasFastLocalConnection() ? data.levels :
+      (hasVeryConstrainedConnection() ? data.levels.slice(0, 1) :
+        (hasConstrainedConnection() ? data.levels.slice(0, 2) : data.levels));
     var geometry = new Marzipano.CubeGeometry(panoramaLevels);
 
     var limiter = Marzipano.RectilinearView.limit.traditional(data.faceSize, 100*Math.PI/180, 120*Math.PI/180);
@@ -537,6 +544,29 @@
   if (!document.body.classList.contains('mobile')) {
     showSceneList();
   }
+
+  function updatePresentationMode() {
+    clearTimeout(presentationMenuTimer);
+    if (isPresentationDisplay()) {
+      document.body.classList.add('presentation-display');
+      showSceneList();
+    } else {
+      document.body.classList.remove('presentation-display');
+    }
+  }
+
+  if (presentationDisplayQuery) {
+    if (presentationDisplayQuery.addEventListener) {
+      presentationDisplayQuery.addEventListener('change', updatePresentationMode);
+    } else {
+      presentationDisplayQuery.addListener(updatePresentationMode);
+    }
+  }
+  sceneListElement.addEventListener('mouseenter', function() {
+    clearTimeout(presentationMenuTimer);
+  });
+  sceneListElement.addEventListener('mouseleave', schedulePresentationMenuHide);
+  updatePresentationMode();
 
   // Set handler for scene switch.
   scenes.forEach(function(scene) {
@@ -769,16 +799,33 @@
   function showSceneList() {
     sceneListElement.classList.add('enabled');
     sceneListToggleElement.classList.add('enabled');
+    schedulePresentationMenuHide();
   }
 
   function hideSceneList() {
     sceneListElement.classList.remove('enabled');
     sceneListToggleElement.classList.remove('enabled');
+    clearTimeout(presentationMenuTimer);
   }
 
   function toggleSceneList() {
     sceneListElement.classList.toggle('enabled');
     sceneListToggleElement.classList.toggle('enabled');
+    if (sceneListElement.classList.contains('enabled')) {
+      schedulePresentationMenuHide();
+    } else {
+      clearTimeout(presentationMenuTimer);
+    }
+  }
+
+  function schedulePresentationMenuHide() {
+    clearTimeout(presentationMenuTimer);
+    if (!isPresentationDisplay()) {
+      return;
+    }
+    presentationMenuTimer = setTimeout(function() {
+      hideSceneList();
+    }, 5500);
   }
 
   function startAutorotate() {
