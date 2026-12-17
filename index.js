@@ -30,7 +30,7 @@
   var activeModalHotspot = null;
   var sceneTransitionTimer = null;
   var panoramaPreloadTimer = null;
-  var panoramaPreloadGeneration = 0;
+  var allPanoramasPreloadStarted = false;
 
   // Registre des points Objets detoures (Xavier - Prefixe item-)
   var itemHotspotsRegistry = [];
@@ -51,11 +51,15 @@
     return Boolean(connection && (connection.type === 'wifi' || connection.type === 'ethernet'));
   }
 
-  // Fetch the tiles that are outside the current field of view after the scene
-  // is visible. This makes rotation fluid on a good connection without making
-  // the first image or 3G visits heavier.
-  function preloadActivePanorama(scene) {
+  // Fetch every high-definition tile of one scene with a deliberately small
+  // concurrency. The tiles are retained by the browser and the service worker.
+  function preloadPanorama(scene, onComplete) {
     if (!scene || hasConstrainedConnection() || scene.panoramaPreloaded) {
+      if (onComplete) onComplete();
+      return;
+    }
+    if (scene.panoramaPreloading) {
+      if (onComplete) scene.panoramaPreloadCallbacks.push(onComplete);
       return;
     }
 
@@ -63,10 +67,12 @@
     var levelIndex = levels.length - 1;
     var level = levels[levelIndex];
     if (!level || !level.size || !level.tileSize) {
+      if (onComplete) onComplete();
       return;
     }
 
-    var generation = ++panoramaPreloadGeneration;
+    scene.panoramaPreloading = true;
+    scene.panoramaPreloadCallbacks = onComplete ? [onComplete] : [];
     var tilesPerFace = Math.ceil(level.size / level.tileSize);
     var faces = ['b', 'd', 'f', 'l', 'r', 'u'];
     var queue = [];
@@ -82,14 +88,17 @@
     }
 
     function loadNext() {
-      if (generation !== panoramaPreloadGeneration || activeScene !== scene) {
-        return;
-      }
       var url = queue.shift();
       if (!url) {
         completed++;
         if (completed === concurrency) {
           scene.panoramaPreloaded = true;
+          scene.panoramaPreloading = false;
+          var callbacks = scene.panoramaPreloadCallbacks;
+          scene.panoramaPreloadCallbacks = [];
+          for (var callbackIndex = 0; callbackIndex < callbacks.length; callbackIndex++) {
+            callbacks[callbackIndex]();
+          }
         }
         return;
       }
@@ -103,14 +112,34 @@
     }
   }
 
+  // Prioritise the active scene, then progressively cache every other room
+  // after the visit has displayed its first panorama. This gives desktop and
+  // Wi-Fi visitors immediate, smooth rotation throughout the tour.
+  function preloadAllPanoramas() {
+    if (allPanoramasPreloadStarted || hasConstrainedConnection()) {
+      return;
+    }
+    allPanoramasPreloadStarted = true;
+    var pendingScenes = scenes.slice();
+
+    function preloadNext() {
+      var nextScene = pendingScenes.shift();
+      if (!nextScene) {
+        return;
+      }
+      preloadPanorama(nextScene, preloadNext);
+    }
+
+    setTimeout(preloadNext, hasFastLocalConnection() ? 600 : 1600);
+  }
+
   function schedulePanoramaPreload(scene) {
     clearTimeout(panoramaPreloadTimer);
-    panoramaPreloadGeneration++;
-    if (hasConstrainedConnection() || scene.panoramaPreloaded) {
+    if (hasConstrainedConnection() || scene.panoramaPreloaded || scene.panoramaPreloading) {
       return;
     }
     panoramaPreloadTimer = setTimeout(function() {
-      preloadActivePanorama(scene);
+      preloadPanorama(scene);
     }, hasFastLocalConnection() ? 0 : 1800);
   }
 
@@ -2669,6 +2698,7 @@
     initNetworkAwareness();
     registerOfflineCache();
     switchScene(scenes[0]);
+    preloadAllPanoramas();
   }
 
 })();
