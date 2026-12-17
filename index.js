@@ -53,7 +53,7 @@
 
   // Fetch every high-definition tile of one scene with a deliberately small
   // concurrency. The tiles are retained by the browser and the service worker.
-  function preloadPanorama(scene, onComplete) {
+  function preloadPanorama(scene, onComplete, concurrency) {
     if (!scene || hasConstrainedConnection() || scene.panoramaPreloaded) {
       if (onComplete) onComplete();
       return;
@@ -76,7 +76,7 @@
     var tilesPerFace = Math.ceil(level.size / level.tileSize);
     var faces = ['b', 'd', 'f', 'l', 'r', 'u'];
     var queue = [];
-    var concurrency = 2;
+    concurrency = concurrency || 2;
     var completed = 0;
 
     for (var faceIndex = 0; faceIndex < faces.length; faceIndex++) {
@@ -122,15 +122,30 @@
     allPanoramasPreloadStarted = true;
     var pendingScenes = scenes.slice();
 
+    function runWhenIdle(callback) {
+      if ('requestIdleCallback' in window) {
+        window.requestIdleCallback(callback, { timeout: 4000 });
+      } else {
+        setTimeout(callback, 1200);
+      }
+    }
+
     function preloadNext() {
       var nextScene = pendingScenes.shift();
       if (!nextScene) {
         return;
       }
-      preloadPanorama(nextScene, preloadNext);
+      // One background request at a time keeps Safari responsive while the
+      // visible panorama continues to render its own tiles without flashing.
+      preloadPanorama(nextScene, function() {
+        runWhenIdle(preloadNext);
+      }, 1);
     }
 
-    setTimeout(preloadNext, hasFastLocalConnection() ? 600 : 1600);
+    // Let the first panorama settle before touching the rest of the tour.
+    setTimeout(function() {
+      runWhenIdle(preloadNext);
+    }, hasFastLocalConnection() ? 1800 : 3200);
   }
 
   function schedulePanoramaPreload(scene) {
