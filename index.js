@@ -39,6 +39,13 @@
   var itemIsZoomed = false;
   var itemPanX = 0;
   var itemPanY = 0;
+  var LOW_POLY_MODELS = {
+    'assets/models/bone-1.glb': 'assets/models-low/bone-1-low.glb',
+    'assets/models/bone-3.glb': 'assets/models-low/bone-3-low.glb',
+    'assets/models/bone-5.glb': 'assets/models-low/bone-5-low.glb',
+    'assets/models/bone-6.glb': 'assets/models-low/bone-6-low.glb',
+    'assets/models/bone-ivory.glb': 'assets/models-low/bone-ivory-low.glb'
+  };
 
   function hasConstrainedConnection() {
     var connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
@@ -1532,6 +1539,34 @@
     return '';
   }
 
+  function getLowPolyModelPath(modelPath) {
+    return LOW_POLY_MODELS[modelPath] || '';
+  }
+
+  // Keep the archival images untouched for the modal, but use a compact WebP
+  // derivative for hover cards and thumbnail grids whenever it is available.
+  function getPreviewImageSource(source) {
+    if (typeof source !== 'string') {
+      return source;
+    }
+    var match = source.match(/^(assets\/items|pictures)\/([^/]+)\.(png|jpe?g)$/i);
+    if (!match) {
+      return source;
+    }
+    var group = match[1] === 'assets/items' ? 'items' : 'pictures';
+    return 'assets/previews/' + group + '/' + match[2] + '.webp';
+  }
+
+  function setPreviewImageSource(image, source) {
+    var previewSource = getPreviewImageSource(source);
+    image.src = previewSource;
+    if (previewSource !== source) {
+      image.addEventListener('error', function() {
+        image.src = source;
+      }, { once: true });
+    }
+  }
+
   function itemCreateHotspot(hotspot) {
     var wrapper = document.createElement('div');
     wrapper.classList.add('hotspot');
@@ -1561,7 +1596,7 @@
 
       var previewImg = document.createElement('img');
       previewImg.classList.add('item-hotspot-preview-img');
-      previewImg.src = objects[0].images[0].src;
+      setPreviewImageSource(previewImg, objects[0].images[0].src);
       previewImg.alt = itemGetTitle(hotspot, currentLang);
 
       var titleEl = document.createElement('div');
@@ -1638,7 +1673,18 @@
         var image = document.getElementById('item-modal-img');
         if (!model) return;
         if (!model.getAttribute('src') && model.dataset.modelSrc) {
-          model.setAttribute('src', model.dataset.modelSrc);
+          var lowPolySource = model.dataset.lowPolyModelSrc;
+          var highDefinitionSource = model.dataset.modelSrc;
+          if (lowPolySource) {
+            model.addEventListener('load', function loadHighDefinitionModel() {
+              if (model.dataset.modelSrc === highDefinitionSource) {
+                model.setAttribute('src', highDefinitionSource);
+              }
+            }, { once: true });
+            model.setAttribute('src', lowPolySource);
+          } else {
+            model.setAttribute('src', highDefinitionSource);
+          }
         }
         if (!model.getAttribute('src')) return;
         var showingModel = model.classList.toggle('item-model-visible');
@@ -1838,7 +1884,7 @@
 
           var thumbImg = document.createElement('img');
           thumbImg.className = 'item-modal-tab-thumb';
-          thumbImg.src = images[imgIdx].src;
+          setPreviewImageSource(thumbImg, images[imgIdx].src);
           thumbImg.alt = itemGetImageLabel(images[imgIdx], imgIdx, lang);
 
           var numBadge = document.createElement('span');
@@ -1907,6 +1953,7 @@
     if (model) {
       model.removeAttribute('src');
       model.dataset.modelSrc = getItemModelPath(activeItemHotspot, activeObjectIndex);
+      model.dataset.lowPolyModelSrc = getLowPolyModelPath(model.dataset.modelSrc);
       model.classList.remove('item-model-visible');
     }
     if (modelBtn) {
@@ -2088,7 +2135,7 @@
 
     for (var j = 0; j < imageUrls.length; j++) {
       var gridImg = document.createElement('img');
-      gridImg.src = imageUrls[j];
+      setPreviewImageSource(gridImg, imageUrls[j]);
       gridImg.alt = picGetTitle(hotspot, currentLang);
       gridImg.loading = 'lazy';
       gridEl.appendChild(gridImg);
