@@ -30,7 +30,6 @@
   var activeModalHotspot = null;
   var sceneTransitionTimer = null;
   var panoramaPreloadTimer = null;
-  var allPanoramasPreloadStarted = false;
 
   // Registre des points Objets detoures (Xavier - Prefixe item-)
   var itemHotspotsRegistry = [];
@@ -53,7 +52,7 @@
 
   // Fetch every high-definition tile of one scene with a deliberately small
   // concurrency. The tiles are retained by the browser and the service worker.
-  function preloadPanorama(scene, onComplete, concurrency) {
+  function preloadPanorama(scene, onComplete) {
     if (!scene || hasConstrainedConnection() || scene.panoramaPreloaded) {
       if (onComplete) onComplete();
       return;
@@ -76,7 +75,7 @@
     var tilesPerFace = Math.ceil(level.size / level.tileSize);
     var faces = ['b', 'd', 'f', 'l', 'r', 'u'];
     var queue = [];
-    concurrency = concurrency || 2;
+    var concurrency = 2;
     var completed = 0;
 
     for (var faceIndex = 0; faceIndex < faces.length; faceIndex++) {
@@ -110,42 +109,6 @@
     for (var worker = 0; worker < concurrency; worker++) {
       loadNext();
     }
-  }
-
-  // Prioritise the active scene, then progressively cache every other room
-  // after the visit has displayed its first panorama. This gives desktop and
-  // Wi-Fi visitors immediate, smooth rotation throughout the tour.
-  function preloadAllPanoramas() {
-    if (allPanoramasPreloadStarted || hasConstrainedConnection()) {
-      return;
-    }
-    allPanoramasPreloadStarted = true;
-    var pendingScenes = scenes.slice();
-
-    function runWhenIdle(callback) {
-      if ('requestIdleCallback' in window) {
-        window.requestIdleCallback(callback, { timeout: 4000 });
-      } else {
-        setTimeout(callback, 1200);
-      }
-    }
-
-    function preloadNext() {
-      var nextScene = pendingScenes.shift();
-      if (!nextScene) {
-        return;
-      }
-      // One background request at a time keeps Safari responsive while the
-      // visible panorama continues to render its own tiles without flashing.
-      preloadPanorama(nextScene, function() {
-        runWhenIdle(preloadNext);
-      }, 1);
-    }
-
-    // Let the first panorama settle before touching the rest of the tour.
-    setTimeout(function() {
-      runWhenIdle(preloadNext);
-    }, hasFastLocalConnection() ? 1800 : 3200);
   }
 
   function schedulePanoramaPreload(scene) {
@@ -2713,7 +2676,6 @@
     initNetworkAwareness();
     registerOfflineCache();
     switchScene(scenes[0]);
-    preloadAllPanoramas();
   }
 
 })();
