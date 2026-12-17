@@ -52,6 +52,11 @@
     return Boolean(connection && (connection.saveData || connection.effectiveType === 'slow-2g' || connection.effectiveType === '2g' || connection.effectiveType === '3g'));
   }
 
+  function hasVeryConstrainedConnection() {
+    var connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    return Boolean(connection && (connection.saveData || connection.effectiveType === 'slow-2g' || connection.effectiveType === '2g'));
+  }
+
   function hasFastLocalConnection() {
     var connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
     return Boolean(connection && (connection.type === 'wifi' || connection.type === 'ethernet'));
@@ -125,7 +130,7 @@
     }
     panoramaPreloadTimer = setTimeout(function() {
       preloadPanorama(scene);
-    }, hasFastLocalConnection() ? 0 : 1800);
+    }, hasFastLocalConnection() ? 2200 : 3600);
   }
 
   // Registre des points Photo (Meritxell - Prefixe pic-)
@@ -457,10 +462,13 @@
     var urlPrefix = "tiles";
     var source = Marzipano.ImageUrlSource.fromString(
       urlPrefix + "/" + data.id + "/{z}/{f}/{y}/{x}.jpg",
-      { cubeMapPreviewUrl: urlPrefix + "/" + data.id + "/preview.jpg" });
-    // On 3G or data-saver connections, cap panoramas at the intermediate level.
-    // Marzipano still starts with the preview, but avoids the most expensive tiles.
-    var panoramaLevels = hasConstrainedConnection() ? data.levels.slice(0, 2) : data.levels;
+      { cubeMapPreviewUrl: urlPrefix + "/" + data.id + "/preview-low.jpg" });
+    // Every scene first paints an ultra-light 64px-per-face preview (about 4 KB).
+    // Then Marzipano refines the visible area through the regular tile pyramid.
+    // On 2G or data-saver mode, stop at the 256px fallback; on 3G, stop at
+    // the 512px intermediate level; high definition remains for stronger links.
+    var panoramaLevels = hasVeryConstrainedConnection() ? data.levels.slice(0, 1) :
+      (hasConstrainedConnection() ? data.levels.slice(0, 2) : data.levels);
     var geometry = new Marzipano.CubeGeometry(panoramaLevels);
 
     var limiter = Marzipano.RectilinearView.limit.traditional(data.faceSize, 100*Math.PI/180, 120*Math.PI/180);
