@@ -718,6 +718,17 @@ var APP_DATA = {
           "text_en": "Since settlers arrived in 1766, digging earth around Jimbolia’s central rectangle left depressions still known today as caule. Later industrial pits supplied yellow, sandy, and blue clay—mixed with sawdust and cleared of calcareous shell remains—for the town’s factories.",
           "pdf": "pdf/T-7-Traces-in-clay.pdf"
         },
+        {
+          "yaw": -2.455,
+          "pitch": 0.244,
+          "title": "V 7: Géologie et argile",
+          "title_ro": "V 7: Geologie și argilă",
+          "title_en": "V 7: Geology & Clay",
+          "text": "Watch the video about geology and clay.",
+          "text_ro": "Urmărește videoclipul despre geologie și argilă.",
+          "text_en": "Watch the video about geology and clay.",
+          "youtube": "sEcqOz42_eQ"
+        },
       ]
     },
     {

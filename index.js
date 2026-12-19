@@ -147,6 +147,7 @@
       seoTitle: 'Cu toate țiglele pe casă | Tur virtual 360°',
       seoDescription: 'Descoperiți expoziția temporară „Cu toate țiglele pe casă” din Jimbolia: tur virtual 360°, obiecte interactive și arhivele industriei ceramice.',
       cta: '📄 Apasă pentru a deschide documentul (PDF)',
+      ctaVideo: '▶ Apasă pentru a reda videoclipul',
       openNewTab: 'Deschide într-o filă nouă ↗',
       close: 'Închide',
       itemZoomHover: '🔍 Apasă pentru zoom',
@@ -170,6 +171,7 @@
       seoTitle: 'Cu toate țiglele pe casă | 360° Virtual Tour',
       seoDescription: 'Discover the temporary exhibition “Cu toate țiglele pe casă” in Jimbolia: a 360° virtual tour, interactive objects, and ceramic-industry archives.',
       cta: '📄 Click to open document (PDF)',
+      ctaVideo: '▶ Click to play video',
       openNewTab: 'Open in new tab ↗',
       close: 'Close',
       itemZoomHover: '🔍 Click to zoom',
@@ -193,6 +195,7 @@
       seoTitle: 'Cu toate țiglele pe casă | Visite virtuelle 360°',
       seoDescription: 'Découvrez l’exposition temporaire « Cu toate țiglele pe casă » à Jimbolia : une visite virtuelle à 360°, des objets interactifs et les archives de l’industrie de la céramique.',
       cta: '📄 Cliquez pour ouvrir le document (PDF)',
+      ctaVideo: '▶ Cliquez pour lire la vidéo',
       openNewTab: 'Ouvrir dans un nouvel onglet ↗',
       close: 'Fermer',
       itemZoomHover: '🔍 Cliquez pour agrandir',
@@ -1085,6 +1088,11 @@
       return txtCreateHotspot(hotspot);
     }
 
+    // Video hotspots reuse the text/PDF modal with an embedded YouTube player.
+    if (hotspot.title && /^V\s*\d*\s*:/i.test(hotspot.title.trim())) {
+      return txtCreateHotspot(hotspot);
+    }
+
     // Redirige uniquement les points commencant par "I" vers la vitrine Objets de Xavier
     if (hotspot.title && /^I\s*\d*\s*:/i.test(hotspot.title.trim())) {
       return itemCreateHotspot(hotspot);
@@ -1305,7 +1313,7 @@
       var item = txtHotspotsRegistry[j];
       item.titleEl.textContent = txtGetTitle(item.hotspot, lang);
       item.bodyEl.textContent = txtGetText(item.hotspot, lang);
-      item.ctaTextEl.textContent = ui.cta;
+      item.ctaTextEl.textContent = item.hotspot.youtube ? ui.ctaVideo : ui.cta;
     }
 
     // Met a jour les libelles de la modale PDF
@@ -1426,10 +1434,13 @@
     wrapper.classList.add('hotspot');
     wrapper.classList.add('txt-hotspot');
 
-    // Cercle avec icone document blanche SVG
+    // Cercle avec icone document ou lecture video blanche SVG
     var circle = document.createElement('div');
     circle.classList.add('txt-hotspot-circle');
-    circle.innerHTML =
+    circle.innerHTML = hotspot.youtube ?
+      '<svg class="txt-hotspot-icon" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+        '<rect x="3" y="5" width="18" height="14" rx="3"></rect><path d="M10 9l5 3-5 3z"></path>' +
+      '</svg>' :
       '<svg class="txt-hotspot-icon" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
         '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>' +
         '<polyline points="14 2 14 8 20 8"></polyline>' +
@@ -1454,7 +1465,7 @@
     ctaEl.classList.add('txt-hotspot-tooltip-cta');
 
     var ctaTextEl = document.createElement('span');
-    ctaTextEl.textContent = UI_TRANSLATIONS[currentLang].cta;
+    ctaTextEl.textContent = hotspot.youtube ? UI_TRANSLATIONS[currentLang].ctaVideo : UI_TRANSLATIONS[currentLang].cta;
 
     var ctaArrowEl = document.createElement('span');
     ctaArrowEl.innerHTML = '&#8594;';
@@ -1552,8 +1563,20 @@
       closeBtn.setAttribute('title', ui.close);
     }
 
+    var videoId = typeof hotspot.youtube === 'string' ? hotspot.youtube.trim() : '';
     var pdfUrl = hotspot.pdf;
-    if (pdfUrl && typeof pdfUrl === 'string' && pdfUrl.trim() !== '') {
+    if (videoId) {
+      var videoUrl = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(videoId) + '?autoplay=1&rel=0';
+      frameEl.src = videoUrl;
+      frameEl.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
+      frameEl.setAttribute('allowfullscreen', '');
+      frameEl.style.display = 'block';
+      fallbackEl.style.display = 'none';
+      newTabEl.href = 'https://www.youtube.com/watch?v=' + encodeURIComponent(videoId);
+      newTabEl.style.display = 'inline-block';
+    } else if (pdfUrl && typeof pdfUrl === 'string' && pdfUrl.trim() !== '') {
+      frameEl.removeAttribute('allow');
+      frameEl.removeAttribute('allowfullscreen');
       frameEl.src = pdfUrl;
       frameEl.style.display = 'block';
       fallbackEl.style.display = 'none';
