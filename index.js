@@ -1299,6 +1299,10 @@
     if (lang === 'fr' && typeof sceneData.nameFr === 'string' && sceneData.nameFr.trim() !== '') {
       return sceneData.nameFr.trim();
     }
+    var localizedName = sceneData['name_' + lang];
+    if (typeof localizedName === 'string' && localizedName.trim() !== '') {
+      return localizedName.trim();
+    }
     if (lang === 'en' && typeof sceneData.nameEn === 'string' && sceneData.nameEn.trim() !== '') {
       return sceneData.nameEn.trim();
     }
