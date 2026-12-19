@@ -22,12 +22,14 @@
   var data = window.APP_DATA;
 
   var SUPPORTED_LANGUAGES = {
-    bg: 'Български', cs: 'Čeština', da: 'Dansk', de: 'Deutsch',
-    el: 'Ελληνικά', en: 'English', es: 'Español', et: 'Eesti',
-    fi: 'Suomi', fr: 'Français', ga: 'Gaeilge', hr: 'Hrvatski',
-    hu: 'Magyar', it: 'Italiano', lt: 'Lietuvių', lv: 'Latviešu',
-    mt: 'Malti', nl: 'Nederlands', pl: 'Polski', pt: 'Português',
-    ro: 'Română', sk: 'Slovenčina', sl: 'Slovenščina', sv: 'Svenska'
+    ar: 'العربية', bg: 'Български', bn: 'বাংলা', cs: 'Čeština',
+    da: 'Dansk', de: 'Deutsch', el: 'Ελληνικά', en: 'English',
+    es: 'Español', et: 'Eesti', fi: 'Suomi', fr: 'Français',
+    ga: 'Gaeilge', hi: 'हिन्दी', hr: 'Hrvatski', hu: 'Magyar',
+    id: 'Bahasa Indonesia', it: 'Italiano', lt: 'Lietuvių',
+    lv: 'Latviešu', mt: 'Malti', nl: 'Nederlands', pl: 'Polski',
+    pt: 'Português', ro: 'Română', sk: 'Slovenčina',
+    sl: 'Slovenščina', sv: 'Svenska', ur: 'اردو', zh: '中文（简体）'
   };
   var RTL_LANGUAGES = { ar: true, ur: true };
 
