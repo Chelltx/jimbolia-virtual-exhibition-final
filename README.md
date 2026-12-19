@@ -4,6 +4,8 @@ An interactive virtual exhibition dedicated to the industrial, cultural and natu
 
 The website combines a 360° tour of the exhibition spaces with historical documents, photographs and interactive 3D mammoth bones.
 
+https://chelltx.github.io/jimbolia-virtual-exhibition-final/
+
 ## Features
 
 - 360° navigation powered by [Marzipano](https://www.marzipano.net/).
