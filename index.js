@@ -1929,8 +1929,22 @@
       return;
     }
     var select = document.getElementById('language-select');
+    var toggle = document.getElementById('language-toggle');
+    var menu = document.getElementById('language-menu');
     populateLanguageSelect(select);
-    if (select) select.addEventListener('change', function() { langSetLanguage(select.value); });
+    if (toggle && menu) {
+      toggle.addEventListener('click', function(event) {
+        event.stopPropagation();
+        var isOpen = menu.hidden === false;
+        menu.hidden = isOpen;
+        toggle.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+      });
+    }
+    if (select) select.addEventListener('change', function() {
+      langSetLanguage(select.value);
+      if (menu) menu.hidden = true;
+      if (toggle) toggle.setAttribute('aria-expanded', 'false');
+    });
     stopTouchAndScrollEventPropagation(switcher);
     langSetLanguage(currentLang);
   }
@@ -1947,6 +1961,8 @@
     if (switcher) {
       var switcherSelect = document.getElementById('language-select');
       if (switcherSelect) switcherSelect.value = lang;
+      var currentLabel = document.getElementById('language-current');
+      if (currentLabel) currentLabel.textContent = SUPPORTED_LANGUAGES[lang];
     }
 
     splashUpdateContent(lang);

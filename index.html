@@ -181,8 +181,17 @@
 </a>
 
 <div id="lang-switcher" class="lang-switcher" role="group" aria-label="Language selector">
-  <label class="visually-hidden" for="language-select">Language</label>
-  <select id="language-select" class="language-select"></select>
+  <button id="language-toggle" class="language-toggle" type="button" aria-expanded="false" aria-controls="language-menu">
+    <svg class="language-toggle-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="9"></circle>
+      <path d="M3 12h18M12 3c3 3.3 3 14.7 0 18M12 3c-3 3.3-3 14.7 0 18"></path>
+    </svg>
+    <span id="language-current">English</span>
+  </button>
+  <div id="language-menu" class="language-menu" hidden>
+    <label class="visually-hidden" for="language-select">Language</label>
+    <select id="language-select" class="language-select"></select>
+  </div>
 </div>
 
 <a href="javascript:void(0)" id="viewUp" class="viewControlButton viewControlButton-1">
