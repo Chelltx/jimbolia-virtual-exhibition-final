@@ -1708,6 +1708,30 @@ body.video-gallery-open {
   transform: translate3d(0, 0, 0) rotate3d(0, 0, 0, 0);
 }
 
+/* A phone has no hover state: the first tap reveals the same contextual card. */
+.touch .txt-hotspot.touch-tooltip-visible,
+.touch .pic-hotspot.touch-tooltip-visible,
+.touch .content-hotspot.touch-tooltip-visible {
+  z-index: 200 !important;
+}
+
+.touch .txt-hotspot.touch-tooltip-visible .txt-hotspot-tooltip,
+.touch .pic-hotspot.touch-tooltip-visible .pic-hotspot-tooltip,
+.touch .content-hotspot.touch-tooltip-visible .content-hotspot-tooltip {
+  opacity: 1;
+  pointer-events: auto;
+  -webkit-transform: translate3d(0, 0, 0) rotate3d(0, 0, 0, 0);
+  transform: translate3d(0, 0, 0) rotate3d(0, 0, 0, 0);
+}
+
+.touch .txt-hotspot.touch-tooltip-visible .txt-hotspot-circle,
+.touch .pic-hotspot.touch-tooltip-visible .pic-hotspot-circle,
+.touch .content-hotspot.touch-tooltip-visible .content-hotspot-circle {
+  opacity: 1;
+  background-color: rgba(217, 101, 46, 0.95);
+  border-color: #ffffff;
+}
+
 .txt-hotspot-tooltip-title {
   font-size: 15px;
   font-weight: 700;
@@ -3218,12 +3242,14 @@ body.video-gallery-open {
   }
 
   .item-modal-overlay,
-  .pic-modal-overlay {
+  .pic-modal-overlay,
+  .pdf-modal-overlay {
     padding: 0;
   }
 
   .item-modal-container,
-  .pic-modal-container {
+  .pic-modal-container,
+  .pdf-modal-container {
     width: 100%;
     height: 100dvh;
     max-width: none;
@@ -3233,14 +3259,64 @@ body.video-gallery-open {
   }
 
   .item-modal-header,
-  .pic-modal-header {
+  .pic-modal-header,
+  .pdf-modal-header {
     min-height: calc(62px + env(safe-area-inset-top));
     padding-top: env(safe-area-inset-top);
   }
 
   .item-modal-title,
-  .pic-modal-title {
+  .pic-modal-title,
+  .pdf-modal-title {
     font-size: clamp(18px, 5vw, 23px);
+  }
+
+  .pdf-modal-title {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .pdf-modal-header {
+    gap: 8px;
+    padding-right: 10px;
+    padding-left: 14px;
+  }
+
+  .pdf-modal-actions {
+    gap: 8px;
+  }
+
+  /* The browser PDF renderer cannot be resized internally, but the viewer
+     can use the complete phone viewport and its page-width hint. */
+  .pdf-modal-newtab {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-size: 0;
+  }
+
+  .pdf-modal-newtab::after {
+    content: '↗';
+    font-size: 24px;
+    line-height: 1;
+  }
+
+  .pdf-modal-close {
+    width: 44px;
+    height: 44px;
+  }
+
+  .pdf-modal-body {
+    min-height: 0;
+  }
+
+  .pdf-modal-frame {
+    width: 100%;
+    height: 100%;
   }
 
   .item-modal-actions button,

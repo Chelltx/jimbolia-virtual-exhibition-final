@@ -2123,6 +2123,20 @@
     return getLocalizedValue(hotspot, 'text', lang, hotspot.text || '');
   }
 
+  function usesTouchInterface() {
+    return document.body.classList.contains('touch') ||
+      (window.matchMedia && window.matchMedia('(hover: none), (pointer: coarse)').matches);
+  }
+
+  function showTouchTooltip(wrapper, tooltip) {
+    var expanded = document.querySelectorAll('.hotspot.touch-tooltip-visible');
+    for (var i = 0; i < expanded.length; i++) {
+      if (expanded[i] !== wrapper) expanded[i].classList.remove('touch-tooltip-visible');
+    }
+    wrapper.classList.add('touch-tooltip-visible');
+    positionTooltipSmart(wrapper, tooltip);
+  }
+
   function txtCreateHotspot(hotspot) {
     var wrapper = document.createElement('div');
     wrapper.classList.add('hotspot');
@@ -2186,9 +2200,14 @@
       positionTooltipSmart(wrapper, tooltip);
     });
 
-    // Ouverture de la fenetre PDF au clic sur l'icone ou la bulle
+    // On tactile, le premier toucher révèle la fiche; le second ouvre le document.
     wrapper.addEventListener('click', function(event) {
       event.stopPropagation();
+      if (usesTouchInterface() && !wrapper.classList.contains('touch-tooltip-visible')) {
+        event.preventDefault();
+        showTouchTooltip(wrapper, tooltip);
+        return;
+      }
       pdfOpenModal(hotspot);
     });
 
@@ -2252,6 +2271,7 @@
     titleEl.textContent = txtGetTitle(hotspot, currentLang) || 'Document';
     if (newTabEl) {
       newTabEl.textContent = ui.openNewTab;
+      newTabEl.setAttribute('aria-label', ui.openNewTab);
     }
     if (closeBtn) {
       closeBtn.setAttribute('title', ui.close);
@@ -2271,7 +2291,9 @@
     } else if (pdfUrl && typeof pdfUrl === 'string' && pdfUrl.trim() !== '') {
       frameEl.removeAttribute('allow');
       frameEl.removeAttribute('allowfullscreen');
-      frameEl.src = pdfUrl;
+      // Ask compatible PDF viewers to fit the page width, especially in the
+      // constrained iframe on phones. The original URL remains available.
+      frameEl.src = pdfUrl + '#view=FitH&zoom=page-width';
       frameEl.style.display = 'block';
       fallbackEl.style.display = 'none';
       newTabEl.href = pdfUrl;
@@ -3017,6 +3039,11 @@
 
     wrapper.addEventListener('click', function(event) {
       event.stopPropagation();
+      if (usesTouchInterface() && !wrapper.classList.contains('touch-tooltip-visible')) {
+        event.preventDefault();
+        showTouchTooltip(wrapper, tooltip);
+        return;
+      }
       picOpenModal(hotspot);
     });
 
@@ -3454,6 +3481,16 @@
 
     wrapper.addEventListener('mouseenter', function() {
       positionTooltipSmart(wrapper, tooltip);
+    });
+
+    wrapper.addEventListener('click', function(event) {
+      event.stopPropagation();
+      if (!usesTouchInterface()) return;
+      if (wrapper.classList.contains('touch-tooltip-visible')) {
+        wrapper.classList.remove('touch-tooltip-visible');
+      } else {
+        showTouchTooltip(wrapper, tooltip);
+      }
     });
 
     // Empecher les evenements de toucher et de defilement
