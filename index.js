@@ -21,15 +21,24 @@
   var screenfull = window.screenfull;
   var data = window.APP_DATA;
 
+  var SUPPORTED_LANGUAGES = {
+    bg: 'Български', cs: 'Čeština', da: 'Dansk', de: 'Deutsch',
+    el: 'Ελληνικά', en: 'English', es: 'Español', et: 'Eesti',
+    fi: 'Suomi', fr: 'Français', ga: 'Gaeilge', hr: 'Hrvatski',
+    hu: 'Magyar', it: 'Italiano', lt: 'Lietuvių', lv: 'Latviešu',
+    mt: 'Malti', nl: 'Nederlands', pl: 'Polski', pt: 'Português',
+    ro: 'Română', sk: 'Slovenčina', sl: 'Slovenščina', sv: 'Svenska'
+  };
+  var RTL_LANGUAGES = { ar: true, ur: true };
+
   // Prefer the visitor's language; English remains the safe default.
   function getPreferredLanguage() {
     var browserLanguages = navigator.languages && navigator.languages.length ?
       navigator.languages : [navigator.language || 'en'];
     for (var languageIndex = 0; languageIndex < browserLanguages.length; languageIndex++) {
       var language = String(browserLanguages[languageIndex] || '').toLowerCase();
-      if (language.indexOf('ro') === 0) return 'ro';
-      if (language.indexOf('fr') === 0) return 'fr';
-      if (language.indexOf('en') === 0) return 'en';
+      var languageCode = language.split('-')[0];
+      if (SUPPORTED_LANGUAGES[languageCode]) return languageCode;
     }
     return 'en';
   }
@@ -226,6 +235,10 @@
       openStandalone: 'Ouvrir la visite en plein écran ↗'
     }
   };
+
+  Object.keys(SUPPORTED_LANGUAGES).forEach(function(code) {
+    if (!UI_TRANSLATIONS[code]) UI_TRANSLATIONS[code] = UI_TRANSLATIONS.en;
+  });
 
   var FRENCH_SCENE_NAMES = {
     '0-1-outside-pano-1-final': '01. Extérieur',
@@ -1208,7 +1221,7 @@
   // ==========================================================================
 
   function splashUpdateContent(lang) {
-    var ui = UI_TRANSLATIONS[lang] || UI_TRANSLATIONS.ro;
+    var ui = UI_TRANSLATIONS[lang] || UI_TRANSLATIONS.en;
     var badgeEl = document.getElementById('splash-badge');
     var titleEl = document.getElementById('splash-title');
     var descEl = document.getElementById('splash-desc');
@@ -1231,25 +1244,27 @@
     }
   }
 
+  function populateLanguageSelect(select) {
+    if (!select || select.options.length) return;
+    Object.keys(SUPPORTED_LANGUAGES).forEach(function(code) {
+      var option = document.createElement('option');
+      option.value = code;
+      option.textContent = SUPPORTED_LANGUAGES[code];
+      select.appendChild(option);
+    });
+    select.value = currentLang;
+  }
+
   function splashInitModal() {
     var splash = document.getElementById('splash-modal');
     if (!splash) {
       return;
     }
-    var buttons = splash.querySelectorAll('.splash-lang-btn');
-    for (var i = 0; i < buttons.length; i++) {
-      buttons[i].addEventListener('mouseenter', function() {
-        var previewLang = this.getAttribute('data-splash-lang');
-        if (previewLang) {
-          splashUpdateContent(previewLang);
-        }
-      });
-      buttons[i].addEventListener('click', function() {
-        var chosenLang = this.getAttribute('data-splash-lang') || 'ro';
-        langSetLanguage(chosenLang);
-        splash.classList.add('splash-hidden');
-      });
-    }
+    var select = document.getElementById('splash-language-select');
+    var startButton = document.getElementById('splash-start');
+    populateLanguageSelect(select);
+    if (select) select.addEventListener('change', function() { langSetLanguage(select.value); });
+    if (startButton) startButton.addEventListener('click', function() { splash.classList.add('splash-hidden'); });
     stopTouchAndScrollEventPropagation(splash);
     splashUpdateContent(currentLang);
   }
@@ -1259,42 +1274,25 @@
     if (!switcher) {
       return;
     }
-    var buttons = switcher.querySelectorAll('.lang-switcher-btn');
-    for (var i = 0; i < buttons.length; i++) {
-      buttons[i].addEventListener('click', function(event) {
-        event.stopPropagation();
-        var selectedLang = this.getAttribute('data-lang');
-        if (selectedLang) {
-          langSetLanguage(selectedLang);
-        }
-      });
-    }
+    var select = document.getElementById('language-select');
+    populateLanguageSelect(select);
+    if (select) select.addEventListener('change', function() { langSetLanguage(select.value); });
     stopTouchAndScrollEventPropagation(switcher);
     langSetLanguage(currentLang);
   }
 
   function langSetLanguage(lang) {
-    if (lang !== 'ro' && lang !== 'en' && lang !== 'fr') {
+    if (!SUPPORTED_LANGUAGES[lang]) {
       return;
     }
     currentLang = lang;
     document.documentElement.lang = lang;
+    document.documentElement.dir = RTL_LANGUAGES[lang] ? 'rtl' : 'ltr';
 
     var switcher = document.getElementById('lang-switcher');
     if (switcher) {
-      var track = switcher.querySelector('.lang-switcher-track');
-      if (track) {
-        track.setAttribute('data-active', lang);
-      }
-      var buttons = switcher.querySelectorAll('.lang-switcher-btn');
-      for (var i = 0; i < buttons.length; i++) {
-        var btnLang = buttons[i].getAttribute('data-lang');
-        if (btnLang === lang) {
-          buttons[i].classList.add('active');
-        } else {
-          buttons[i].classList.remove('active');
-        }
-      }
+      var switcherSelect = document.getElementById('language-select');
+      if (switcherSelect) switcherSelect.value = lang;
     }
 
     splashUpdateContent(lang);
@@ -1314,7 +1312,7 @@
       }
     }
 
-    var ui = UI_TRANSLATIONS[lang];
+    var ui = UI_TRANSLATIONS[lang] || UI_TRANSLATIONS.en;
     updateGyroscopeButton();
     document.title = ui.seoTitle;
     var metaDescription = document.getElementById('meta-description');

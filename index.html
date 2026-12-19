@@ -26,20 +26,11 @@
     <p id="splash-desc" class="splash-desc">
       Bienvenue dans la représentation virtuelle interactive de l’exposition temporaire « Cu toate țiglele pe casă » à Jimbolia. Explorez les salles à 360°, examinez les pièces en détail et consultez les documents de la collection.
     </p>
-    <div class="splash-lang-prompt">Choisissez votre langue</div>
+    <div class="splash-lang-prompt">Choose your language</div>
     <div class="splash-actions">
-      <button type="button" class="splash-lang-btn" data-splash-lang="ro">
-        <span class="splash-lang-code">RO</span>
-        <span class="splash-lang-name">Română</span>
-      </button>
-      <button type="button" class="splash-lang-btn" data-splash-lang="en">
-        <span class="splash-lang-code">EN</span>
-        <span class="splash-lang-name">English</span>
-      </button>
-      <button type="button" class="splash-lang-btn active" data-splash-lang="fr">
-        <span class="splash-lang-code">FR</span>
-        <span class="splash-lang-name">Français</span>
-      </button>
+      <label class="visually-hidden" for="splash-language-select">Language</label>
+      <select id="splash-language-select" class="language-select"></select>
+      <button type="button" id="splash-start" class="splash-lang-btn">Start visit</button>
     </div>
   </div>
 </div>
@@ -189,20 +180,9 @@
   <img class="icon on" src="img/collapse.png">
 </a>
 
-<!-- Sélecteur de langue RO | EN | FR -->
-<div id="lang-switcher" class="lang-switcher" role="group" aria-label="Sélecteur de langue">
-  <div class="lang-switcher-track" data-active="fr">
-    <span class="lang-switcher-slider" aria-hidden="true"></span>
-    <button type="button" class="lang-switcher-btn" data-lang="ro" title="Română">
-      <span class="lang-switcher-label">RO</span>
-    </button>
-    <button type="button" class="lang-switcher-btn" data-lang="en" title="English">
-      <span class="lang-switcher-label">EN</span>
-    </button>
-    <button type="button" class="lang-switcher-btn active" data-lang="fr" title="Français">
-      <span class="lang-switcher-label">FR</span>
-    </button>
-  </div>
+<div id="lang-switcher" class="lang-switcher" role="group" aria-label="Language selector">
+  <label class="visually-hidden" for="language-select">Language</label>
+  <select id="language-select" class="language-select"></select>
 </div>
 
 <a href="javascript:void(0)" id="viewUp" class="viewControlButton viewControlButton-1">
