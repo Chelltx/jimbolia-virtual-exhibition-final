@@ -1271,8 +1271,20 @@ body.view-control-buttons .viewControlButton {
   font-size: 15px;
 }
 
-html[dir="rtl"] .language-select {
+.rtl-language .language-select {
   direction: rtl;
+}
+
+/* Apply RTL only to readable interface content, never to the panorama layer. */
+.rtl-language .pdf-modal,
+.rtl-language .pic-modal,
+.rtl-language .item-modal,
+.rtl-language .content-hotspot-modal,
+.rtl-language .info-hotspot-modal,
+.rtl-language .txt-hotspot-tooltip,
+.rtl-language .pic-hotspot-tooltip {
+  direction: rtl;
+  text-align: right;
 }
 
 .lang-switcher-globe {

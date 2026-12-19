@@ -1959,7 +1959,10 @@
     }
     currentLang = lang;
     document.documentElement.lang = lang;
-    document.documentElement.dir = RTL_LANGUAGES[lang] ? 'rtl' : 'ltr';
+    // Keep the panorama's coordinate system left-to-right. Applying dir="rtl"
+    // to the root element changes Marzipano's absolute hotspot positioning.
+    document.documentElement.dir = 'ltr';
+    document.body.classList.toggle('rtl-language', Boolean(RTL_LANGUAGES[lang]));
 
     var switcher = document.getElementById('lang-switcher');
     if (switcher) {
