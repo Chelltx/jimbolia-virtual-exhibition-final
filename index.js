@@ -21,8 +21,20 @@
   var screenfull = window.screenfull;
   var data = window.APP_DATA;
 
-  // Langue par défaut : français ('fr')
-  var currentLang = 'fr';
+  // Prefer the visitor's language; English remains the safe default.
+  function getPreferredLanguage() {
+    var browserLanguages = navigator.languages && navigator.languages.length ?
+      navigator.languages : [navigator.language || 'en'];
+    for (var languageIndex = 0; languageIndex < browserLanguages.length; languageIndex++) {
+      var language = String(browserLanguages[languageIndex] || '').toLowerCase();
+      if (language.indexOf('ro') === 0) return 'ro';
+      if (language.indexOf('fr') === 0) return 'fr';
+      if (language.indexOf('en') === 0) return 'en';
+    }
+    return 'en';
+  }
+
+  var currentLang = getPreferredLanguage();
   var activeScene = null;
   var txtHotspotsRegistry = [];
   var contentHotspotRegistry = [];
@@ -146,11 +158,11 @@
       splashDesc: 'Bine ați venit în reprezentarea virtuală interactivă a expoziției temporare „Cu toate țiglele pe casă” din Jimbolia. Explorați sălile la 360°, examinați exponatele în detaliu și consultați documentele colecției.',
       seoTitle: 'Cu toate țiglele pe casă | Tur virtual 360°',
       seoDescription: 'Descoperiți expoziția temporară „Cu toate țiglele pe casă” din Jimbolia: tur virtual 360°, obiecte interactive și arhivele industriei ceramice.',
-      cta: '📄 Apasă pentru a deschide documentul (PDF)',
-      ctaVideo: '▶ Apasă pentru a reda videoclipul',
+      cta: 'Apasă pentru a deschide documentul (PDF)',
+      ctaVideo: 'Apasă pentru a reda videoclipul',
       openNewTab: 'Deschide într-o filă nouă ↗',
       close: 'Închide',
-      itemZoomHover: '🔍 Apasă pentru zoom',
+      itemZoomHover: 'Apasă pentru zoom',
       itemViewsSuffix: 'vederi',
       itemObjectsSuffix: 'obiecte',
       itemHintZoomIn: 'Apasă pe obiect pentru zoom ×2',
@@ -170,11 +182,11 @@
       splashDesc: 'Welcome to the interactive virtual representation of the temporary exhibition "With All the Tiles on the Roof" (Cu toate țiglele pe casă) in Jimbolia. Explore the rooms in 360°, inspect the artifacts in detail, and browse the exhibition\'s documents.',
       seoTitle: 'Cu toate țiglele pe casă | 360° Virtual Tour',
       seoDescription: 'Discover the temporary exhibition “Cu toate țiglele pe casă” in Jimbolia: a 360° virtual tour, interactive objects, and ceramic-industry archives.',
-      cta: '📄 Click to open document (PDF)',
-      ctaVideo: '▶ Click to play video',
+      cta: 'Click to open document (PDF)',
+      ctaVideo: 'Click to play video',
       openNewTab: 'Open in new tab ↗',
       close: 'Close',
-      itemZoomHover: '🔍 Click to zoom',
+      itemZoomHover: 'Click to zoom',
       itemViewsSuffix: 'views',
       itemObjectsSuffix: 'objects',
       itemHintZoomIn: 'Click object to zoom ×2',
@@ -194,11 +206,11 @@
       splashDesc: 'Bienvenue dans la représentation virtuelle interactive de l’exposition temporaire « Cu toate țiglele pe casă » à Jimbolia. Explorez les salles à 360°, examinez les pièces en détail et consultez les documents de la collection.',
       seoTitle: 'Cu toate țiglele pe casă | Visite virtuelle 360°',
       seoDescription: 'Découvrez l’exposition temporaire « Cu toate țiglele pe casă » à Jimbolia : une visite virtuelle à 360°, des objets interactifs et les archives de l’industrie de la céramique.',
-      cta: '📄 Cliquez pour ouvrir le document (PDF)',
-      ctaVideo: '▶ Cliquez pour lire la vidéo',
+      cta: 'Cliquez pour ouvrir le document (PDF)',
+      ctaVideo: 'Cliquez pour lire la vidéo',
       openNewTab: 'Ouvrir dans un nouvel onglet ↗',
       close: 'Fermer',
-      itemZoomHover: '🔍 Cliquez pour agrandir',
+      itemZoomHover: 'Cliquez pour agrandir',
       itemViewsSuffix: 'vues',
       itemObjectsSuffix: 'objets',
       itemHintZoomIn: 'Cliquez sur l’objet pour agrandir ×2',
@@ -617,6 +629,9 @@
     if (lang === 'fr' && FRENCH_SCENE_NAMES[sceneData.id]) {
       return FRENCH_SCENE_NAMES[sceneData.id];
     }
+    if (lang === 'fr' && typeof sceneData.nameFr === 'string' && sceneData.nameFr.trim() !== '') {
+      return sceneData.nameFr.trim();
+    }
     if (lang === 'en' && typeof sceneData.nameEn === 'string' && sceneData.nameEn.trim() !== '') {
       return sceneData.nameEn.trim();
     }
@@ -639,6 +654,10 @@
       if (field === 'text' && FRENCH_EXHIBIT_TEXTS[englishValue]) {
         return FRENCH_EXHIBIT_TEXTS[englishValue];
       }
+      // French content must be explicitly translated. The English fallback below
+      // only protects against incomplete future data.
+    }
+    if (lang !== 'ro') {
       localized = source[field + '_en'];
       if (typeof localized === 'string' && localized.trim() !== '') {
         return localized;
@@ -2423,17 +2442,18 @@
       for (var i = 0; i < hotspot.images.length; i++) {
         var imgItem = hotspot.images[i];
         if (typeof imgItem === 'string') {
-          images.push({ src: imgItem, desc_ro: '', desc_en: '' });
+          images.push({ src: imgItem, desc_ro: '', desc_en: '', desc_fr: '' });
         } else if (imgItem && typeof imgItem.src === 'string') {
           images.push({
             src: imgItem.src,
             desc_ro: imgItem.desc_ro || '',
-            desc_en: imgItem.desc_en || ''
+            desc_en: imgItem.desc_en || '',
+            desc_fr: imgItem.desc_fr || ''
           });
         }
       }
     } else if (hotspot.image && typeof hotspot.image === 'string' && hotspot.image.trim() !== '') {
-      images.push({ src: hotspot.image, desc_ro: '', desc_en: '' });
+      images.push({ src: hotspot.image, desc_ro: '', desc_en: '', desc_fr: '' });
     }
 
     // Functie pentru a obtine descrierea cu fallback
