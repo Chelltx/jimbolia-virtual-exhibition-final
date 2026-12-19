@@ -242,6 +242,10 @@
     if (!UI_TRANSLATIONS[code]) UI_TRANSLATIONS[code] = UI_TRANSLATIONS.en;
   });
 
+  function getUi(lang) {
+    return UI_TRANSLATIONS[lang] || UI_TRANSLATIONS.en;
+  }
+
   var FRENCH_SCENE_NAMES = {
     '0-1-outside-pano-1-final': '01. Extérieur',
     '1-2-outside-pano-2-final': '02. Extérieur',
@@ -1411,7 +1415,7 @@
         picDescEl.textContent = descText;
       }
       if (picCloseBtn) {
-        picCloseBtn.setAttribute('title', UI_TRANSLATIONS[lang].close);
+        picCloseBtn.setAttribute('title', getUi(lang).close);
       }
     }
 
@@ -2442,18 +2446,17 @@
       for (var i = 0; i < hotspot.images.length; i++) {
         var imgItem = hotspot.images[i];
         if (typeof imgItem === 'string') {
-          images.push({ src: imgItem, desc_ro: '', desc_en: '', desc_fr: '' });
+          images.push({ src: imgItem });
         } else if (imgItem && typeof imgItem.src === 'string') {
-          images.push({
-            src: imgItem.src,
-            desc_ro: imgItem.desc_ro || '',
-            desc_en: imgItem.desc_en || '',
-            desc_fr: imgItem.desc_fr || ''
+          var normalizedImage = { src: imgItem.src };
+          Object.keys(imgItem).forEach(function(key) {
+            if (key.indexOf('desc_') === 0) normalizedImage[key] = imgItem[key];
           });
+          images.push(normalizedImage);
         }
       }
     } else if (hotspot.image && typeof hotspot.image === 'string' && hotspot.image.trim() !== '') {
-      images.push({ src: hotspot.image, desc_ro: '', desc_en: '', desc_fr: '' });
+      images.push({ src: hotspot.image });
     }
 
     // Functie pentru a obtine descrierea cu fallback
