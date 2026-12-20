@@ -1443,6 +1443,71 @@
   var sceneListElement = document.querySelector('#sceneList');
   var sceneElements = document.querySelectorAll('#sceneList .scene');
   var sceneListToggleElement = document.querySelector('#sceneListToggle');
+
+  var SCENE_ICON_TYPES = {
+    '0-1-outside-pano-1-final': 'compass',
+    '1-2-outside-pano-2-final': 'compass',
+    '2-3-downstairs-pano-1-final': 'door',
+    '3-4-midstairs-pano-1-final': 'factory',
+    '4-5-upstairs-pano-1-final': 'factory',
+    '5-6-room-1-pano-1-final': 'factory',
+    '6-7-room-1-pano-2-final': 'layers',
+    '7-8-room-1-pano-3-final': 'rail',
+    '8-9-room-1-pano-4-final': 'rail',
+    '9-10-room-1-pano-5-final': 'people',
+    '10-11-room-1-pano-6-final': 'fossil',
+    '11-12-upstairs-pano-2-final': 'vase',
+    '12-13-midstairs-pano-2-final': 'building',
+    '13-14-downstairs-pano-2-final': 'process',
+    '14-15-tunnel-pano-1-final': 'kiln',
+    '15-16-room-2-pano-1-final': 'screen',
+    '16-17-room-2-pano-2-clean-final': 'book',
+    '17-18-room-2-pano-3-final': 'tile',
+    '18-19-room-3-pano-1-final': 'door',
+    '19-20-room-3-pano-2-clean-final': 'factory',
+    '20-21-room-3-pano-3-final': 'vase',
+    '21-22-room-3-pano-4-final': 'poster',
+    '22-23-room-3-pano-5-final': 'layers',
+    '23-24-room-3-pano-6-final': 'tools',
+    '24-25-room-3-pano-7-final': 'people',
+    '25-26-room-3-pano-8-final': 'factory'
+  };
+
+  var SCENE_ICON_PATHS = {
+    compass: '<circle cx="12" cy="12" r="8"></circle><path d="m14.5 9.5-1.8 4.4-4.4 1.8 1.8-4.4z"></path>',
+    door: '<path d="M5 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17"></path><path d="M9 21v-5h6v5"></path><circle cx="14" cy="10" r=".7" fill="currentColor" stroke="none"></circle>',
+    factory: '<path d="M3 21V10l6 3v-3l6 3V5h3v16z"></path><path d="M5 21h14"></path><path d="M17 5V2"></path>',
+    layers: '<path d="M3 7l9-4 9 4-9 4z"></path><path d="m3 12 9 4 9-4"></path><path d="m3 17 9 4 9-4"></path>',
+    rail: '<path d="M5 4h14l-1 11H6z"></path><path d="M8 4v11M16 4v11M4 20h16"></path><circle cx="8" cy="18" r="1.5"></circle><circle cx="16" cy="18" r="1.5"></circle>',
+    people: '<circle cx="9" cy="8" r="3"></circle><circle cx="17" cy="9" r="2"></circle><path d="M3 20c.5-4 2.7-6 6-6s5.5 2 6 6M15 15c3 0 4.7 1.7 5 5"></path>',
+    fossil: '<path d="M7 8a3 3 0 1 1 3-3l4 4a3 3 0 1 1-3 3l-4-4z"></path><path d="M17 16a3 3 0 1 1-3 3l-4-4a3 3 0 1 1 3-3l4 4z"></path>',
+    vase: '<path d="M9 3h6"></path><path d="M10 3c0 4-3 5-3 10 0 5 2 8 5 8s5-3 5-8c0-5-3-6-3-10"></path><path d="M8 13h8"></path>',
+    building: '<path d="M4 21V7l8-4 8 4v14z"></path><path d="M9 21v-6h6v6M8 9h1M15 9h1M8 12h1M15 12h1"></path>',
+    process: '<circle cx="12" cy="12" r="3"></circle><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"></path>',
+    kiln: '<path d="M5 21V9h14v12z"></path><path d="M8 9V4h8v5M9 21v-6h6v6"></path><path d="M12 12c-1.5 1.4-1 2.5 0 3.3 1-1 1.5-2 .5-3.3"></path>',
+    screen: '<rect x="3" y="4" width="18" height="13" rx="1"></rect><path d="M8 21h8M12 17v4M10 8l5 2.5-5 2.5z"></path>',
+    book: '<path d="M4 4.5A3.5 3.5 0 0 1 8 4h4v16H8a3.5 3.5 0 0 0-4 1z"></path><path d="M20 4.5A3.5 3.5 0 0 0 16 4h-4v16h4a3.5 3.5 0 0 1 4 1z"></path>',
+    tile: '<path d="M5 3h14v18H5z"></path><path d="M5 9h14M5 15h14M12 3v18"></path>',
+    poster: '<path d="M6 3h12v18H6z"></path><path d="M9 7h6M9 11h6M9 15h4"></path>',
+    tools: '<path d="M14 6a4 4 0 0 0-5 5L3 17l4 4 6-6a4 4 0 0 0 5-5l-3 3-2-2z"></path><path d="m15 5 4-2 2 2-2 4"></path>'
+  };
+
+  function addSceneIcons() {
+    var sceneLinks = document.querySelectorAll('#sceneList .scene');
+    for (var i = 0; i < sceneLinks.length; i++) {
+      var sceneLink = sceneLinks[i];
+      if (sceneLink.querySelector('.scene-icon')) continue;
+      var iconType = SCENE_ICON_TYPES[sceneLink.getAttribute('data-id')] || 'door';
+      var icon = document.createElement('span');
+      icon.className = 'scene-icon';
+      icon.setAttribute('aria-hidden', 'true');
+      icon.innerHTML = '<svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">' + SCENE_ICON_PATHS[iconType] + '</svg>';
+      var text = sceneLink.querySelector('.text');
+      sceneLink.insertBefore(icon, text);
+    }
+  }
+
+  addSceneIcons();
   var autorotateToggleElement = document.querySelector('#autorotateToggle');
   var gyroscopeToggleElement = document.querySelector('#gyroscopeToggle');
   var fullscreenToggleElement = document.querySelector('#fullscreenToggle');
