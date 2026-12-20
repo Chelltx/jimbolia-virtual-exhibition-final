@@ -1,6 +1,6 @@
 /* Runtime cache for the virtual visit. Keeps previously visited content usable
  * on an unstable connection without preloading the full exhibition. */
-var CACHE_NAME = 'jimbolia-visit-v8';
+var CACHE_NAME = 'jimbolia-visit-v9';
 var APP_SHELL = [
   './', 'index.html', 'style.css', 'data.js', 'index.js', 'site.webmanifest',
   'vendor/marzipano.js', 'vendor/bowser.min.js', 'vendor/screenfull.min.js'
