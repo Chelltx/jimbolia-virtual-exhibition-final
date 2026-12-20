@@ -1522,6 +1522,7 @@
   var autoTourOpenedHotspot = null;
   var autoTourHotspots = {};
   var autoTourHotspotIndex = 0;
+  var autoTourImageTimers = [];
 
   function isPresentationDisplay() {
     return Boolean(presentationDisplayQuery && presentationDisplayQuery.matches && !document.body.classList.contains('mobile'));
@@ -2019,28 +2020,9 @@
     autoTourAnimation = requestAnimationFrame(frame);
   }
 
-  function animateAutoTourFullTurn(view, done) {
-    if (!view) return;
-    if (autoTourAnimation) cancelAnimationFrame(autoTourAnimation);
-    var start = view.parameters();
-    var startedAt = Date.now();
-    var duration = 8200;
-    function frame() {
-      if (!autoTourActive) return;
-      var progress = Math.min(1, (Date.now() - startedAt) / duration);
-      var eased = progress < 0.5 ? 2 * progress * progress : 1 - Math.pow(-2 * progress + 2, 2) / 2;
-      view.setParameters({ yaw: start.yaw + Math.PI * 2 * eased, pitch: start.pitch, fov: start.fov });
-      if (progress < 1) {
-        autoTourAnimation = requestAnimationFrame(frame);
-      } else {
-        autoTourAnimation = null;
-        if (done) done();
-      }
-    }
-    autoTourAnimation = requestAnimationFrame(frame);
-  }
-
   function closeAutoTourHotspot() {
+    for (var timerIndex = 0; timerIndex < autoTourImageTimers.length; timerIndex++) clearTimeout(autoTourImageTimers[timerIndex]);
+    autoTourImageTimers = [];
     if (!autoTourOpenedHotspot) return;
     var entry = autoTourOpenedHotspot;
     entry.element.classList.remove('auto-tour-hotspot-open');
@@ -2074,6 +2056,25 @@
       entry.infoHeader = entry.element.querySelector('.info-hotspot-header');
       if (entry.infoHeader) entry.infoHeader.click();
     }
+  }
+
+  function getAutoTourImageCount(hotspot) {
+    if (Array.isArray(hotspot.images)) return hotspot.images.length;
+    return hotspot.image ? 1 : 0;
+  }
+
+  function scheduleAutoTourImages(entry) {
+    if (!/^P\s*\d*:/i.test(entry.hotspot.title || '')) return 4400;
+    var count = getAutoTourImageCount(entry.hotspot);
+    for (var imageIndex = 1; imageIndex < count; imageIndex++) {
+      (function(delay) {
+        autoTourImageTimers.push(setTimeout(function() {
+          var next = document.getElementById('pic-modal-next');
+          if (autoTourActive && next) next.click();
+        }, delay));
+      })(imageIndex * 3200);
+    }
+    return count > 1 ? count * 3200 + 1000 : 4400;
   }
 
   function autoTourAdvance() {
@@ -2114,23 +2115,19 @@
     animateAutoTourView(activeScene.view, entry.hotspot, 1500, function() {
       if (!autoTourActive) return;
       openAutoTourHotspot(entry);
+      var dwellTime = scheduleAutoTourImages(entry);
       autoTourTimer = setTimeout(function() {
         closeAutoTourHotspot();
         autoTourHotspotIndex += 1;
         autoTourTimer = setTimeout(runAutoTourHotspot, 450);
-      }, 4400);
+      }, dwellTime);
     });
   }
 
   function runAutoTourScene() {
     if (!autoTourActive || !activeScene) return;
     autoTourHotspotIndex = 0;
-    // A full slow rotation makes every point in the room discoverable before
-    // opening them one by one.
-    animateAutoTourFullTurn(activeScene.view, function() {
-      if (!autoTourActive) return;
-      autoTourTimer = setTimeout(runAutoTourHotspot, 450);
-    });
+    autoTourTimer = setTimeout(runAutoTourHotspot, 450);
   }
 
   function startAutoTour() {

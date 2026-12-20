@@ -351,6 +351,32 @@ body.fullscreen-enabled.mobile #autoTourToggle { right: 100px; }
   height: 26px;
 }
 
+/* Keep the top controls visually distinct and easy to tap. */
+#fullscreenToggle,
+#autorotateToggle,
+#autoTourToggle {
+  top: 8px;
+  border: 1px solid rgba(245, 194, 138, 0.3);
+  border-radius: 9px;
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.32);
+}
+
+#fullscreenToggle { right: 8px; }
+body.fullscreen-enabled #autorotateToggle { right: 56px; }
+body.fullscreen-enabled #autoTourToggle { right: 104px; }
+body.fullscreen-disabled #autorotateToggle { right: 8px; }
+body.fullscreen-disabled #autoTourToggle { right: 56px; }
+
+.mobile #fullscreenToggle,
+.mobile #autorotateToggle,
+.mobile #autoTourToggle { top: calc(8px + env(safe-area-inset-top)); }
+body.fullscreen-enabled.mobile #autorotateToggle { right: 66px; }
+body.fullscreen-enabled.mobile #autoTourToggle { right: 124px; }
+body.fullscreen-disabled.mobile #autorotateToggle { right: 8px; }
+body.fullscreen-disabled.mobile #autoTourToggle { right: 66px; }
+body.fullscreen-enabled.mobile #titleBar { right: 182px; }
+body.fullscreen-disabled.mobile #titleBar { right: 124px; }
+
 #autorotateToggle .icon {
   position: absolute;
   top: 8px;
