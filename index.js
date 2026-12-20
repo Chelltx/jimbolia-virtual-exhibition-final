@@ -1509,12 +1509,18 @@
 
   addSceneIcons();
   var autorotateToggleElement = document.querySelector('#autorotateToggle');
+  var autoTourToggleElement = document.querySelector('#autoTourToggle');
   var gyroscopeToggleElement = document.querySelector('#gyroscopeToggle');
   var fullscreenToggleElement = document.querySelector('#fullscreenToggle');
   var gyroscopeEnabled = false;
   var gyroscopeCalibration = null;
   var presentationDisplayQuery = window.matchMedia ? window.matchMedia('(min-width: 1440px) and (min-height: 800px)') : null;
   var presentationMenuTimer = null;
+  var autoTourActive = false;
+  var autoTourTimer = null;
+  var autoTourAnimation = null;
+  var autoTourOpenedHotspot = null;
+  var autoTourHotspots = {};
 
   function isPresentationDisplay() {
     return Boolean(presentationDisplayQuery && presentationDisplayQuery.matches && !document.body.classList.contains('mobile'));
@@ -1595,6 +1601,8 @@
     data.infoHotspots.forEach(function(hotspot) {
       var element = createInfoHotspotElement(hotspot);
       scene.hotspotContainer().createHotspot(element, { yaw: hotspot.yaw, pitch: hotspot.pitch });
+      if (!autoTourHotspots[data.id]) autoTourHotspots[data.id] = [];
+      autoTourHotspots[data.id].push({ hotspot: hotspot, element: element });
     });
 
     return {
@@ -1616,6 +1624,13 @@
 
   // Set handler for autorotate toggle.
   autorotateToggleElement.addEventListener('click', toggleAutorotate);
+  if (autoTourToggleElement) {
+    autoTourToggleElement.addEventListener('click', toggleAutoTour);
+    updateAutoTourButton();
+  }
+  panoElement.addEventListener('pointerdown', function() {
+    if (autoTourActive) stopAutoTour();
+  });
 
   // Set up fullscreen mode, if supported.
   if (screenfull.enabled && data.settings.fullscreenButton) {
@@ -1670,6 +1685,7 @@
     var el = document.querySelector('#sceneList .scene[data-id="' + scene.data.id + '"]');
     if (el) {
       el.addEventListener('click', function() {
+        if (autoTourActive) stopAutoTour();
         switchScene(scene);
         // On mobile, hide scene list after selecting a scene.
         if (document.body.classList.contains('mobile')) {
@@ -1880,7 +1896,7 @@
     stopAutorotate();
     scene.view.setParameters(scene.data.initialViewParameters);
     scene.scene.switchTo();
-    startAutorotate();
+    if (!autoTourActive) startAutorotate();
     updateSceneName(scene);
     updateSceneList(scene);
     schedulePanoramaPreload(scene);
@@ -1957,6 +1973,148 @@
       autorotateToggleElement.classList.add('enabled');
       startAutorotate();
     }
+  }
+
+  function getAutoTourLabel() {
+    var labels = {
+      fr: autoTourActive ? 'Arrêter la visite automatique' : 'Démarrer la visite automatique',
+      ro: autoTourActive ? 'Oprește turul automat' : 'Pornește turul automat',
+      en: autoTourActive ? 'Stop automatic tour' : 'Start automatic tour'
+    };
+    return labels[currentLang] || labels.en;
+  }
+
+  function updateAutoTourButton() {
+    if (!autoTourToggleElement) return;
+    autoTourToggleElement.classList.toggle('enabled', autoTourActive);
+    autoTourToggleElement.setAttribute('aria-pressed', autoTourActive ? 'true' : 'false');
+    autoTourToggleElement.setAttribute('title', getAutoTourLabel());
+    autoTourToggleElement.setAttribute('aria-label', getAutoTourLabel());
+  }
+
+  function animateAutoTourView(view, target, duration, done) {
+    if (!view) return;
+    if (autoTourAnimation) cancelAnimationFrame(autoTourAnimation);
+    var start = view.parameters();
+    var destination = view.normalizeToClosest({ yaw: target.yaw, pitch: target.pitch });
+    destination.fov = target.fov || start.fov;
+    var startedAt = Date.now();
+    function frame() {
+      if (!autoTourActive) return;
+      var progress = Math.min(1, (Date.now() - startedAt) / duration);
+      var eased = progress < 0.5 ? 2 * progress * progress : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+      view.setParameters({
+        yaw: start.yaw + (destination.yaw - start.yaw) * eased,
+        pitch: start.pitch + (destination.pitch - start.pitch) * eased,
+        fov: start.fov + (destination.fov - start.fov) * eased
+      });
+      if (progress < 1) {
+        autoTourAnimation = requestAnimationFrame(frame);
+      } else if (done) {
+        autoTourAnimation = null;
+        done();
+      }
+    }
+    autoTourAnimation = requestAnimationFrame(frame);
+  }
+
+  function closeAutoTourHotspot() {
+    if (!autoTourOpenedHotspot) return;
+    var entry = autoTourOpenedHotspot;
+    entry.element.classList.remove('auto-tour-hotspot-open');
+    if (/^T\s*\d*:/i.test(entry.hotspot.title || '') || /^V\s*\d*:/i.test(entry.hotspot.title || '')) {
+      pdfCloseModal();
+    } else if (/^I\s*\d*:/i.test(entry.hotspot.title || '')) {
+      itemCloseModal();
+    } else if (/^P\s*\d*:/i.test(entry.hotspot.title || '')) {
+      picCloseModal();
+    } else if (entry.infoHeader) {
+      entry.infoHeader.click();
+    }
+    autoTourOpenedHotspot = null;
+  }
+
+  function openAutoTourHotspot(entry) {
+    if (!entry || !autoTourActive) return;
+    autoTourOpenedHotspot = entry;
+    var title = entry.hotspot.title || '';
+    if (/^T\s*\d*:/i.test(title) || /^V\s*\d*:/i.test(title)) {
+      pdfOpenModal(entry.hotspot);
+    } else if (/^I\s*\d*:/i.test(title)) {
+      itemOpenModal(entry.hotspot);
+    } else if (/^P\s*\d*:/i.test(title)) {
+      picOpenModal(entry.hotspot);
+    } else if (/^C\s*\d*:/i.test(title)) {
+      entry.element.classList.add('auto-tour-hotspot-open');
+    } else {
+      entry.infoHeader = entry.element.querySelector('.info-hotspot-header');
+      if (entry.infoHeader) entry.infoHeader.click();
+    }
+  }
+
+  function autoTourAdvance() {
+    if (!autoTourActive || !activeScene) return;
+    closeAutoTourHotspot();
+    var currentIndex = scenes.indexOf(activeScene);
+    var nextScene = scenes[(currentIndex + 1) % scenes.length];
+    var navigationHotspot = null;
+    var links = activeScene.data.linkHotspots || [];
+    for (var i = 0; i < links.length; i++) {
+      if (links[i].target === nextScene.data.id) {
+        navigationHotspot = links[i];
+        break;
+      }
+    }
+    var continueToNextScene = function() {
+      if (!autoTourActive) return;
+      switchScene(nextScene);
+      autoTourTimer = setTimeout(runAutoTourScene, 1200);
+    };
+    if (navigationHotspot) {
+      animateAutoTourView(activeScene.view, navigationHotspot, 1800, function() {
+        autoTourTimer = setTimeout(continueToNextScene, 650);
+      });
+    } else {
+      autoTourTimer = setTimeout(continueToNextScene, 650);
+    }
+  }
+
+  function runAutoTourScene() {
+    if (!autoTourActive || !activeScene) return;
+    var hotspots = autoTourHotspots[activeScene.data.id] || [];
+    var entry = hotspots[0];
+    if (!entry) {
+      autoTourTimer = setTimeout(autoTourAdvance, 3000);
+      return;
+    }
+    animateAutoTourView(activeScene.view, entry.hotspot, 1800, function() {
+      if (!autoTourActive) return;
+      openAutoTourHotspot(entry);
+      autoTourTimer = setTimeout(autoTourAdvance, 5600);
+    });
+  }
+
+  function startAutoTour() {
+    if (!activeScene) return;
+    autoTourActive = true;
+    stopAutorotate();
+    updateAutoTourButton();
+    runAutoTourScene();
+  }
+
+  function stopAutoTour() {
+    autoTourActive = false;
+    clearTimeout(autoTourTimer);
+    autoTourTimer = null;
+    if (autoTourAnimation) cancelAnimationFrame(autoTourAnimation);
+    autoTourAnimation = null;
+    closeAutoTourHotspot();
+    updateAutoTourButton();
+    startAutorotate();
+  }
+
+  function toggleAutoTour() {
+    if (autoTourActive) stopAutoTour(); else startAutoTour();
   }
 
   function degreesToRadians(degrees) {
@@ -2177,6 +2335,7 @@
     });
 
     wrapper.addEventListener('click', function() {
+      if (autoTourActive) stopAutoTour();
       highlightSceneInSidebar(hotspot.target, false);
       switchScene(findSceneById(hotspot.target));
     });
@@ -2405,6 +2564,7 @@
     }
 
     var ui = UI_TRANSLATIONS[lang] || UI_TRANSLATIONS.en;
+    updateAutoTourButton();
     updateGyroscopeButton();
     document.title = ui.seoTitle;
     var metaDescription = document.getElementById('meta-description');

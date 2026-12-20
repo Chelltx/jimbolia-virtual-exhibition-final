@@ -297,6 +297,60 @@ body.fullscreen-enabled.mobile #autorotateToggle {
   right: 50px;
 }
 
+#autoTourToggle {
+  position: fixed;
+  top: 0;
+  right: 40px;
+  width: 40px;
+  height: 40px;
+  padding: 5px;
+  z-index: 21;
+  border: 0;
+  border-left: 1px solid rgba(245, 194, 138, 0.22);
+  border-bottom: 1px solid rgba(245, 194, 138, 0.28);
+  color: #f5c28a;
+  background-color: rgba(20, 17, 16, 0.88);
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+body.fullscreen-enabled #autoTourToggle { right: 80px; }
+
+#autoTourToggle .icon {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#autoTourToggle .icon.on { display: none; }
+#autoTourToggle.enabled .icon.off { display: none; }
+#autoTourToggle.enabled .icon.on { display: block; }
+#autoTourToggle.enabled { color: #ffffff; background-color: #d96b32; }
+
+.mobile #autoTourToggle {
+  right: 50px;
+  width: 50px;
+  height: 50px;
+}
+
+body.fullscreen-enabled.mobile #autoTourToggle { right: 100px; }
+
+.mobile #autoTourToggle .icon {
+  top: 12px;
+  right: 12px;
+  width: 26px;
+  height: 26px;
+}
+
 #autorotateToggle .icon {
   position: absolute;
   top: 8px;
@@ -414,6 +468,7 @@ body.fullscreen-enabled.mobile #autorotateToggle {
 
 .no-touch #fullscreenToggle:hover,
 .no-touch #autorotateToggle:hover,
+.no-touch #autoTourToggle:hover,
 .no-touch #sceneListToggle:hover {
   background-color: rgba(224, 114, 60, 0.88);
 }
@@ -622,6 +677,7 @@ body.fullscreen-enabled.mobile #autorotateToggle {
 
   #sceneListToggle,
   #autorotateToggle,
+  #autoTourToggle,
   #fullscreenToggle {
     width: 56px;
     height: 56px;
@@ -633,6 +689,7 @@ body.fullscreen-enabled.mobile #autorotateToggle {
 
   #sceneListToggle .icon,
   #autorotateToggle .icon,
+  #autoTourToggle .icon,
   #fullscreenToggle .icon {
     top: 14px;
     right: 14px;
@@ -1732,6 +1789,20 @@ body.video-gallery-open {
 }
 
 .txt-hotspot:hover .txt-hotspot-tooltip {
+  opacity: 1;
+  pointer-events: auto;
+  -webkit-transform: translate3d(0, 0, 0) rotate3d(0, 0, 0, 0);
+  transform: translate3d(0, 0, 0) rotate3d(0, 0, 0, 0);
+}
+
+/* The automatic visit opens a readable hotspot card on every device. */
+.txt-hotspot.auto-tour-hotspot-open,
+.pic-hotspot.auto-tour-hotspot-open,
+.content-hotspot.auto-tour-hotspot-open {
+  z-index: 200 !important;
+}
+
+.content-hotspot.auto-tour-hotspot-open .content-hotspot-tooltip {
   opacity: 1;
   pointer-events: auto;
   -webkit-transform: translate3d(0, 0, 0) rotate3d(0, 0, 0, 0);
@@ -3404,6 +3475,8 @@ body.video-gallery-open {
 
   #autorotateToggle { right: 54px; }
   body.fullscreen-disabled #autorotateToggle { right: 0; }
+  #autoTourToggle { right: 108px; }
+  body.fullscreen-disabled #autoTourToggle { right: 54px; }
 
   #sceneList {
     top: 54px;
