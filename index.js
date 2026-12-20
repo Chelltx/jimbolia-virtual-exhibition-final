@@ -1521,6 +1521,7 @@
   var autoTourAnimation = null;
   var autoTourOpenedHotspot = null;
   var autoTourHotspots = {};
+  var autoTourHotspotIndex = 0;
 
   function isPresentationDisplay() {
     return Boolean(presentationDisplayQuery && presentationDisplayQuery.matches && !document.body.classList.contains('mobile'));
@@ -2018,10 +2019,32 @@
     autoTourAnimation = requestAnimationFrame(frame);
   }
 
+  function animateAutoTourFullTurn(view, done) {
+    if (!view) return;
+    if (autoTourAnimation) cancelAnimationFrame(autoTourAnimation);
+    var start = view.parameters();
+    var startedAt = Date.now();
+    var duration = 8200;
+    function frame() {
+      if (!autoTourActive) return;
+      var progress = Math.min(1, (Date.now() - startedAt) / duration);
+      var eased = progress < 0.5 ? 2 * progress * progress : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+      view.setParameters({ yaw: start.yaw + Math.PI * 2 * eased, pitch: start.pitch, fov: start.fov });
+      if (progress < 1) {
+        autoTourAnimation = requestAnimationFrame(frame);
+      } else {
+        autoTourAnimation = null;
+        if (done) done();
+      }
+    }
+    autoTourAnimation = requestAnimationFrame(frame);
+  }
+
   function closeAutoTourHotspot() {
     if (!autoTourOpenedHotspot) return;
     var entry = autoTourOpenedHotspot;
     entry.element.classList.remove('auto-tour-hotspot-open');
+    entry.element.classList.remove('auto-tour-hotspot-focus');
     if (/^T\s*\d*:/i.test(entry.hotspot.title || '') || /^V\s*\d*:/i.test(entry.hotspot.title || '')) {
       pdfCloseModal();
     } else if (/^I\s*\d*:/i.test(entry.hotspot.title || '')) {
@@ -2037,6 +2060,7 @@
   function openAutoTourHotspot(entry) {
     if (!entry || !autoTourActive) return;
     autoTourOpenedHotspot = entry;
+    entry.element.classList.add('auto-tour-hotspot-focus');
     var title = entry.hotspot.title || '';
     if (/^T\s*\d*:/i.test(title) || /^V\s*\d*:/i.test(title)) {
       pdfOpenModal(entry.hotspot);
@@ -2079,18 +2103,33 @@
     }
   }
 
-  function runAutoTourScene() {
+  function runAutoTourHotspot() {
     if (!autoTourActive || !activeScene) return;
     var hotspots = autoTourHotspots[activeScene.data.id] || [];
-    var entry = hotspots[0];
-    if (!entry) {
-      autoTourTimer = setTimeout(autoTourAdvance, 3000);
+    if (autoTourHotspotIndex >= hotspots.length) {
+      autoTourTimer = setTimeout(autoTourAdvance, 700);
       return;
     }
-    animateAutoTourView(activeScene.view, entry.hotspot, 1800, function() {
+    var entry = hotspots[autoTourHotspotIndex];
+    animateAutoTourView(activeScene.view, entry.hotspot, 1500, function() {
       if (!autoTourActive) return;
       openAutoTourHotspot(entry);
-      autoTourTimer = setTimeout(autoTourAdvance, 5600);
+      autoTourTimer = setTimeout(function() {
+        closeAutoTourHotspot();
+        autoTourHotspotIndex += 1;
+        autoTourTimer = setTimeout(runAutoTourHotspot, 450);
+      }, 4400);
+    });
+  }
+
+  function runAutoTourScene() {
+    if (!autoTourActive || !activeScene) return;
+    autoTourHotspotIndex = 0;
+    // A full slow rotation makes every point in the room discoverable before
+    // opening them one by one.
+    animateAutoTourFullTurn(activeScene.view, function() {
+      if (!autoTourActive) return;
+      autoTourTimer = setTimeout(runAutoTourHotspot, 450);
     });
   }
 

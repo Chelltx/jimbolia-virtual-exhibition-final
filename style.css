@@ -1809,6 +1809,28 @@ body.video-gallery-open {
   transform: translate3d(0, 0, 0) rotate3d(0, 0, 0, 0);
 }
 
+/* A guided stop is visibly distinct without altering Marzipano coordinates. */
+.hotspot.auto-tour-hotspot-focus {
+  z-index: 220 !important;
+}
+
+.hotspot.auto-tour-hotspot-focus .txt-hotspot-circle,
+.hotspot.auto-tour-hotspot-focus .pic-hotspot-circle,
+.hotspot.auto-tour-hotspot-focus .item-hotspot-circle,
+.hotspot.auto-tour-hotspot-focus .content-hotspot-circle,
+.hotspot.auto-tour-hotspot-focus .info-hotspot-icon-wrapper {
+  border-color: #ffffff;
+  background-color: rgba(217, 101, 46, 0.98);
+  box-shadow: 0 0 0 5px rgba(245, 194, 138, 0.22), 0 0 26px rgba(224, 114, 60, 0.9);
+  -webkit-animation: autoTourHotspotPulse 1.4s ease-in-out infinite;
+  animation: autoTourHotspotPulse 1.4s ease-in-out infinite;
+}
+
+@keyframes autoTourHotspotPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.16); }
+}
+
 /* A phone has no hover state: the first tap reveals the same contextual card. */
 .touch .txt-hotspot.touch-tooltip-visible,
 .touch .pic-hotspot.touch-tooltip-visible,
